@@ -136,7 +136,7 @@
                     <notebook>
                         <page string="Productos y servicios" name="lineas">
                             <div class="d-flex align-items-baseline gap-2 mb-2"
-                                 invisible="state in ('realizada', 'cancelada', 'no_asistio')">
+                                 invisible="state in ('cancelada', 'no_asistio')">
                                 <span class="text-muted">Agregar kit:</span>
                                 <field name="kit_id" class="w-25" options="{'no_create': True}"
                                        placeholder="Elija un kit..."/>
@@ -147,7 +147,7 @@
                                         class="btn-secondary btn-sm" invisible="not kit_id"/>
                             </div>
                             <field name="linea_ids"
-                                   readonly="state in ('realizada', 'cancelada', 'no_asistio')">
+                                   readonly="state in ('cancelada', 'no_asistio')">
                                 <list editable="bottom"
                                       decoration-muted="not facturable">
                                     <field name="sequence" widget="handle"/>

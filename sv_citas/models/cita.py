@@ -235,12 +235,14 @@ class SvCita(models.Model):
         es_admin = self.env.user.has_group('sv_citas.group_sv_citas_admin')
         for rec in self:
             mostrar = False
-            if (rec.requiere_factura and rec.state not in ESTADOS_LIBRES
-                    and rec._lineas_por_facturar()):
-                if rec.politica_facturacion == 'al_final':
-                    mostrar = rec.state == 'por_facturar'
-                else:
+            if rec.requiere_factura and rec.state not in ESTADOS_LIBRES:
+                pendientes = bool(rec._lineas_por_facturar())
+                if rec.state == 'por_facturar':
+                    # Siempre visible: si aún no hay líneas, al presionarlo se
+                    # le indica al usuario que las agregue.
                     mostrar = True
+                elif rec.state == 'realizada' or rec.politica_facturacion != 'al_final':
+                    mostrar = pendientes
             rec.mostrar_boton_factura = mostrar
             rec.mostrar_boton_cortesia = (
                 not es_admin and not rec.cortesia and not rec.cortesia_solicitada
@@ -349,6 +351,9 @@ class SvCita(models.Model):
         res = super().write(vals)
         if 'fecha_seguimiento' in vals:
             self._programar_actividad_seguimiento()
+        if vals.get('cortesia'):
+            # Una cortesía ya no tiene nada que cobrar.
+            self.filtered(lambda r: r.state == 'por_facturar')._marcar_realizada()
         return res
 
     def _verificar_permiso_cortesia(self, vals_list):
@@ -419,10 +424,19 @@ class SvCita(models.Model):
                                      - rec.tiempo_pausa, 0.0),
             })
             rec._consumir_inventario()
-            if rec.requiere_factura and rec._lineas_por_facturar():
+            if rec._pendiente_de_facturar():
                 rec.state = 'por_facturar'
             else:
                 rec._marcar_realizada()
+
+    def _pendiente_de_facturar(self):
+        """La cita queda "Por facturar" si se cobra y tiene líneas sin facturar,
+        o si todavía no tiene ninguna factura."""
+        self.ensure_one()
+        if not self.requiere_factura:
+            return False
+        facturas = self.sudo().factura_ids.filtered(lambda m: m.state != 'cancel')
+        return bool(self._lineas_por_facturar()) or not facturas
 
     def action_realizada(self):
         self._marcar_realizada()
@@ -606,13 +620,20 @@ class SvCita(models.Model):
         self.ensure_one()
         if not self.requiere_factura:
             raise UserError(_('Esta cita no se factura (cortesía o política "No facturar").'))
+        # Lo que se agregó después de terminar la cita también se entrega:
+        # se descuenta del inventario antes de facturarlo.
+        if self.state in ('por_facturar', 'realizada'):
+            self._consumir_inventario()
         lineas = self._lineas_por_facturar()
         if not lineas:
-            raise UserError(_('No hay productos o servicios pendientes de facturar.'))
+            raise UserError(_(
+                'No hay productos o servicios pendientes de facturar. Agréguelos en la '
+                'pestaña "Productos y servicios" (o asigne un servicio al tipo de cita '
+                'para que se agregue automáticamente).'))
         factura = self.env['account.move'].with_company(self.company_id).create(
             self._preparar_factura(lineas))
         self._message_log(body=_('Factura creada: %s', factura._get_html_link()))
-        if self.state == 'por_facturar' and not self._lineas_por_facturar():
+        if self.state == 'por_facturar' and not self._pendiente_de_facturar():
             self._marcar_realizada()
         elif (self.state == 'borrador' and self.politica_facturacion == 'anticipado'
               and not self.company_id.sv_cita_exigir_pago):
@@ -663,7 +684,6 @@ class SvCita(models.Model):
         self.write({'cortesia': True, 'cortesia_solicitada': False})
         self._message_log(body=_('Cortesía aprobada.'))
         self._cerrar_actividad_cortesia(_('Aprobada'))
-        self.filtered(lambda r: r.state == 'por_facturar')._marcar_realizada()
 
     def action_rechazar_cortesia(self):
         self._verificar_admin()
