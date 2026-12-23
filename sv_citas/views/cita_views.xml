@@ -84,7 +84,7 @@
         <field name="model">sv.cita</field>
         <field name="arch" type="xml">
             <calendar string="Citas" date_start="fecha_inicio" date_stop="fecha_fin"
-                      color="user_id" mode="week" quick_add="0">
+                      color="user_id" mode="week" quick_create="0">
                 <field name="partner_id"/>
                 <field name="tipo_id"/>
                 <field name="state"/>
