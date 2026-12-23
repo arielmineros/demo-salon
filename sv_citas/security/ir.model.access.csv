@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sv_cita_usuario,sv.cita usuario,model_sv_cita,group_sv_citas_usuario,1,1,1,0
+access_sv_cita_admin,sv.cita admin,model_sv_cita,group_sv_citas_admin,1,1,1,1
+access_sv_cita_tipo_usuario,sv.cita.tipo usuario,model_sv_cita_tipo,group_sv_citas_usuario,1,0,0,0
+access_sv_cita_tipo_admin,sv.cita.tipo admin,model_sv_cita_tipo,group_sv_citas_admin,1,1,1,1

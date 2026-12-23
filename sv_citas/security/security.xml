@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_sv_citas" model="ir.module.category">
+        <field name="name">Citas</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="group_sv_citas_usuario" model="res.groups">
+        <field name="name">Usuario</field>
+        <field name="category_id" ref="module_category_sv_citas"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_sv_citas_admin" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="category_id" ref="module_category_sv_citas"/>
+        <field name="implied_ids" eval="[(4, ref('group_sv_citas_usuario'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rule_sv_cita_company" model="ir.rule">
+        <field name="name">Cita: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_sv_cita_tipo_company" model="ir.rule">
+        <field name="name">Tipo de cita: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_tipo"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
