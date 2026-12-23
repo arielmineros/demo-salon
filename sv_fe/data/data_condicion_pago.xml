@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_condicion_1" model="sv_fe.condicion">
+            <field name="name">Contado</field>
+            <field name="codigo">1</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_condicion_2" model="sv_fe.condicion">
+            <field name="name">A crédito</field>
+            <field name="codigo">2</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_condicion_3" model="sv_fe.condicion">
+            <field name="name">Otro</field>
+            <field name="codigo">4</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

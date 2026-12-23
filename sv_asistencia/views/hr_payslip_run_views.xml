@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Procesamiento de nómina: a qué cierres de asistencia corresponde su período -->
+    <record id="hr_payslip_run_form_attendance_close" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.sv.asistencia</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="sv_rrhh.hr_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <!-- Como el diario de salarios: el nombre del cierre, con enlace -->
+            <field name="sv_department_ids" position="after">
+                <field name="sv_uses_attendance" invisible="1"/>
+                <field name="sv_attendance_close_draft" invisible="1"/>
+                <field name="sv_attendance_close_id" readonly="1"
+                       invisible="not sv_attendance_close_id"/>
+                <!-- planilla mensual: dos cierres -->
+                <field name="sv_attendance_close_ids" string="Cierres de asistencia" widget="many2many_tags"
+                       readonly="1" invisible="sv_attendance_close_id or not sv_attendance_close_ids"/>
+            </field>
+            <xpath expr="//separator" position="before">
+                <div class="alert alert-warning" role="alert"
+                     invisible="not sv_uses_attendance or not date_start or not date_end or sv_attendance_close_ids">
+                    No hay un cierre de asistencia para este período: las llegadas tarde, faltas y horas
+                    extra no se toman en estas nóminas.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not sv_attendance_close_draft">
+                    El cierre de asistencia aún no está aprobado: estas nóminas no toman sus llegadas tarde,
+                    faltas, horas extra ni otros descuentos. Apruébalo y vuelve a calcular las nóminas.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

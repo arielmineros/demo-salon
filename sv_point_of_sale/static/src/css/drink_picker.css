@@ -1,0 +1,116 @@
+.sv-drink-popup .modal-dialog {
+    max-width: 420px;
+}
+
+.sv-drink-hint {
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 14px 0;
+}
+
+.sv-drink-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6b7280;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.sv-drink-back:active {
+    opacity: 0.6;
+}
+
+.sv-drink-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sv-drink-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sv-drink-option:hover {
+    border-color: #123a5c;
+}
+
+.sv-drink-option:active {
+    background: #f3f4f6;
+}
+
+.sv-drink-option-extra {
+    font-size: 14px;
+    font-weight: 700;
+    color: #22c55e;
+}
+
+.sv-drink-qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 14px 0;
+}
+
+.sv-drink-qty-label {
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sv-drink-qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sv-drink-qty-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sv-drink-qty-btn:active:not(:disabled) {
+    background: #f3f4f6;
+}
+
+.sv-drink-qty-btn:disabled {
+    opacity: 0.4;
+}
+
+.sv-drink-qty-input {
+    width: 64px;
+    height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+}

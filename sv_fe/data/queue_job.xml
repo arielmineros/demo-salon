@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Canal propio para no saturar a Hacienda: la capacidad se fija en la configuración
+         de Odoo, sección [queue_job], p. ej. channels = root:4,root.sv_fe:2 -->
+    <record id="channel_sv_fe" model="queue.job.channel">
+        <field name="name">sv_fe</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+
+    <!-- retry_pattern = {desde el intento N: esperar S segundos}. Transmisión: 2 intentos cada
+         minuto, 3 cada 5 minutos y luego cada 30 minutos (unas 2 horas con 10 intentos). -->
+    <record id="job_function_account_move_job_transmitir_dte" model="queue.job.function">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="method">_job_transmitir_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 300, 6: 1800}"/>
+    </record>
+    <record id="job_function_account_move_job_invalidar_dte" model="queue.job.function">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="method">_job_invalidar_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 300, 6: 1800}"/>
+    </record>
+    <record id="job_function_account_move_job_generar_reportes_dte" model="queue.job.function">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="method">_job_generar_reportes_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 600}"/>
+    </record>
+    <record id="job_function_account_move_job_enviar_correo_dte" model="queue.job.function">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="method">_job_enviar_correo_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 600}"/>
+    </record>
+    <record id="job_function_stock_picking_job_transmitir_dte" model="queue.job.function">
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="method">_job_transmitir_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 300, 6: 1800}"/>
+    </record>
+    <record id="job_function_stock_picking_job_invalidar_dte" model="queue.job.function">
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="method">_job_invalidar_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 300, 6: 1800}"/>
+    </record>
+    <record id="job_function_stock_picking_job_generar_reportes_dte" model="queue.job.function">
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="method">_job_generar_reportes_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 600}"/>
+    </record>
+    <record id="job_function_stock_picking_job_enviar_correo_dte" model="queue.job.function">
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="method">_job_enviar_correo_dte</field>
+        <field name="channel_id" ref="channel_sv_fe"/>
+        <field name="retry_pattern" eval="{1: 60, 3: 600}"/>
+    </record>
+</odoo>

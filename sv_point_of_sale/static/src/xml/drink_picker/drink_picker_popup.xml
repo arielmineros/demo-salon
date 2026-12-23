@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sv_point_of_sale.DrinkPickerPopup">
+        <Dialog title="popupTitle" contentClass="'sv-drink-popup'">
+            <div t-if="state.selected.length" class="sv-drink-back" t-on-click="back">
+                <i class="fa fa-arrow-left"/>
+                <span t-esc="state.selected.map((v) => v.name).join(' · ')"/>
+            </div>
+            <div t-if="showQty and !state.selected.length" class="sv-drink-qty">
+                <span class="sv-drink-qty-label">Cantidad</span>
+                <div class="sv-drink-qty-control">
+                    <button type="button" class="sv-drink-qty-btn" t-on-click="() => this.changeQty(-1)"
+                        t-att-disabled="quantity &lt;= 1" aria-label="Quitar uno">&#8722;</button>
+                    <input type="number" min="1" inputmode="numeric" class="sv-drink-qty-input"
+                        t-model.number="state.qty"/>
+                    <button type="button" class="sv-drink-qty-btn" t-on-click="() => this.changeQty(1)"
+                        aria-label="Agregar uno">+</button>
+                </div>
+            </div>
+            <p class="sv-drink-hint">Elige <t t-esc="currentStep.name"/></p>
+            <div class="sv-drink-options">
+                <button t-foreach="visibleValues" t-as="val" t-key="val.id"
+                    t-attf-class="sv-drink-option {{ isAvailable(val) ? '' : 'sv-drink-option--sold-out' }}"
+                    t-att-disabled="!isAvailable(val)"
+                    t-on-click="() => this.selectValue(val)">
+                    <span class="sv-drink-option-name" t-esc="val.name"/>
+                    <span t-if="!isAvailable(val)" class="sv-drink-option-soldout">Agotado</span>
+                    <span t-if="valueExtra(val) and isAvailable(val)" class="sv-drink-option-extra" t-esc="formatExtra(valueExtra(val))"/>
+                </button>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-lg btn-secondary w-100" t-on-click="() => props.close()">
+                    Cancelar
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

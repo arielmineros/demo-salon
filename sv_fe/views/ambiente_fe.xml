@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+
+        <record id="fe_ambeinte_form" model="ir.ui.view">
+            <field name="name">fe_ambeinte_form</field>
+            <field name="model">sv_fe.ambiente</field>
+            <field name="arch" type="xml">
+                <form string="Ambiente">
+                    <header>
+                        <button name="action_test_hacienda_connection" type="object" string="Probar conexión" class="oe_highlight" icon="fa-plug"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="codigo"/>
+                            <field name="url"/>
+                            <field name="token"/>
+                            <field name="token_vencimiento"/>
+                            <field name="user"/>
+                            <field name="password"/>
+                            <field name="firmador"/>
+                            <field name="llave_privada"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

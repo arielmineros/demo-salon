@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+        <record id="fe_doc_form" model="ir.ui.view">
+            <field name="name">fe_doc_form</field>
+            <field name="model">odoosv.fiscal.document</field>
+            <field name="inherit_id" ref="sv_accounting.odoosv_fiscal_document_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group string="Factura Electronica">
+                        <group>
+                            <field name="fe_tipo_posicion_fiscal_id"/>
+                            <field name="fe_tipo_doc_id" />
+                            <field name="fe_generacion_id" />
+                            <field name="fe_doc_asociado_id" />
+                            <field name="fe_contingencia_id" />
+                            <field name="fe_tipo_doc_codigo" invisible="1" />
+                            <field name="fe_esquema_id" options="{'no_create': True}" />
+                            <field name="version" readonly="1" />
+                            <field name="sequencia_id" />
+                            <field name="fill_reversion" />
+                            <field name="override_doc" />
+                            <field name="validacion_previa" />
+                            <separator string="Documento Relacinado a la Nota"/>
+                            <field name="nota_relacionada" domain="[('tipo_movimiento', '=', 'out_refund')]" />
+                            <field name="permite_factura_rectificativa" />
+                            <field name="horas_reversion" />
+
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

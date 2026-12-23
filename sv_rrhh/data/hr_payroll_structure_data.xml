@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Estructuras de El Salvador. Las reglas se ligan a cada estructura al final de su
+        archivo en data/salary_rules/. Sin estructura padre: no heredan las reglas base de
+        om_hr_payroll.
+    -->
+    <record id="structure_regular" model="hr.payroll.structure">
+        <field name="name">El Salvador: Planilla ordinaria</field>
+        <field name="code">SV_REGULAR</field>
+        <field name="parent_id" eval="False"/>
+        <field name="note">Planilla mensual o quincenal según la frecuencia de pago del contrato.</field>
+    </record>
+
+    <record id="structure_aguinaldo" model="hr.payroll.structure">
+        <field name="name">El Salvador: Aguinaldo</field>
+        <field name="code">SV_AGUINALDO</field>
+        <field name="parent_id" eval="False"/>
+        <field name="sv_payslip_name">Aguinaldo</field>
+    </record>
+
+    <record id="structure_severance" model="hr.payroll.structure">
+        <field name="name">El Salvador: Liquidación (indemnización)</field>
+        <field name="code">SV_SEVERANCE</field>
+        <field name="parent_id" eval="False"/>
+        <field name="sv_payslip_name">Liquidación</field>
+    </record>
+
+    <record id="structure_quincena25" model="hr.payroll.structure">
+        <field name="name">El Salvador: Quincena 25</field>
+        <field name="code">SV_QUINCENA25</field>
+        <field name="parent_id" eval="False"/>
+        <field name="sv_payslip_name">Quincena 25</field>
+    </record>
+
+    <record id="structure_vacation" model="hr.payroll.structure">
+        <field name="name">El Salvador: Vacaciones (pago anticipado)</field>
+        <field name="code">SV_VACATION</field>
+        <field name="parent_id" eval="False"/>
+        <field name="sv_payslip_name">Vacaciones</field>
+        <field name="note">Salario de los días de vacación más el recargo, pagados antes de que el empleado salga de vacaciones (días en la entrada "Días de vacación" o por las ausencias de vacaciones que inician en el período). En la 2.ª quincena el ISSS se ajusta al mes con las nóminas ordinarias. La renta solo se retiene en la 1.ª quincena, como en el Odoo 14.</field>
+    </record>
+
+    <record id="structure_sick_leave" model="hr.payroll.structure">
+        <field name="name">El Salvador: Incapacidad</field>
+        <field name="code">SV_SICK_LEAVE</field>
+        <field name="parent_id" eval="False"/>
+        <field name="sv_payslip_name">Incapacidad</field>
+        <field name="note">Pago de los días de incapacidad (entrada "Días de incapacidad") al porcentaje del parámetro sv_sick_leave_pay_rate, con ISSS, AFP y renta de la nómina, como el Sueldo Quincenal (incapacidad) del Odoo 14.</field>
+    </record>
+</odoo>

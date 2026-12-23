@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_doc_contingencia_1" model="sv_fe.doc_contingencia">
+            <field name="name">Factura Electrónico</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_doc_contingencia_2" model="sv_fe.doc_contingencia">
+            <field name="name">Comprobante de Crédito Fiscal Electrónico</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_doc_contingencia_3" model="sv_fe.doc_contingencia">
+            <field name="name">Nota de Remisión Electrónica</field>
+            <field name="codigo">04</field>
+        </record>
+        <record id="svfe_doc_contingencia_4" model="sv_fe.doc_contingencia">
+            <field name="name">Nota de Crédito Electrónica</field>
+            <field name="codigo">05</field>
+        </record>
+        <record id="svfe_doc_contingencia_5" model="sv_fe.doc_contingencia">
+            <field name="name">Nota de Débito Electrónica</field>
+            <field name="codigo">06</field>
+        </record>
+        <record id="svfe_doc_contingencia_6" model="sv_fe.doc_contingencia">
+            <field name="name">Factura de Exportación Electrónica</field>
+            <field name="codigo">11</field>
+        </record>
+        <record id="svfe_doc_contingencia_7" model="sv_fe.doc_contingencia">
+            <field name="name">Factura de Sujeto Excluido Electrónica</field>
+            <field name="codigo">14</field>
+        </record>
+    </data>
+</odoo>

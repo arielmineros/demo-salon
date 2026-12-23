@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_retention_landscape" model="report.paperformat">
+        <field name="name">Retenciones de renta (horizontal)</field>
+        <field name="format">Letter</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">25</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_retention_monthly" model="ir.actions.report">
+        <field name="name">Reporte mensual de retenciones</field>
+        <field name="model">sv.retention.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_retenciones_renta.report_retention_monthly</field>
+        <field name="report_file">sv_retenciones_renta.report_retention_monthly</field>
+        <field name="print_report_name">'Retenciones de renta'</field>
+        <field name="paperformat_id" ref="paperformat_retention_landscape"/>
+        <field name="binding_model_id" ref="model_sv_retention_record"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_retention_annual" model="ir.actions.report">
+        <field name="name">Reporte anual de retenciones</field>
+        <field name="model">sv.retention.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_retenciones_renta.report_retention_annual</field>
+        <field name="report_file">sv_retenciones_renta.report_retention_annual</field>
+        <field name="print_report_name">'Retenciones de renta anual'</field>
+        <field name="paperformat_id" ref="paperformat_retention_landscape"/>
+        <field name="binding_model_id" ref="model_sv_retention_record"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_retention_accounting" model="ir.actions.report">
+        <field name="name">Reporte contable de retenciones</field>
+        <field name="model">sv.retention.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_retenciones_renta.report_retention_accounting</field>
+        <field name="report_file">sv_retenciones_renta.report_retention_accounting</field>
+        <field name="print_report_name">'Retenciones de renta contable'</field>
+        <field name="paperformat_id" ref="paperformat_retention_landscape"/>
+        <field name="binding_model_id" ref="model_sv_retention_record"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

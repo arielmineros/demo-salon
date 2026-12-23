@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--Report action for quedan supplier-->
+        <!-- <report id="supplier_document"
+                string="Quedan Proveedor"
+                model="sv.quedan"
+                report_type="qweb-pdf"
+                file="sv_quedan.repor_supplier_document"
+                name="sv_quedan.repor_supplier_document"
+                menu="False"
+                print_report_name="'Quedan n: - '+object.name"
+                /> -->
+<record id="supplier_document" model="ir.actions.report">
+            <field name="name">Quedan Proveedor</field>
+            <field name="model">sv.quedan</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_quedan.report_supplier_document</field>
+            <field name="report_file">sv_quedan.report_supplier_document</field>
+            <field name="print_report_name">'Quedan n: - ' + (object.name or '')</field>
+            <field name="binding_model_id" ref="model_sv_quedan"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="sv_quedan.papel"/>
+        </record>
+
+
+        <!--Template view for quedan supplier-->    
+  <template id="report_supplier_document">
+                        <t t-set="company" t-value="env.company"/>
+                            <main>
+                                <t t-call="web.html_container">
+                                    <t t-foreach="docs" t-as="o">
+                                        <!-- La primera impresión (print_count == 0 antes de generar el PDF) es ORIGINAL; las demás son COPIA -->
+                                        <t t-set="watermark" t-value="'ORIGINAL' if not o.print_count else 'COPIA'"/>
+                                        <div class="page" style="position:relative; font-family:'Cambria',serif; font-size:13px; color:#000;">
+
+                                            <!-- MARCA DE AGUA -->
+                                            <div style="position:absolute; top:120px; left:0; width:100%; text-align:center; z-index:0; pointer-events:none;">
+                                                <span t-esc="watermark"
+                                                      t-attf-style="display:inline-block; font-size:130px; font-weight:bold; letter-spacing:10px; color:{{ 'rgba(31,122,31,0.08)' if watermark == 'ORIGINAL' else 'rgba(176,0,0,0.08)' }}; -webkit-transform:rotate(-30deg); transform:rotate(-30deg);"/>
+                                            </div>
+
+                                            <div style="position:relative; z-index:1;">
+                                                
+                        <!-- 🔹 ENCABEZADO UNIFICADO CORREGIDO -->
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+
+                            <!-- 🔸 Logo + Nombre -->
+                            <div style="display:flex; flex-direction:column; align-items:flex-start;">
+                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" 
+                                    style="max-height:60px; max-width:120px; margin-bottom:2px;" alt="Logo"/>
+                                <div style="text-align:left;">
+                                    <h3 style="margin:0; font-size:16px; font-weight:bold;"><t t-esc="company.name"/></h3>
+                                    <p style="margin:0; font-size:12px;"><t t-esc="company.partner_id.street"/></p>
+                                    <p t-if="company.phone" style="margin:0; font-size:12px;">Tel.: <t t-esc="company.phone"/></p>
+                                </div>
+                            </div>
+
+                            <!-- 🔸 Datos del Quedan + Cuadro alineados -->
+                            <div style="display:flex; flex-direction:column; align-items:flex-end; text-align:right;">
+                                <div style="font-size:13px; line-height:1.2; margin-bottom:4px;">
+                                    <strong>QUEDAN</strong><br/>
+                                    Control N°: <strong><span t-esc="(o.name or '')[-6:]"/></strong><br/>
+                                    Fecha: <span t-esc="(o.create_date - datetime.timedelta(hours=6)).strftime('%d/%m/%Y')"/>
+                                </div>
+
+                                <div style="font-size:9px; border:1px solid #000; padding:3px; text-align:center; line-height:1.2; display:inline-block;">
+                                    ESTE DOCUMENTO QUEDA SIN EFECTO<br/>
+                                    UNA VEZ SE REALICE EL ABONO<br/>
+                                    ELECTRÓNICO A LA CUENTA BANCARIA
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr style="margin:8px 0; border-top:1px solid #000;"/>
+                        <!-- FECHA Y LUGAR -->
+                        <div style="text-align:right; margin-bottom:20px; font-size:14px;">
+                            San Salvador, 
+                            <span t-esc="o.create_date.strftime('%d')"/> de 
+                            <span t-esc="o.create_date.strftime('%b').replace('Jan','Enero').replace('Feb','Febrero').replace('Mar','Marzo').replace('Apr','Abril').replace('May','Mayo').replace('Jun','Junio').replace('Jul','Julio').replace('Aug','Agosto').replace('Sep','Septiembre').replace('Oct','Octubre').replace('Nov','Noviembre').replace('Dec','Diciembre')"/>
+                            de <span t-esc="o.create_date.strftime('%Y')"/>.
+                        </div>
+
+                        <!-- CUERPO PRINCIPAL -->
+                        <div style="margin:0 40px; text-align:justify; font-size:15px;">
+                            <p style="margin-bottom:10px;">
+                                Recibimos de el(los) documento(s) detallado(s) a continuación:
+                            </p>
+                            <p>
+                                A la orden de: <br/>
+                                <strong style="text-transform:uppercase; font-size:16px;">
+                                    <u><t t-esc="o.partner_id.name"/></u>
+                                </strong>
+                            </p>
+                            <div><strong>Concepto:</strong> <span t-esc="o.descripcionxd"/></div>
+                            <p>
+                                Factura(s) No.: 
+                                <strong><u><t t-esc="o.get_report_document()"/></u></strong><br/>
+                                Por un total de: 
+                                <strong style="font-size:16px;">
+                                    $<t t-esc="o.amount" t-options="{'widget':'float','precision':2}"/>
+                                </strong><br/>
+                                Para su correspondiente revisión y que cancelaremos en fecha:
+                                <strong><u><t t-esc="o.payment_term"/></u></strong>
+                            </p>
+                         
+                        </div>
+                          <!-- 🔹 NOTAS AJUSTADAS -->
+        <div class="row" style="font-size:11px; margin-top:10px;">
+            <div class="col-12" style="text-align:left;">
+                <div style="border:1px solid #000; padding:3px; display:inline-block;">
+                    <strong>NOTAS:</strong> DIAS DE PAGO <br/>
+                    VIERNES ELECTRONICAMENTE <br/>
+                </div>
+            </div>
+        </div>
+
+
+                        <!-- FIRMA -->
+                        <div style="margin-top:40px; text-align:right; margin-right:60px; font-size:13px;">
+                            <div style="border-top:1px solid #000; width:250px; margin-left:auto; padding-top:3px;">
+                                <strong>Firma autorizada</strong>
+                            </div>
+                        </div>
+
+                        <!-- ETIQUETA COPIA -->
+                        <div style="text-align:right; font-style:italic; margin-top:15px; font-size:11px; color:#555;">
+                            <t t-esc="watermark"/>
+                        </div>
+
+                    </div>
+                </div>
+            </t>
+        </t>
+    </main>
+</template>
+
+    </data>
+</odoo>

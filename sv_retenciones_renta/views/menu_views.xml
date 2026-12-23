@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sv_retention_root" name="Retenciones Renta" sequence="60"
+              web_icon="sv_retenciones_renta,static/description/icon.png"
+              groups="group_sv_retention_user"/>
+
+    <menuitem id="menu_sv_retention_records" name="Retenciones" parent="menu_sv_retention_root" sequence="10"/>
+    <menuitem id="menu_sv_retention_record_all" name="Retenciones" parent="menu_sv_retention_records"
+              action="action_sv_retention_record" sequence="10"/>
+    <menuitem id="menu_sv_retention_record_invoice" name="Retenciones de proveedores" parent="menu_sv_retention_records"
+              action="action_sv_retention_record_invoice" sequence="20"/>
+    <menuitem id="menu_sv_retention_record_payroll" name="Retenciones de nómina" parent="menu_sv_retention_records"
+              action="action_sv_retention_record_payroll" sequence="30"/>
+    <menuitem id="menu_sv_retention_payroll_wizard" name="Generar desde nómina" parent="menu_sv_retention_records"
+              action="action_sv_retention_payroll_wizard" sequence="40" groups="om_hr_payroll.group_hr_payroll_user"/>
+
+    <menuitem id="menu_sv_retention_period" name="Períodos fiscales" parent="menu_sv_retention_root"
+              action="action_sv_retention_period" sequence="20"/>
+
+    <menuitem id="menu_sv_retention_f14_root" name="Declaración F-14" parent="menu_sv_retention_root" sequence="30"/>
+    <menuitem id="menu_sv_retention_f14" name="Declaraciones F-14" parent="menu_sv_retention_f14_root"
+              action="action_sv_retention_f14" sequence="10"/>
+    <menuitem id="menu_sv_retention_f14_wizard" name="Preparar F-14" parent="menu_sv_retention_f14_root"
+              action="action_sv_retention_f14_wizard" sequence="20" groups="group_sv_retention_manager"/>
+
+    <menuitem id="menu_sv_retention_f910_root" name="Informe anual F-910" parent="menu_sv_retention_root" sequence="40"/>
+    <menuitem id="menu_sv_retention_f910" name="Informes F-910" parent="menu_sv_retention_f910_root"
+              action="action_sv_retention_f910" sequence="10"/>
+    <menuitem id="menu_sv_retention_f910_wizard" name="Preparar F-910" parent="menu_sv_retention_f910_root"
+              action="action_sv_retention_f910_wizard" sequence="20" groups="group_sv_retention_manager"/>
+
+    <menuitem id="menu_sv_retention_reports" name="Reportes" parent="menu_sv_retention_root"
+              action="action_sv_retention_report_wizard" sequence="50"/>
+
+    <menuitem id="menu_sv_retention_config" name="Configuración" parent="menu_sv_retention_root" sequence="90"
+              groups="group_sv_retention_manager"/>
+    <menuitem id="menu_sv_retention_settings" name="Ajustes" parent="menu_sv_retention_config"
+              action="action_sv_retention_settings" sequence="5"/>
+    <menuitem id="menu_sv_retention_type" name="Tipos de retención" parent="menu_sv_retention_config"
+              action="action_sv_retention_type" sequence="10"/>
+    <menuitem id="menu_sv_retention_income_code" name="Códigos de ingreso" parent="menu_sv_retention_config"
+              action="action_sv_retention_income_code" sequence="20"/>
+    <menuitem id="menu_sv_retention_country" name="Códigos de país MH" parent="menu_sv_retention_config"
+              action="action_sv_retention_country" sequence="30"/>
+</odoo>

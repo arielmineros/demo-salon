@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_tributo_20" model="sv_fe.tributo">
+            <field name="name">Impuesto al Valor Agregado 13%</field>
+            <field name="codigo">20</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_C3" model="sv_fe.tributo">
+            <field name="name">Impuesto al Valor Agregado (exportaciones) 0%</field>
+            <field name="codigo">C3</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_59" model="sv_fe.tributo">
+            <field name="name">Turismo: por alojamiento (5%)</field>
+            <field name="codigo">59</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_71" model="sv_fe.tributo">
+            <field name="name">Turismo: salida del país por vía aérea $7.00</field>
+            <field name="codigo">71</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_D1" model="sv_fe.tributo">
+            <field name="name">FOVIAL ($0.20 Ctvs. por galón)</field>
+            <field name="codigo">D1</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_C8" model="sv_fe.tributo">
+            <field name="name">COTRANS ($0.10 Ctvs. por galón)</field>
+            <field name="codigo">C8</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_D5" model="sv_fe.tributo">
+            <field name="name">Otras tasas casos especiales</field>
+            <field name="codigo">D5</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_D4" model="sv_fe.tributo">
+            <field name="name">Otros impuestos casos especiales</field>
+            <field name="codigo">D4</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_A8" model="sv_fe.tributo">
+            <field name="name">Impuesto Especial al Combustible (0%, 0.5%, 1%)</field>
+            <field name="codigo">A8</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_57" model="sv_fe.tributo">
+            <field name="name">Impuesto industria de Cemento</field>
+            <field name="codigo">57</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_90" model="sv_fe.tributo">
+            <field name="name">Impuesto especial a la primera matrícula</field>
+            <field name="codigo">90</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_D4" model="sv_fe.tributo">
+            <field name="name">Otros impuestos casos especiales</field>
+            <field name="codigo">D4</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_D5" model="sv_fe.tributo">
+            <field name="name">Otras tasas casos especiales</field>
+            <field name="codigo">D5</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_A6" model="sv_fe.tributo">
+            <field name="name">Impuesto ad- valorem, armas de fuego, municiones explosivas y artículos similares </field>
+            <field name="codigo">A6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_C5" model="sv_fe.tributo">
+            <field name="name">Impuesto ad- valorem por diferencial de precios de bebidas  alcohólicas (8%) </field>
+            <field name="codigo">C5</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_C6" model="sv_fe.tributo">
+            <field name="name">Impuesto ad- valorem por diferencial de precios al tabaco cigarrillos (39%)</field>
+            <field name="codigo">C6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_C7" model="sv_fe.tributo">
+            <field name="name">Impuesto ad- valorem por diferencial de precios al tabaco cigarros (100%) </field>
+            <field name="codigo">C7</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_19" model="sv_fe.tributo">
+            <field name="name">Fabricante de Bebidas Gaseosas, Isotónicas, Deportivas,Fortificantes, Energizante o Estimulante </field>
+            <field name="codigo">19</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_28" model="sv_fe.tributo">
+            <field name="name">Importador de Bebidas Gaseosas, Isotónicas, Deportivas,Fortificantes, Energizante o Estimulante </field>
+            <field name="codigo">28</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_31" model="sv_fe.tributo">
+            <field name="name">Detallistas o Expendedores de Bebidas Alcohólicas</field>
+            <field name="codigo">31</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_32" model="sv_fe.tributo">
+            <field name="name">Fabricante de Cerveza</field>
+            <field name="codigo">32</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_33" model="sv_fe.tributo">
+            <field name="name">Importador de Cerveza</field>
+            <field name="codigo">33</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_34" model="sv_fe.tributo">
+            <field name="name">Fabricante de Productos de Tabaco</field>
+            <field name="codigo">34</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_35" model="sv_fe.tributo">
+            <field name="name">Importador de Productos de Tabaco</field>
+            <field name="codigo">35</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_36" model="sv_fe.tributo">
+            <field name="name">Fabricante de Armas de Fuego, Municiones y Artículos Similares</field>
+            <field name="codigo">36</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_37" model="sv_fe.tributo">
+            <field name="name">Importador de Arma de Fuego, Munición y Artículos. Similares</field>
+            <field name="codigo">37</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_38" model="sv_fe.tributo">
+            <field name="name">Fabricante de Explosivos</field>
+            <field name="codigo">38</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_39" model="sv_fe.tributo">
+            <field name="name">Importador de Explosivos</field>
+            <field name="codigo">39</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_42" model="sv_fe.tributo">
+            <field name="name">Fabricante de Productos Pirotécnicos</field>
+            <field name="codigo">42</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_43" model="sv_fe.tributo">
+            <field name="name">Importador de Productos Pirotécnicos</field>
+            <field name="codigo">43</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_44" model="sv_fe.tributo">
+            <field name="name">Productor de Tabaco</field>
+            <field name="codigo">44</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_50" model="sv_fe.tributo">
+            <field name="name">Distribuidor de Bebidas Gaseosas, Isotónicas, Deportivas,Fortificantes, Energizante o Estimulante </field>
+            <field name="codigo">50</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_51" model="sv_fe.tributo">
+            <field name="name">Bebidas Alcohólicas</field>
+            <field name="codigo">51</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_52" model="sv_fe.tributo">
+            <field name="name">Cerveza</field>
+            <field name="codigo">52</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_53" model="sv_fe.tributo">
+            <field name="name">Productos del Tabaco</field>
+            <field name="codigo">53</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_54" model="sv_fe.tributo">
+            <field name="name">Bebidas Carbonatadas o Gaseosas Simples o Endulzadas</field>
+            <field name="codigo">54</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_55" model="sv_fe.tributo">
+            <field name="name">Otros Específicos</field>
+            <field name="codigo">55</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_58" model="sv_fe.tributo">
+            <field name="name">Alcohol</field>
+            <field name="codigo">58</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_77" model="sv_fe.tributo">
+            <field name="name">Importador de Jugos, Néctares, Bebidas con Jugo y Refrescos</field>
+            <field name="codigo">77</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_78" model="sv_fe.tributo">
+            <field name="name">Distribuidor de Jugos, Néctares, Bebidas con Jugo y Refrescos</field>
+            <field name="codigo">78</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_79" model="sv_fe.tributo">
+            <field name="name">Sobre Llamadas Telefónicas Provenientes del Ext.</field>
+            <field name="codigo">79</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_85" model="sv_fe.tributo">
+            <field name="name">Detallista de Jugos, Néctares, Bebidas con Jugo y Refrescos</field>
+            <field name="codigo">85</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_86" model="sv_fe.tributo">
+            <field name="name">Fabricante de Preparaciones Concentradas o en Polvo para la Elaboración de Bebidas </field>
+            <field name="codigo">86</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_91" model="sv_fe.tributo">
+            <field name="name">Fabricante de Jugos, Néctares, Bebidas con Jugo y Refrescos</field>
+            <field name="codigo">91</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_92" model="sv_fe.tributo">
+            <field name="name">Importador de Preparaciones Concentradas o en Polvo para la Elaboración de Bebidas </field>
+            <field name="codigo">92</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_A1" model="sv_fe.tributo">
+            <field name="name">Específicos y Ad-Valorem</field>
+            <field name="codigo">A1</field>
+        </record>
+        <record id="svfe_tributo_A5" model="sv_fe.tributo">
+            <field name="name">Bebidas Gaseosas, Isotónicas, Deportivas, Fortificantes, Energizantes o Estimulantes</field>
+            <field name="codigo">A5</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_A7" model="sv_fe.tributo">
+            <field name="name">Alcohol Etílico</field>
+            <field name="codigo">A7</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_tributo_A9" model="sv_fe.tributo">
+            <field name="name">Sacos Sintéticos</field>
+            <field name="codigo">A9</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

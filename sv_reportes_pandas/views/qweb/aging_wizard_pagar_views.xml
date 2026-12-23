@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_aging_report_payable_wizard_form" model="ir.ui.view">
+        <field name="name">aging.report.payable.wizard.form</field>
+        <field name="model">aging.report.payable.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Estado de Cuenta - Facturas por Pagar</h1>
+                        <p>Configure los parámetros para generar el reporte de antigüedad de cuentas por pagar</p>
+                    </div>
+                    
+                    <group>
+                        <group name="dates" string="Período del Reporte">
+                            <field name="date_from" 
+                                   placeholder="Dejar vacío para incluir todas las facturas"/>
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}" />
+                        </group>
+                        
+                        <group name="filters" string="Filtros">
+                            <field name="partner_id" options="{'no_create': true}" />
+                            <field name="period_length" />
+                            <field name="include_not_due" />
+                            <field name="show_invoice_detail" />
+                        </group>
+                    </group>
+                    
+                    <div class="oe_clear">
+                        <p class="text-muted">
+                            <strong>Nota:</strong> El reporte agrupará las facturas vencidas en períodos de 
+                            <field name="period_length" readonly="1" class="oe_inline"/> días.
+                            Por ejemplo: 1-30 días, 31-60 días, etc.
+                        </p>
+                        <p class="text-muted">
+                            <strong>Fecha Desde:</strong> Si se deja vacía, se mostrarán todas las facturas 
+                            desde el inicio hasta la fecha indicada en "Fecha Hasta".
+                        </p>
+                        <p class="text-muted">
+                            <strong>Fecha Hasta:</strong> El reporte mostrará únicamente facturas que tengan 
+                            saldo pendiente a esta fecha. Las facturas pagadas antes o en esta fecha no 
+                            aparecerán en el reporte.
+                        </p>
+                        <p class="text-muted">
+                            <strong>Detalle de Facturas:</strong> Si marca esta opción, el reporte mostrará 
+                            cada factura individual debajo del resumen de cada proveedor.
+                        </p>
+                    </div>
+                    
+                    <footer>
+                        <button name="action_print_report"
+                            string="Generar Reporte"
+                            type="object"
+                            class="btn-primary" />
+                        <button string="Cancelar"
+                            class="btn-secondary"
+                            special="cancel" />
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aging_report_payable_wizard" model="ir.actions.act_window">
+        <field name="name">Estado de Cuenta Por Pagar</field>
+        <field name="res_model">aging.report.payable.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_aging_report_payable"
+        name="Estado de Cuentas por Pagar"
+        parent="account.menu_finance_reports"
+        action="action_aging_report_payable_wizard"
+        sequence="995" />
+
+</odoo>

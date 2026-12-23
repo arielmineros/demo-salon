@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Orden de Producción (mrp.report_mrporder):
+        - Activa el correlativo en la tabla de componentes.
+        - Activa la columna "Consumo real" solo cuando la orden está en borrador.
+        - Agrega el bloque de firmas al final del documento.
+    -->
+    <template id="report_mrporder_sv_produccion" inherit_id="mrp.report_mrporder">
+        <xpath expr="//t[@t-call='mrp.report_mrp_production_components']" position="before">
+            <t t-set="sv_mostrar_correlativo" t-value="True"/>
+            <t t-set="sv_mostrar_consumo_real" t-value="o.state == 'draft'"/>
+        </xpath>
+
+        <xpath expr="//div[@t-if='o.move_raw_ids']" position="after">
+            <div class="row mt-5 pt-5" style="page-break-inside: avoid;">
+                <div class="col-5 text-center">
+                    <div style="border-top: 1px solid #000; margin-top: 60px;"/>
+                    <strong>Encargado de digitación</strong><br/>
+                    <span>Nombre y firma</span>
+                </div>
+                <div class="col-2"/>
+                <div class="col-5 text-center">
+                    <div style="border-top: 1px solid #000; margin-top: 60px;"/>
+                    <strong>Jefe de producción</strong><br/>
+                    <span>Nombre y firma</span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!--
+        Tabla de componentes: las columnas "N°" y "Consumo real" solo se muestran
+        cuando la sub-plantilla es llamada desde la Orden de Producción (variables
+        sv_mostrar_correlativo / sv_mostrar_consumo_real), para no alterar el
+        reporte de órdenes de trabajo.
+    -->
+    <template id="report_mrp_production_components_sv_produccion" inherit_id="mrp.report_mrp_production_components">
+        <xpath expr="//thead/tr/th[1]" position="before">
+            <th t-if="sv_mostrar_correlativo" class="text-center" style="width: 5%;">N°</th>
+        </xpath>
+        <xpath expr="//tbody/tr/td[1]" position="before">
+            <td t-if="sv_mostrar_correlativo" class="text-center">
+                <span t-field="raw_line.sv_correlativo"/>
+            </td>
+        </xpath>
+        <xpath expr="//thead/tr" position="inside">
+            <th t-if="sv_mostrar_consumo_real" class="text-center" style="width: 20%;">Consumo real</th>
+        </xpath>
+        <xpath expr="//tbody/tr" position="inside">
+            <td t-if="sv_mostrar_consumo_real" style="height: 32px; border: 1px solid #000;"/>
+        </xpath>
+    </template>
+
+</odoo>

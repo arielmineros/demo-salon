@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Número de factura (invoice) que se manda al datáfono: 12 dígitos, único por transacción. -->
+        <record id="seq_bac_invoice" model="ir.sequence">
+            <field name="name">BAC Credomatic - Factura datáfono</field>
+            <field name="code">sv_pos_bac.invoice</field>
+            <field name="prefix"></field>
+            <field name="padding">12</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

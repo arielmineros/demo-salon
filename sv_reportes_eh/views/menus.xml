@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        El Panel financiero queda como primer menú de Facturación/Contabilidad.
+        account.menu_finance no tiene acción propia: Odoo abre el primer submenú
+        visible por secuencia. El tablero nativo de diarios usa sequence=1, así
+        que el Panel (sequence=0) se abre al entrar al módulo. Quien no tenga
+        el grupo EH no ve el Panel y sigue entrando al tablero nativo.
+    -->
+    <record id="sv_panel_eh.menu_eh_account_dashboard" model="ir.ui.menu">
+        <field name="sequence">0</field>
+    </record>
+</odoo>

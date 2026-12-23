@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!--
+        Vacaciones pagadas por adelantado e incapacidad: planillas aparte, como en el Odoo 14 de
+        Biggest. Solo el salario es una regla propia; lo demás son las mismas reglas de la planilla
+        ordinaria (mismas cuentas contables por departamento).
+    -->
+    <record id="vacation_rule_basic" model="hr.salary.rule">
+        <field name="name">Salario básico</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="om_hr_payroll.BASIC"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_vacation_salary()</field>
+        </record>
+    <record id="sick_leave_rule_basic" model="hr.salary.rule">
+        <field name="name">Salario básico (incapacidad)</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="om_hr_payroll.BASIC"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_sick_leave_pay()</field>
+        </record>
+
+<!-- Vacaciones Gozadas del Odoo 14: la quincena de vacación completa (horas, viáticos, préstamos y
+     descuentos) más el 30 %. -->
+<record id="structure_vacation" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('vacation_rule_basic'), ref('regular_rule_overtime_day'), ref('regular_rule_night_shift'), ref('regular_rule_holiday_day'), ref('regular_rule_vacation_premium'), ref('regular_rule_gross'), ref('regular_rule_isss'), ref('regular_rule_pension'), ref('regular_rule_income_tax'), ref('regular_rule_fsv'), ref('regular_rule_bank_loan'), ref('regular_rule_pgr'), ref('regular_rule_personal_loan'), ref('regular_rule_other_deduction'), ref('regular_rule_housing'), ref('regular_rule_housing_tax'), ref('regular_rule_net'), ref('regular_rule_isss_employer'), ref('regular_rule_pension_employer'), ref('regular_rule_insaforp')])]"/></record>
+<!-- Sueldo Quincenal (incapacidad) del Odoo 14 -->
+<record id="structure_sick_leave" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('regular_rule_late'), ref('sick_leave_rule_basic'), ref('regular_rule_gross'), ref('regular_rule_isss'), ref('regular_rule_pension'), ref('regular_rule_income_tax'), ref('regular_rule_other_deduction'), ref('regular_rule_housing'), ref('regular_rule_housing_tax'), ref('regular_rule_net'), ref('regular_rule_isss_employer'), ref('regular_rule_pension_employer'), ref('regular_rule_insaforp')])]"/></record>
+</odoo>

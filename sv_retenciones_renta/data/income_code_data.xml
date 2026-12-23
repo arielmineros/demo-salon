@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apéndice "Código de retenciones de impuesto sobre la renta" del manual F-14 v16 (octubre 2025),
+     Ministerio de Hacienda, págs. 17 y 18. -->
+<odoo noupdate="1">
+    <record id="income_code_01" model="sv.retention.income.code">
+        <field name="code">01</field>
+        <field name="name">Servicios de carácter permanente</field>
+        <field name="category">acreditable</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_05" model="sv.retention.income.code">
+        <field name="code">05</field>
+        <field name="name">Rentas de personas jurídicas domiciliadas provenientes de depósitos de dinero</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_06" model="sv.retention.income.code">
+        <field name="code">06</field>
+        <field name="name">Rentas de personas jurídicas domiciliadas provenientes de títulos valores</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_07" model="sv.retention.income.code">
+        <field name="code">07</field>
+        <field name="name">Retenciones por actividades agropecuarias</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_08" model="sv.retention.income.code">
+        <field name="code">08</field>
+        <field name="name">Retenciones por juicios ejecutivos</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_09" model="sv.retention.income.code">
+        <field name="code">09</field>
+        <field name="name">Otras retenciones</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_11" model="sv.retention.income.code">
+        <field name="code">11</field>
+        <field name="name">Servicios sin dependencia laboral</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_19" model="sv.retention.income.code">
+        <field name="code">19</field>
+        <field name="name">Costos y gastos incurridos sujetos a retención y entero</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_20" model="sv.retention.income.code">
+        <field name="code">20</field>
+        <field name="name">Valores garantizados por seguro dotal u otros tipos de seguros</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_21" model="sv.retention.income.code">
+        <field name="code">21</field>
+        <field name="name">Otros servicios sin dependencia laboral</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_22" model="sv.retention.income.code">
+        <field name="code">22</field>
+        <field name="name">Transferencia de bienes intangibles por personas naturales domiciliadas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_23" model="sv.retention.income.code">
+        <field name="code">23</field>
+        <field name="name">Transferencia de bienes intangibles por personas jurídicas domiciliadas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_24" model="sv.retention.income.code">
+        <field name="code">24</field>
+        <field name="name">Por uso o concesión de uso, de derechos de bienes tangibles e intangibles a personas naturales domiciliadas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_25" model="sv.retention.income.code">
+        <field name="code">25</field>
+        <field name="name">Por uso o concesión de uso, de derechos de bienes tangibles e intangibles a personas jurídicas domiciliadas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_26" model="sv.retention.income.code">
+        <field name="code">26</field>
+        <field name="name">Operaciones de renta y asimiladas a rentas a personas domiciliadas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_27" model="sv.retention.income.code">
+        <field name="code">27</field>
+        <field name="name">Retenciones por servicios de arrendamiento a personas naturales</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_48" model="sv.retention.income.code">
+        <field name="code">48</field>
+        <field name="name">Indemnizaciones por daños</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_80" model="sv.retention.income.code">
+        <field name="code">80</field>
+        <field name="name">Servicios de carácter permanente con subordinación o dependencia laboral sin contribuciones sociales (jubilados y pensionados)</field>
+        <field name="category">acreditable</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_81" model="sv.retention.income.code">
+        <field name="code">81</field>
+        <field name="name">Servicios de carácter permanente sin retención prestado por jubilados y pensionados</field>
+        <field name="category">acreditable</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_82" model="sv.retention.income.code">
+        <field name="code">82</field>
+        <field name="name">Pago de sueldos caídos con retención</field>
+        <field name="category">acreditable</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_83" model="sv.retention.income.code">
+        <field name="code">83</field>
+        <field name="name">Pago de sueldos caídos sin retención</field>
+        <field name="category">acreditable</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_84" model="sv.retention.income.code">
+        <field name="code">84</field>
+        <field name="name">Pago de dietas</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_85" model="sv.retention.income.code">
+        <field name="code">85</field>
+        <field name="name">Indemnizaciones laborales</field>
+        <field name="category">acreditable</field>
+    </record>
+    <record id="income_code_28" model="sv.retention.income.code">
+        <field name="code">28</field>
+        <field name="name">Rentas de personas naturales domiciliadas provenientes de títulos valores</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_29" model="sv.retention.income.code">
+        <field name="code">29</field>
+        <field name="name">Premios o ganancia de domiciliadas provenientes de concursos, rifas, sorteos o juegos de azar o de habilidad</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_30" model="sv.retention.income.code">
+        <field name="code">30</field>
+        <field name="name">Rentas obtenidas en el país de no domiciliadas por rendimiento del capital invertido, títulos valores, otros</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_31" model="sv.retention.income.code">
+        <field name="code">31</field>
+        <field name="name">Por uso o concesión de uso, de derechos de bienes tangibles e intangibles a no domiciliados</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_32" model="sv.retention.income.code">
+        <field name="code">32</field>
+        <field name="name">Transferencia de bienes intangibles por no domiciliados</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_33" model="sv.retention.income.code">
+        <field name="code">33</field>
+        <field name="name">Rentas obtenidas en el país por personas no domiciliadas</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_34" model="sv.retention.income.code">
+        <field name="code">34</field>
+        <field name="name">Servicios utilizados en el país por actividades originadas en el exterior</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_35" model="sv.retention.income.code">
+        <field name="code">35</field>
+        <field name="name">Pagos efectuados a casa matriz (no domiciliadas) por filiales y/o sucursales domiciliadas</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_36" model="sv.retention.income.code">
+        <field name="code">36</field>
+        <field name="name">Servicio de transporte internacional a personas no domiciliadas</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_37" model="sv.retention.income.code">
+        <field name="code">37</field>
+        <field name="name">Servicios por aseguradoras, reaseguradoras, afianzadoras, reafianzadoras y corredores de reaseguros no domiciliados</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_38" model="sv.retention.income.code">
+        <field name="code">38</field>
+        <field name="name">Servicios de financiamiento por instituciones financieras no domiciliadas</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_39" model="sv.retention.income.code">
+        <field name="code">39</field>
+        <field name="name">Operaciones con intangibles o uso concesión de uso de derechos de bienes tangibles e intangibles a no domiciliados</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_40" model="sv.retention.income.code">
+        <field name="code">40</field>
+        <field name="name">Rentas de personas constituidas, domiciliadas o residentes en países con regímenes fiscales preferentes o paraísos fiscales</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_41" model="sv.retention.income.code">
+        <field name="code">41</field>
+        <field name="name">Premios o ganancias de no domiciliadas provenientes de concursos, rifas, sorteos o juegos de azar o de habilidad</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_42" model="sv.retention.income.code">
+        <field name="code">42</field>
+        <field name="name">Otras retenciones</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_43" model="sv.retention.income.code">
+        <field name="code">43</field>
+        <field name="name">Pago o acreditación de utilidades a socios, accionistas, asociados, fideicomisarios, partícipes, inversionistas o beneficiarios</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_44" model="sv.retention.income.code">
+        <field name="code">44</field>
+        <field name="name">Pago o acreditación de utilidades a sujetos no domiciliados en El Salvador</field>
+        <field name="category">definitiva</field>
+        <field name="non_domiciled" eval="True"/>
+    </record>
+    <record id="income_code_45" model="sv.retention.income.code">
+        <field name="code">45</field>
+        <field name="name">Pago o acreditación en disminución de capital o patrimonio (parte correspondiente a capitalizaciones o reinversión de utilidades)</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_46" model="sv.retention.income.code">
+        <field name="code">46</field>
+        <field name="name">Préstamos, mutuos, anticipos o financiamientos (en dinero o bienes en especie)</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_47" model="sv.retention.income.code">
+        <field name="code">47</field>
+        <field name="name">Rentas a personas naturales domiciliadas en concepto de intereses, premios y otras utilidades provenientes de depósitos en dinero</field>
+        <field name="category">definitiva</field>
+        <field name="note">Art. 123 inciso tercero del Código Tributario: el NIT puede ir con 14 ceros y el nombre como VARIOS.</field>
+    </record>
+    <record id="income_code_49" model="sv.retention.income.code">
+        <field name="code">49</field>
+        <field name="name">Sobre ingresos por remuneraciones con o sin dependencia laboral prestados a inversionistas</field>
+        <field name="category">definitiva</field>
+    </record>
+    <record id="income_code_60" model="sv.retention.income.code">
+        <field name="code">60</field>
+        <field name="name">Servicios de carácter permanente con subordinación o dependencia laboral (Tramo I de las tablas de retención)</field>
+        <field name="category">sin_retencion</field>
+        <field name="payroll" eval="True"/>
+    </record>
+    <record id="income_code_70" model="sv.retention.income.code">
+        <field name="code">70</field>
+        <field name="name">Indemnizaciones por despido, retiro voluntario, muerte, incapacidad, accidente o enfermedad (según ley)</field>
+        <field name="category">no_gravado</field>
+    </record>
+    <record id="income_code_71" model="sv.retention.income.code">
+        <field name="code">71</field>
+        <field name="name">Valores garantizados por seguro dotal u otros tipos de seguros (según ley)</field>
+        <field name="category">no_gravado</field>
+    </record>
+    <record id="income_code_72" model="sv.retention.income.code">
+        <field name="code">72</field>
+        <field name="name">Remuneraciones, compensaciones y gastos de representación por servicios en el exterior de funcionarios o empleados de gobierno (según ley)</field>
+        <field name="category">no_gravado</field>
+    </record>
+</odoo>

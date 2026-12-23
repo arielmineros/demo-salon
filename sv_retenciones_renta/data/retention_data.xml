@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Código de país de El Salvador en la tabla de países del manual F-14 v16 (pág. 19) -->
+    <record id="base.sv" model="res.country">
+        <field name="sv_mh_code">9300</field>
+    </record>
+
+    <!-- Tipos de retención de la nómina. No llevan porcentaje: el ISR de empleados sale de las tablas de
+         retención que calcula sv_rrhh. Las retenciones de proveedores se configuran por empresa, con el
+         porcentaje y su base legal (ver README). -->
+    <record id="retention_type_payroll" model="sv.retention.type">
+        <field name="sequence">1</field>
+        <field name="name">Servicios de carácter permanente (planilla)</field>
+        <field name="code">PLANILLA</field>
+        <field name="beneficiary_type">natural</field>
+        <field name="domicile">1</field>
+        <field name="origin">payroll</field>
+        <field name="classification">acreditable</field>
+        <field name="base_type">payroll</field>
+        <field name="income_code_id" ref="income_code_01"/>
+        <field name="description">Empleados con subordinación o dependencia laboral. Sin retención en el mes se informa
+            con el código 60.</field>
+    </record>
+
+    <record id="retention_type_payroll_fees" model="sv.retention.type">
+        <field name="sequence">2</field>
+        <field name="name">Servicios sin dependencia laboral (honorarios en planilla)</field>
+        <field name="code">HONORARIOS_PLANILLA</field>
+        <field name="beneficiary_type">natural</field>
+        <field name="domicile">1</field>
+        <field name="origin">payroll</field>
+        <field name="classification">acreditable</field>
+        <field name="base_type">gross</field>
+        <field name="income_code_id" ref="income_code_11"/>
+        <field name="description">Contratos de servicios profesionales pagados en la planilla (regla SV_ISR_FEES).</field>
+    </record>
+</odoo>

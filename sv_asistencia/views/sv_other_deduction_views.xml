@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_other_deduction_view_list" model="ir.ui.view">
+        <field name="name">sv.other.deduction.list</field>
+        <field name="model">sv.other.deduction</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="locked" column_invisible="True"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="date"/>
+                <field name="type_id"/>
+                <field name="name"/>
+                <field name="amount" sum="Total"/>
+                <field name="close_id" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                       decoration-success="state == 'approved'" decoration-muted="state == 'cancel'"/>
+                <button name="action_approve" type="object" string="Aprobar" icon="fa-check"
+                        invisible="state != 'draft' or locked"/>
+                <button name="action_cancel" type="object" string="Cancelar" icon="fa-times"
+                        invisible="state == 'cancel' or locked"/>
+                <button name="action_draft" type="object" string="Volver a borrador" icon="fa-undo"
+                        invisible="state == 'draft' or locked"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_other_deduction_view_form" model="ir.ui.view">
+        <field name="name">sv.other.deduction.form</field>
+        <field name="model">sv.other.deduction</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Aprobar" class="btn-primary"
+                            invisible="state != 'draft' or locked"/>
+                    <button name="action_cancel" type="object" string="Cancelar"
+                            invisible="state == 'cancel' or locked"/>
+                    <button name="action_draft" type="object" string="Volver a borrador"
+                            invisible="state == 'draft' or locked"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <field name="locked" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not locked">
+                        Este descuento está en un cierre aprobado: ya no se puede cambiar.
+                    </div>
+                    <group>
+                        <group string="Descuento">
+                            <field name="employee_id" readonly="locked" options="{'no_create': True}"/>
+                            <field name="type_id" readonly="locked" options="{'no_create': True}"/>
+                            <field name="name" readonly="locked"/>
+                            <field name="amount" readonly="locked"/>
+                        </group>
+                        <group string="Cierre">
+                            <field name="close_id" readonly="locked" options="{'no_create': True}"/>
+                            <field name="date" readonly="locked"/>
+                            <field name="approved_by_id" invisible="state != 'approved'"/>
+                        </group>
+                    </group>
+                    <group string="Respaldo">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1" readonly="locked"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_other_deduction_view_search" model="ir.ui.view">
+        <field name="name">sv.other.deduction.search</field>
+        <field name="model">sv.other.deduction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="close_id"/>
+                <filter name="draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="Aprobado" domain="[('state', '=', 'approved')]"/>
+                <filter name="cancel" string="Cancelado" domain="[('state', '=', 'cancel')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_close" string="Cierre" context="{'group_by': 'close_id'}"/>
+                    <filter name="group_type" string="Tipo" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_other_deduction_action" model="ir.actions.act_window">
+        <field name="name">Otros descuentos</field>
+        <field name="res_model">sv.other.deduction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra un descuento al empleado</p>
+            <p>Faltantes de caja, daños, uniformes y otros cobros. Se aprueban y, al aprobar el cierre de la
+                quincena, entran solos a la nómina como "Otros descuentos".</p>
+        </field>
+    </record>
+
+    <record id="sv_other_deduction_type_view_list" model="ir.ui.view">
+        <field name="name">sv.other.deduction.type.list</field>
+        <field name="model">sv.other.deduction.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_other_deduction_type_action" model="ir.actions.act_window">
+        <field name="name">Tipos de descuento</field>
+        <field name="res_model">sv.other.deduction.type</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

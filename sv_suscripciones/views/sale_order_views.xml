@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_order_form_subscription" model="ir.ui.view">
+        <field name="name">sale.order.form.subscription</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Hide the native sale status bar on subscriptions; the
+                 subscription status bar replaces it for a cleaner UX. -->
+            <field name="state" position="attributes">
+                <attribute name="invisible">is_subscription</attribute>
+            </field>
+
+            <!-- Hide the native "Create Invoice" buttons on subscriptions:
+                 invoicing is driven by the plan via "Generar factura"/cron. -->
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible">invoice_status != 'to invoice' or is_subscription</attribute>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible">invoice_status != 'no' or state != 'sale' or is_subscription</attribute>
+            </xpath>
+
+            <!-- Subscription action buttons + status bar -->
+            <xpath expr="//header" position="inside">
+                <button name="action_subscription_generate_invoice" type="object"
+                        string="Generar factura" class="btn-primary"
+                        invisible="subscription_state != '3_progress'"/>
+                <button name="action_subscription_pause" type="object"
+                        string="Pausar" class="btn-secondary"
+                        invisible="subscription_state != '3_progress'"/>
+                <button name="action_subscription_resume" type="object"
+                        string="Reanudar" class="btn-secondary"
+                        invisible="subscription_state != '4_paused'"/>
+                <button name="action_subscription_close" type="object"
+                        string="Cerrar suscripción" class="btn-secondary"
+                        invisible="subscription_state not in ('3_progress', '4_paused')"/>
+                <field name="subscription_state" widget="statusbar"
+                       invisible="not is_subscription"
+                       statusbar_visible="1_draft,3_progress,6_churn"/>
+            </xpath>
+
+            <!-- Recurring plan after the payment terms. Not next to pricelist_id:
+                 the first pricelist_id sits inside a div restricted to
+                 product.group_product_pricelist, so the plan disappeared on
+                 databases without pricelists enabled. -->
+            <field name="payment_term_id" position="after">
+                <field name="is_subscription" invisible="1"/>
+                <field name="plan_id"
+                       options="{'no_create_edit': True}"/>
+            </field>
+
+            <!-- Subscription details page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Suscripción" name="subscription"
+                      invisible="not is_subscription">
+                    <group>
+                        <group string="Periodo">
+                            <field name="start_date"/>
+                            <field name="next_invoice_date"/>
+                            <field name="last_invoice_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group string="Cobranza e ingreso">
+                            <field name="recurring_monthly" widget="monetary"/>
+                            <field name="recurring_total" widget="monetary"/>
+                            <field name="payment_token_id"/>
+                            <field name="close_reason_id"
+                                   invisible="subscription_state != '6_churn'"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

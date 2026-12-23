@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sv_retention" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sv.retention</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Retenciones Renta" string="Retenciones Renta" name="sv_retenciones_renta"
+                     groups="sv_retenciones_renta.group_sv_retention_manager">
+                    <block title="Nómina: reglas salariales" name="sv_ret_payroll_rules">
+                        <setting string="Estructuras" company_dependent="1"
+                                 help="Recibos de estas estructuras generan retenciones (vacío: todas).">
+                            <field name="sv_ret_struct_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="ISR de empleados" company_dependent="1"
+                                 help="Reglas cuyo total es el impuesto retenido (código 01).">
+                            <field name="sv_ret_isr_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="ISR de honorarios" company_dependent="1"
+                                 help="Reglas de renta de servicios profesionales pagados en planilla (código 11).">
+                            <field name="sv_ret_fees_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Monto devengado" company_dependent="1"
+                                 help="Ingreso gravado del mes sin aguinaldo ni bonificaciones (columna G).">
+                            <field name="sv_ret_taxable_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Bonificaciones y gratificaciones" company_dependent="1">
+                            <field name="sv_ret_bonus_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Aguinaldo" company_dependent="1"
+                                 help="Se separa en exento y gravado con el parámetro de planilla del monto exento.">
+                            <field name="sv_ret_aguinaldo_rule_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Cotizaciones" company_dependent="1">
+                            <div class="content-group">
+                                <div class="row"><label for="sv_ret_isss_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_isss_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                                <div class="row"><label for="sv_ret_pension_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_pension_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                                <div class="row"><label for="sv_ret_inpep_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_inpep_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                                <div class="row"><label for="sv_ret_cefafa_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_cefafa_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                                <div class="row"><label for="sv_ret_bienestar_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_bienestar_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                                <div class="row"><label for="sv_ret_isss_ivm_rule_ids" class="col-lg-4"/>
+                                    <field name="sv_ret_isss_ivm_rule_ids" widget="many2many_tags" options="{'no_create': True}"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Nómina: tipos y columnas del F-14" name="sv_ret_payroll_f14">
+                        <setting string="Tipos de retención" company_dependent="1">
+                            <div class="content-group">
+                                <div class="row"><label for="sv_ret_payroll_type_id" class="col-lg-4"/>
+                                    <field name="sv_ret_payroll_type_id"/></div>
+                                <div class="row"><label for="sv_ret_fees_type_id" class="col-lg-4"/>
+                                    <field name="sv_ret_fees_type_id"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Columnas S a V de la planilla" company_dependent="1">
+                            <div class="content-group">
+                                <div class="row"><label for="sv_ret_payroll_operation_type" class="col-lg-4"/>
+                                    <field name="sv_ret_payroll_operation_type"/></div>
+                                <div class="row"><label for="sv_ret_payroll_classification" class="col-lg-4"/>
+                                    <field name="sv_ret_payroll_classification"/></div>
+                                <div class="row"><label for="sv_ret_payroll_sector" class="col-lg-4"/>
+                                    <field name="sv_ret_payroll_sector"/></div>
+                                <div class="row"><label for="sv_ret_payroll_cost_type" class="col-lg-4"/>
+                                    <field name="sv_ret_payroll_cost_type"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Contabilidad y archivos" name="sv_ret_accounting">
+                        <setting string="Diario de retenciones manuales" company_dependent="1">
+                            <field name="sv_ret_journal_id"/>
+                        </setting>
+                        <setting string="Topes de cotización (F-14)" company_dependent="1"
+                                 help="Montos máximos mensuales que acepta el anexo (manual F-14 v16).">
+                            <div class="content-group">
+                                <div class="row"><label for="sv_ret_afp_cap" class="col-lg-4"/>
+                                    <field name="sv_ret_afp_cap"/></div>
+                                <div class="row"><label for="sv_ret_isss_cap" class="col-lg-4"/>
+                                    <field name="sv_ret_isss_cap"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Codificación de los archivos" company_dependent="1">
+                            <field name="sv_ret_file_encoding"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_settings" model="ir.actions.act_window">
+        <field name="name">Ajustes</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'sv_retenciones_renta', 'bin_size': False}</field>
+    </record>
+</odoo>

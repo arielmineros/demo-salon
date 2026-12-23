@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Cuarta firma de la Planilla Patronal ("Autorizado por"). Se cambia en
+         Ajustes > Técnico > Parámetros del sistema; si el nombre se borra, la firma no se imprime. -->
+    <record id="param_firma_autorizado2_nombre" model="ir.config_parameter">
+        <field name="key">sv_rrhh.firma_autorizado2_nombre</field>
+        <field name="value">Lic. Mauricio Valdez</field>
+    </record>
+    <record id="param_firma_autorizado2_cargo" model="ir.config_parameter">
+        <field name="key">sv_rrhh.firma_autorizado2_cargo</field>
+        <field name="value">Gerente General</field>
+    </record>
+</odoo>

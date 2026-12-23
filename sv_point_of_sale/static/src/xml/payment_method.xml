@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="add_payment_screen_summary" xml:space="preserve">
+  <t t-name="PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension" owl="1">
+    <xpath expr="//div[hasclass('paymentmethods-container')]" position="after">
+
+      <style>
+        .document-type-selector {
+          width: 100%;
+          margin-top: 1rem;
+          margin-bottom: 3rem;
+        }
+
+        .document-radio {
+          display: none;
+        }
+
+        .document-type-label {
+          border: 2px solid #007bff;
+          border-radius: 12px;
+          padding: 16px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          color: #007bff;
+          font-weight: bold;
+          font-size: 16px;
+          background-color: white;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+
+        .document-type-label:hover {
+          background-color: #e6f0ff;
+        }
+
+        .document-radio:checked + .document-type-label {
+          background-color: #007bff;
+          color: white;
+        }
+
+        .document-radio:checked + .document-type-label .check-icon {
+          display: inline;
+        }
+
+        .check-icon {
+          display: none;
+          font-size: 18px;
+          color: white;
+        }
+
+        .document-label-content {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .document-label-content i {
+          font-size: 18px;
+        }
+          /* Contenedor: centra el botón */
+            .remove-tip-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 15px 0;
+            }
+
+            /* Botón estilizado */
+            .remove-tip-button {
+                background: linear-gradient(145deg, #ff6b6b, #ff4c4c);
+                color: #ffffff;
+                font-weight: 600;
+                padding: 12px 25px;
+                border: none;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                font-size: 16px;
+                cursor: pointer;
+                transition: all 0.2s ease-in-out;
+            }
+
+            /* Icono: espacio y alineación */
+            .remove-tip-button i {
+                margin-right: 8px;
+            }
+
+            /* Hover: efecto elegante */
+            .remove-tip-button:hover {
+                background: linear-gradient(145deg, #ff4c4c, #ff2a2a);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+            }
+
+            /* Presionado */
+            .remove-tip-button:active {
+                transform: translateY(0);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+      </style>
+
+      <div class="document-type-selector">
+        <div class="bg-white rounded shadow p-3 mx-3">
+          <h4 class="fw-bold text-primary mb-3">Tipos de Documentos</h4>
+
+          <div class="d-flex flex-column gap-3">
+            <!-- Factura -->
+            <div>
+              <input type="radio" id="factura" name="documentType" class="document-radio" checked="checked"/>
+              <label for="factura" class="document-type-label" t-on-click="tipo_documento_factura">
+                <span class="document-label-content">
+                  <i class="fa fa-file-invoice"></i>
+                  Factura
+                </span>
+                <i class="fa fa-check check-icon"></i>
+              </label>
+            </div>
+
+            <!-- Crédito Fiscal -->
+            <div>
+              <input type="radio" id="credito" name="documentType" class="document-radio"/>
+              <label for="credito" class="document-type-label" t-on-click="tipo_documento_credito">
+                <span class="document-label-content">
+                  <i class="fa fa-file-contract"></i>
+                  Crédito Fiscal
+                </span>
+                <i class="fa fa-check check-icon"></i>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 10px;">
+        <button class="btn w-100 py-3" style="
+      background-color: #d0e7f9;
+      color: #1b3b54;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    " t-on-click="imprimirFacturaPreCuenta" onmouseover="this.style.backgroundColor='#c0dff2'" onmouseout="this.style.backgroundColor='#d0e7f9'">
+          <i class="fa fa-print me-2"></i>
+    Pre cuenta
+        </button>
+      </div>
+
+    </xpath>
+  </t>
+</templates>

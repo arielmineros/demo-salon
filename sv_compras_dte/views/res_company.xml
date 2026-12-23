@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Configuración por compañía para las facturas de proveedor creadas desde DTE -->
+    <record id="view_company_form_compras_dte" model="ir.ui.view">
+        <field name="name">res.company.form.compras.dte</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_info']" position="after">
+                <page string="Compras DTE" name="compras_dte">
+                    <group>
+                        <group string="Tipos de documento">
+                            <field name="dte_compra_doc_factura_id"/>
+                            <field name="dte_compra_doc_ccf_id"/>
+                        </group>
+                        <group string="Impuestos">
+                            <field name="dte_compra_tax_iva_id" placeholder="IVA Compras de El Salvador"/>
+                            <field name="dte_compra_tax_percepcion_id" placeholder="Percepción de El Salvador"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

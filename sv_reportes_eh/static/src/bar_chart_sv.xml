@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sv_reportes_eh.SvBarChart">
+        <div t-att-class="'eh_dash_spark_wrap sv_bars sv_bars_tone_' + props.tone">
+            <t t-if="!hasData">
+                <div class="eh_dash_spark_empty">Todavía no hay datos para graficar.</div>
+            </t>
+            <t t-else="">
+                <t t-set="c" t-value="chart"/>
+                <div class="sv_bars_plot" t-att-style="'height:' + props.height + 'px;'">
+                    <t t-foreach="c.guias" t-as="g" t-key="g.key">
+                        <div t-att-class="'sv_bars_grid' + (g.cero ? ' is-zero' : '')"
+                             t-att-style="'bottom:' + g.pos + '%;'">
+                            <span class="sv_bars_grid_label"><t t-esc="g.label"/></span>
+                        </div>
+                    </t>
+                    <div class="sv_bars_cols">
+                        <t t-foreach="c.barras" t-as="b" t-key="b.key">
+                            <div t-att-class="'sv_bars_col' + (b.actual ? ' is-current' : '')"
+                                 t-att-aria-label="b.mesLargo + ': ' + b.valor">
+                                <div t-att-class="'sv_bars_bar' + (b.negativo ? ' is-neg' : '') + (b.vacio ? ' is-empty' : '')"
+                                     t-att-style="b.estilo">
+                                    <span class="sv_bars_tip">
+                                        <small><t t-esc="b.mesLargo"/></small>
+                                        <t t-esc="b.valor"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <div class="sv_bars_months">
+                    <t t-foreach="c.barras" t-as="b" t-key="b.key">
+                        <span t-att-class="b.actual ? 'is-current' : ''"><t t-esc="b.mes"/></span>
+                    </t>
+                </div>
+                <div class="eh_dash_spark_legend">
+                    <t t-foreach="c.resumen" t-as="r" t-key="r.key">
+                        <span class="eh_dash_spark_label">
+                            <t t-esc="r.label"/>
+                            <strong><t t-esc="r.valor"/></strong>
+                        </span>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

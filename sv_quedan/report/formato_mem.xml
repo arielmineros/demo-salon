@@ -1,0 +1,40 @@
+<odoo>
+  <data>
+  <!--Recibo de pago-->
+      <template id="sv_quedan.encabezado_y_pie_nomina">
+        
+         <div class="header" t-att-style="report_header_style">
+        <div class="row" style="margin-top:-0px;margin-left:-0px margin-bottom:0px;">
+          
+        </div>
+    </div>
+
+    <div class="article o_report_layout_standard">
+        <div class="pt-5">
+            <t t-call="web.address_layout"/>
+        </div>
+        <t t-out="0"/>
+    </div>
+
+     <div class="footer">
+        <div class="row" style="margin-bottom:5px;">
+          
+        </div>
+    </div>
+       </template>
+
+    <record id="sv_quedan.papel" model="report.paperformat">
+    <field name="name">Quedan</field>
+    <field name="default" eval="True"/>
+    <field name="format">A4</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">20</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">90</field>
+    </record>
+  </data>
+</odoo>

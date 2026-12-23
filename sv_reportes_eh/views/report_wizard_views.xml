@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_report_wizard_form_eh" model="ir.ui.view">
+        <field name="name">custom.report.wizard.form.eh</field>
+        <field name="model">custom.report.wizard</field>
+        <field name="inherit_id" ref="sv_reportes_pandas.view_report_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer/button[@name='action_generate_excel']" position="before">
+                <!-- Reportes con versión en pantalla (agregar aquí cada nuevo report_type) -->
+                <button name="action_open_eh_viewer" string="Ver en pantalla" type="object"
+                        class="btn-primary" icon="fa-table"
+                        invisible="report_type not in ('balance_general', 'balance_resultados', 'anexos_estados_financieros', 'balance_comprobacion', 'libro_diario_general', 'libro_mayor', 'consulta_cuenta', 'mayor_auxiliar')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

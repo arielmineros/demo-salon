@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Set chico de íconos de línea reutilizables (estilo Feather), para no
+         depender de emojis en las pantallas de cocina/despacho/tablero. -->
+    <t t-name="sv_point_of_sale.IconCheckCircle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="sv-icon">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+    </t>
+
+    <t t-name="sv_point_of_sale.IconClock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="sv-icon">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+        </svg>
+    </t>
+
+    <t t-name="sv_point_of_sale.IconUser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="sv-icon">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="10" cy="7" r="4"/>
+        </svg>
+    </t>
+
+    <!-- Llama de brasa: acento de marca en la cabecera de Cocina/Despacho. -->
+    <t t-name="sv_point_of_sale.IconFlame">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" class="sv-icon">
+            <path d="M12.5 1.5c.6 2.7-.4 4.4-2 6.2-1.7 1.9-3.6 4-3.6 7.3a5.1 5.1 0 0 0 10.2 0c0-1.6-.6-2.7-1.3-3.8-.2.9-.7 1.7-1.5 2-1.1.4-1.9-.4-1.6-1.4.5-1.7 1.9-2.9 1.9-5.2 0-1.9-1-3.4-2.1-5.1Z"/>
+        </svg>
+    </t>
+</templates>

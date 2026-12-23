@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_cotizacion_oferta_tecnica_mym" model="ir.actions.report">
+        <field name="name">Cotización  MYM</field>
+        <field name="model">sv.cotizaciones</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_cotizaciones.cotizaciones_report_layout_mym</field>
+        <field name="report_file">sv_cotizaciones.cotizaciones_report_layout_mym</field>
+        <field name="binding_model_id" ref="model_sv_cotizaciones"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="cotizaciones_report_layout_mym">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="sv_cotizaciones.report_oferta_tecnica_cotizaciones_mym"/>
+            </t>
+        </t>
+    </template>
+
+
+
+
+
+
+    <template id="report_oferta_tecnica_cotizaciones_mym">
+        <t t-set="base_url" t-value="doc.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <main>
+            <img t-att-src="base_url + '/sv_cotizaciones/static/src/img/image.png'" style="width: 100%; max-height: 160px; object-fit: cover; display: block; margin: 0;"/>
+            <div style="margin: 40px;">
+
+                <h2 class="text-end" style="margin-top: 10px; color: #0177c6;">
+                                    Cotización # <span t-field="doc.name"/>
+                </h2>
+
+                <!-- Dirección del cliente -->
+                <div style="margin-bottom: 20px;">
+                    <div t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                    <p t-if="doc.partner_id.vat">
+                                        Tax ID: <span t-field="doc.partner_id.vat"/>
+                    </p>
+                </div>
+
+                <!-- Fechas y comercial -->
+                <table style="width: 100%; font-size: 14px; margin-bottom: 25px;">
+                    <tr>
+                        <td>
+                            <strong>Fecha de la cotización</strong>
+                            <br/>
+                            <span t-field="doc.fecha" t-options='{"widget": "date"}'/>
+                        </td>
+                        <td t-if="doc.payment_term_id">
+                            <strong>Términos de pago</strong>
+                            <br/>
+                            <span t-field="doc.payment_term_id.name"/>
+                        </td>
+                        <td>
+                            <strong>Comercial</strong>
+                            <br/>
+                            <span t-field="doc.user_id.name"/>
+                        </td>
+                        <td>
+                            <strong>Estado</strong>
+                            <br/>
+                            <span t-field="doc.state"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <style>
+                                    table {
+                                        width: 100%;
+                                        border-collapse: separate;
+                                        border-spacing: 0 4px;
+                                        font-size: 14px;
+                                        font-family: Arial, sans-serif;
+                                    }
+
+                                    thead {
+                                        display: table-header-group;
+                                    }
+
+                                    thead div.header-wrapper {
+                                        border: 2px solid #0177c6;
+                                        border-radius: 20px;
+                                        background-color: #ffffff;
+                                        overflow: hidden;
+                                        display: flex;
+                                        width: 100%;
+                                        table-layout: fixed;
+                                        color: black;
+                                        font-weight: 600;
+                                        font-size: 14px;
+                                    }
+
+                                    thead div.header-wrapper > div {
+                                        display: table-cell;
+                                        padding: 8px;
+                                        vertical-align: middle;
+                                    }
+
+                                    thead div.header-wrapper > div:nth-child(1) {
+                                        text-align: left;
+                                        width: 45%;
+                                    }
+
+                                    thead div.header-wrapper > div:nth-child(2) {
+                                        text-align: center;
+                                        width: 10%;
+                                    }
+
+                                    thead div.header-wrapper > div:nth-child(3),
+                                    thead div.header-wrapper > div:nth-child(4),
+                                    thead div.header-wrapper > div:nth-child(5),
+                                    thead div.header-wrapper > div:nth-child(6) {
+                                        text-align: right;
+                                        width: 15%;
+                                    }
+
+                                    tbody {
+                                        margin-top: 10px;
+                                        display: table-row-group;
+                                    }
+
+                                    tbody td {
+                                        padding: 6px 8px;
+                                        border: none;
+                                        font-size: 14px;
+                                    }
+
+                                    tbody tr:nth-child(even) {
+                                        background-color: #A0CFFF;
+                                    }
+                </style>
+
+                <!-- Tabla de líneas de cotización -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="7" style="padding: 0; border: none;">
+                                <div class="header-wrapper">
+                                    <div>Producto</div>
+                                    <div>Descrip</div>
+                                    <div>Cantidad</div>
+                                    <div>Precio Unit.</div>
+                                    <div>Subtotal</div>
+                                    <div>Impuestos</div>
+                                    <div>Total</div>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.cotizaciones_line_ids" t-as="line">
+                            <tr>
+                                <td style="vertical-align: top; width: 30%;">
+                                    <strong>
+                                        <span t-esc="line.product_id.name if line.product_id else ''"/>
+                                    </strong>
+
+                                </td>
+                                <td style="vertical-align: top; width: 50%; white-space: pre-line;">
+                                    <span t-esc="line.description"/>
+
+                                </td>
+                                <td style="text-align: center;">
+                                    <span t-field="line.quantity"/>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span t-field="line.price_tax" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/>
+                                    <t t-if="line.impuestos_id">
+                                        <br/>
+                                        <small style="color: #666; display: block;">
+                                            <t t-foreach="line.impuestos_id" t-as="tax">
+                                                <div>
+                                                    <span t-esc="tax.name"/>
+                                                </div>
+                                            </t>
+                                        </small>
+                                    </t>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span t-field="line.price_total" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Totales usando el campo HTML -->
+                <div style="width: 350px; float: right; margin-top: 20px;">
+                    <t t-raw="doc.tax_totals_html"/>
+                </div>
+
+                <!-- Condiciones de pago -->
+                <div style="clear: both; margin-top: 80px; font-size: 14px;">
+                    <p>
+                        <strong>Condiciones de pago:</strong>
+                        <t t-if="doc.payment_term_id and doc.payment_term_id.note">
+                            <span t-field="doc.payment_term_id.note"/>
+                        </t>
+                        <t t-elif="doc.payment_term_id">
+                            <span t-field="doc.payment_term_id.name"/>
+                        </t>
+                        <t t-else="">Según acuerdo comercial</t>
+                    </p>
+
+
+
+                </div>
+
+                <!-- Información adicional -->
+                <div style="margin-top: 30px; font-size: 12px; color: #666;">
+                    <span t-field="doc.description_general" options="{'widget': 'html'}"/>
+                </div>
+
+            </div>
+        </main>
+    </template>
+
+
+</odoo>

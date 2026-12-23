@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_contingencia_1" model="sv_fe.contingencia">
+            <field name="name">No disponibilidad de sistema del MH</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_contingencia_2" model="sv_fe.contingencia">
+            <field name="name">No disponibilidad de sistema del emisor</field>
+            <field name="codigo">2</field>
+        </record>
+        <record id="svfe_contingencia_3" model="sv_fe.contingencia">
+            <field name="name">Falla en el suministro de servicio de Internet del Emisor</field>
+            <field name="codigo">3</field>
+        </record>
+        <record id="svfe_contingencia_4" model="sv_fe.contingencia">
+            <field name="name">Falla en el suministro de servicio de energía eléctrica del emisor que impida la transmisión de los DTE</field>
+            <field name="codigo">4</field>
+        </record>
+        <record id="svfe_contingencia_5" model="sv_fe.contingencia">
+            <field name="name">Otro (deberá digitar un máximo de 500 caracteres explicando el motivo)</field>
+            <field name="codigo">5</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_retencion_1" model="sv_fe.retencion">
+            <field name="name">Retención IVA 1%</field>
+            <field name="codigo">22</field>
+        </record>
+        <record id="svfe_retencion_2" model="sv_fe.retencion">
+            <field name="name">Retención IVA 13%</field>
+            <field name="codigo">C4</field>
+        </record>
+        <record id="svfe_retencion_3" model="sv_fe.retencion">
+            <field name="name">Otras retenciones IVA casos especiales</field>
+            <field name="codigo">C9</field>
+        </record>
+
+    </data>
+</odoo>

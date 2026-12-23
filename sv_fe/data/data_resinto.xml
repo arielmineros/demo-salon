@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="svfe_resinto_01" model="sv_fe.resinto">
+            <field name="name">Terrestre San Bartolo</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_resinto_02" model="sv_fe.resinto">
+            <field name="name">Marítima de Acajutla</field>
+            <field name="codigo">02</field>
+        </record>
+        <record id="svfe_resinto_03" model="sv_fe.resinto">
+            <field name="name">Aérea De Comalapa</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_resinto_04" model="sv_fe.resinto">
+            <field name="name">Terrestre Las Chinamas</field>
+            <field name="codigo">04</field>
+        </record>
+        <record id="svfe_resinto_05" model="sv_fe.resinto">
+            <field name="name">Terrestre La Hachadura</field>
+            <field name="codigo">05</field>
+        </record>
+        <record id="svfe_resinto_06" model="sv_fe.resinto">
+            <field name="name">Terrestre Santa Ana</field>
+            <field name="codigo">06</field>
+        </record>
+        <record id="svfe_resinto_07" model="sv_fe.resinto">
+            <field name="name">Terrestre San Cristóbal</field>
+            <field name="codigo">07</field>
+        </record>
+        <record id="svfe_resinto_08" model="sv_fe.resinto">
+            <field name="name">Terrestre Anguiatú</field>
+            <field name="codigo">08</field>
+        </record>
+        <record id="svfe_resinto_09" model="sv_fe.resinto">
+            <field name="name">Terrestre El Amatillo</field>
+            <field name="codigo">09</field>
+        </record>
+        <record id="svfe_resinto_10" model="sv_fe.resinto">
+            <field name="name">Marítima La Unión</field>
+            <field name="codigo">10</field>
+        </record>
+        <record id="svfe_resinto_11" model="sv_fe.resinto">
+            <field name="name">Terrestre El Poy</field>
+            <field name="codigo">11</field>
+        </record>
+        <record id="svfe_resinto_12" model="sv_fe.resinto">
+            <field name="name">Aduana Terrestre Metalío</field>
+            <field name="codigo">12</field>
+        </record>
+        <record id="svfe_resinto_15" model="sv_fe.resinto">
+            <field name="name">Fardos Postales</field>
+            <field name="codigo">15</field>
+        </record>
+        <record id="svfe_resinto_16" model="sv_fe.resinto">
+            <field name="name">Z.F. San Marcos</field>
+            <field name="codigo">16</field>
+        </record>
+        <record id="svfe_resinto_17" model="sv_fe.resinto">
+            <field name="name">Z.F. El Pedregal</field>
+            <field name="codigo">17</field>
+        </record>
+        <record id="svfe_resinto_18" model="sv_fe.resinto">
+            <field name="name">Z.F. San Bartolo</field>
+            <field name="codigo">18</field>
+        </record>
+        <record id="svfe_resinto_20" model="sv_fe.resinto">
+            <field name="name">Z.F. Exportsalva</field>
+            <field name="codigo">20</field>
+        </record>
+        <record id="svfe_resinto_21" model="sv_fe.resinto">
+            <field name="name">Z.F. American Park</field>
+            <field name="codigo">21</field>
+        </record>
+        <record id="svfe_resinto_23" model="sv_fe.resinto">
+            <field name="name">Z.F. Internacional</field>
+            <field name="codigo">23</field>
+        </record>
+        <record id="svfe_resinto_24" model="sv_fe.resinto">
+            <field name="name">Z.F. Diez</field>
+            <field name="codigo">24</field>
+        </record>
+        <record id="svfe_resinto_26" model="sv_fe.resinto">
+            <field name="name">Z.F. Miramar</field>
+            <field name="codigo">26</field>
+        </record>
+        <record id="svfe_resinto_27" model="sv_fe.resinto">
+            <field name="name">Z.F. Santo Tomas</field>
+            <field name="codigo">27</field>
+        </record>
+        <record id="svfe_resinto_28" model="sv_fe.resinto">
+            <field name="name">Z.F. Santa Tecla</field>
+            <field name="codigo">28</field>
+        </record>
+        <record id="svfe_resinto_29" model="sv_fe.resinto">
+            <field name="name">Z.F. Santa Ana</field>
+            <field name="codigo">29</field>
+        </record>
+        <record id="svfe_resinto_30" model="sv_fe.resinto">
+            <field name="name">Z.F. La Concordia</field>
+            <field name="codigo">30</field>
+        </record>
+        <record id="svfe_resinto_31" model="sv_fe.resinto">
+            <field name="name">Aérea Ilopango</field>
+            <field name="codigo">31</field>
+        </record>
+        <record id="svfe_resinto_32" model="sv_fe.resinto">
+            <field name="name">Z.F. Pipil</field>
+            <field name="codigo">32</field>
+        </record>
+        <record id="svfe_resinto_33" model="sv_fe.resinto">
+            <field name="name">Puerto Barillas</field>
+            <field name="codigo">33</field>
+        </record>
+        <record id="svfe_resinto_34" model="sv_fe.resinto">
+            <field name="name">Z.F. Calvo Conservas</field>
+            <field name="codigo">34</field>
+        </record>
+        <record id="svfe_resinto_35" model="sv_fe.resinto">
+            <field name="name">Feria Internacional</field>
+            <field name="codigo">35</field>
+        </record>
+        <record id="svfe_resinto_36" model="sv_fe.resinto">
+            <field name="name">Aduana El Papalón</field>
+            <field name="codigo">36</field>
+        </record>
+        <record id="svfe_resinto_37" model="sv_fe.resinto">
+            <field name="name">Z.F. Sam-Li</field>
+            <field name="codigo">37</field>
+        </record>
+        <record id="svfe_resinto_38" model="sv_fe.resinto">
+            <field name="name">Z.F. San José</field>
+            <field name="codigo">38</field>
+        </record>
+        <record id="svfe_resinto_39" model="sv_fe.resinto">
+            <field name="name">Z.F. Las Mercedes</field>
+            <field name="codigo">39</field>
+        </record>
+        <record id="svfe_resinto_71" model="sv_fe.resinto">
+            <field name="name">Aldesa</field>
+            <field name="codigo">71</field>
+        </record>
+        <record id="svfe_resinto_72" model="sv_fe.resinto">
+            <field name="name">Agdosa Merliot</field>
+            <field name="codigo">72</field>
+        </record>
+        <record id="svfe_resinto_73" model="sv_fe.resinto">
+            <field name="name">Bodesa</field>
+            <field name="codigo">73</field>
+        </record>
+        <record id="svfe_resinto_76" model="sv_fe.resinto">
+            <field name="name">DHL</field>
+            <field name="codigo">76</field>
+        </record>
+        <record id="svfe_resinto_77" model="sv_fe.resinto">
+            <field name="name">Transauto</field>
+            <field name="codigo">77</field>
+        </record>
+        <record id="svfe_resinto_80" model="sv_fe.resinto">
+            <field name="name">Almacenadora Nejapa, S.a. de C.V.</field>
+            <field name="codigo">80</field>
+        </record>
+        <record id="svfe_resinto_81" model="sv_fe.resinto">
+            <field name="name">Almaconsa</field>
+            <field name="codigo">81</field>
+        </record>
+        <record id="svfe_resinto_83" model="sv_fe.resinto">
+            <field name="name">Agdosa Apopa</field>
+            <field name="codigo">83</field>
+        </record>
+        <record id="svfe_resinto_85" model="sv_fe.resinto">
+            <field name="name">Gutíerrez Courier Y Cargo</field>
+            <field name="codigo">85</field>
+        </record>
+
+        <record id="svfe_resinto_99" model="sv_fe.resinto">
+            <field name="name">San Bartolo Envío Hn/Gt</field>
+            <field name="codigo">99</field>
+        </record>
+
+    </data>
+</odoo>

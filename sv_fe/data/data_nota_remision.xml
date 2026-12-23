@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_remision_1" model="sv_fe.remision">
+            <field name="name">Depósito</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_remision_2" model="sv_fe.remision">
+            <field name="name">Propiedad</field>
+            <field name="codigo">02</field>
+        </record>
+        <record id="svfe_remision_3" model="sv_fe.remision">
+            <field name="name">Consignación</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_remision_4" model="sv_fe.remision">
+            <field name="name">Traslado</field>
+            <field name="codigo">04</field>
+        </record>
+        <record id="svfe_remision_5" model="sv_fe.remision">
+            <field name="name">Otros</field>
+            <field name="codigo">04</field>
+        </record>
+
+    </data>
+</odoo>

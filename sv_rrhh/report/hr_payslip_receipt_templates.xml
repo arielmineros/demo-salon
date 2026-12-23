@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Recibo de pago con el formato de Biggest (mismo orden y colores del recibo del Odoo 14):
+         un recibo por página. Solo tablas y CSS simple: wkhtmltopdf no soporta flexbox ni grid. -->
+    <template id="report_payslip_receipt_document">
+        <t t-set="receipt" t-value="o._sv_receipt_values()"/>
+        <div class="page sv-receipt">
+            <style>
+                .sv-receipt { font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                              font-size: 17px; color: #1c1c1c; }
+                /* 'separate': con 'collapse' el WebKit de wkhtmltopdf dibuja bordes de más y no redondea */
+                .sv-receipt table { width: 100%; border-collapse: separate; border-spacing: 0; }
+                .sv-receipt td, .sv-receipt th { border: 0; }
+                .sv-receipt .sv-head td { vertical-align: middle; }
+                .sv-receipt .sv-company { font-family: Verdana, 'DejaVu Sans', sans-serif; font-weight: bold;
+                                          font-size: 31px; line-height: 1.25; color: #000; }
+                .sv-receipt .sv-title { font-size: 20px; letter-spacing: 0.5px; color: #000; margin-top: 6px; }
+                .sv-receipt .sv-period { font-size: 15px; color: #6e6e6e; margin-top: 2px; }
+                .sv-receipt .sv-box-title { background-color: #e9e9e9; color: #1c1c1c; font-size: 16px;
+                                            font-weight: bold; letter-spacing: 1px; padding: 11px 16px;
+                                            border-radius: 8px 8px 0 0; margin-top: 38px; }
+                .sv-receipt .sv-grid td { padding: 10px 14px; border-bottom: 1px solid #cccccc; border-right: 1px solid #cccccc; }
+                .sv-receipt .sv-grid td.sv-label { color: #262626; font-weight: bold; font-size: 15px; }
+                .sv-receipt .sv-grid td.sv-first { border-left: 1px solid #cccccc; }
+                .sv-receipt .sv-detail th { background-color: #1c1c1c; color: #fff; font-weight: bold; font-size: 15px;
+                                            letter-spacing: 0.5px; padding: 11px 14px; }
+                .sv-receipt .sv-detail td { padding: 10px 14px; border-bottom: 1px solid #d9d9d9; }
+                .sv-receipt .sv-detail td.sv-first { border-left: 1px solid #cccccc; }
+                .sv-receipt .sv-detail td.sv-last { border-right: 1px solid #cccccc; }
+                .sv-receipt .sv-detail tr.sv-even td { background-color: #f9f9f9; }
+                .sv-receipt .sv-detail td.sv-category { color: #666666; }
+                .sv-receipt .sv-amount { text-align: right; white-space: nowrap; }
+                .sv-receipt .sv-detail .sv-subtotal td { background-color: #e9e9e9; color: #1c1c1c; font-weight: bold;
+                                                        border-bottom: 0; padding-top: 12px; padding-bottom: 12px; }
+                .sv-receipt .sv-net td { background-color: #1c1c1c; color: #fff; padding: 14px 16px; vertical-align: middle; }
+                .sv-receipt .sv-net td.sv-net-label { font-size: 16px; letter-spacing: 1px; border-radius: 0 0 0 8px; }
+                .sv-receipt .sv-net td.sv-net-amount { font-size: 23px; font-weight: bold; text-align: right;
+                                                       border-radius: 0 0 8px 0; }
+                .sv-receipt .sv-words { font-size: 14px; color: #262626; text-align: right; margin-top: 8px; }
+                .sv-receipt .sv-words span { color: #6e6e6e; }
+                .sv-receipt .sv-foot { margin-top: 70px; }
+                .sv-receipt .sv-foot td { vertical-align: bottom; }
+                .sv-receipt .sv-generated { font-size: 14px; color: #6e6e6e; }
+                .sv-receipt .sv-sign { border-top: 1px solid #1c1c1c; text-align: center; padding-top: 7px;
+                                       font-size: 14px; color: #262626; }
+                .sv-receipt .sv-sign div { font-size: 12px; color: #6e6e6e; letter-spacing: 0.5px; margin-top: 2px; }
+            </style>
+
+            <!-- Encabezado: logo de Biggest, razón social, planilla y período -->
+            <table class="sv-head">
+                <tr>
+                    <td style="width: 30%; padding: 0 28px 0 18px;">
+                        <img t-att-src="o._sv_receipt_logo()" style="max-height: 70px; max-width: 220px;" alt="Biggest"/>
+                    </td>
+                    <td>
+                        <div class="sv-company" t-field="o.company_id.name"/>
+                        <div class="sv-title" t-esc="receipt['title']"/>
+                        <div class="sv-period">
+                            Del <t t-esc="o.date_from.strftime('%d/%m/%Y')"/> al <t t-esc="o.date_to.strftime('%d/%m/%Y')"/>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Datos del colaborador -->
+            <div class="sv-box-title">DATOS DEL COLABORADOR</div>
+            <table class="sv-grid">
+                <tr>
+                    <td class="sv-label sv-first" style="width: 22%;">Nombre</td>
+                    <td colspan="3" class="sv-last" t-esc="o.employee_id.name"/>
+                </tr>
+                <tr>
+                    <td class="sv-label sv-first">Departamento</td>
+                    <td style="width: 26%;" t-esc="o.employee_id.department_id.name or ''"/>
+                    <td class="sv-label" style="width: 22%;">Puesto</td>
+                    <td class="sv-last" t-esc="o.employee_id.job_id.name or o.employee_id.job_title or ''"/>
+                </tr>
+                <tr>
+                    <td class="sv-label sv-first">Basado en</td>
+                    <td><t t-if="receipt['days'] is not False"><t t-esc="'%.1f' % receipt['days']"/> Días</t></td>
+                    <td class="sv-label" t-esc="receipt['wage_label'].rstrip(':')"/>
+                    <td class="sv-last" t-esc="o._sv_receipt_money(receipt['wage'])"/>
+                </tr>
+            </table>
+
+            <!-- Detalle de pago: los montos en cero se dejan en blanco para que se lea mejor -->
+            <div class="sv-box-title">DETALLE DE PAGO</div>
+            <table class="sv-detail">
+                <thead>
+                    <tr>
+                        <th style="width: 46%; text-align: left;">Concepto</th>
+                        <th style="width: 20%; text-align: left;">Categoría</th>
+                        <th style="width: 17%; text-align: right;">Ingreso</th>
+                        <th style="width: 17%; text-align: right;">Descuento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="receipt['rows']" t-as="row" t-att-class="'sv-even' if row_odd else None">
+                        <td class="sv-first" t-esc="row['name']"/>
+                        <td class="sv-category" t-esc="row['category']"/>
+                        <td class="sv-amount"><t t-if="row['income']" t-esc="o._sv_receipt_money(row['income'])"/></td>
+                        <td class="sv-amount sv-last"><t t-if="row['deduction']" t-esc="o._sv_receipt_money(row['deduction'])"/></td>
+                    </tr>
+                    <tr class="sv-subtotal">
+                        <td colspan="2" class="sv-first" style="text-align: right;">Subtotales</td>
+                        <td class="sv-amount" t-esc="o._sv_receipt_money(receipt['total_income'])"/>
+                        <td class="sv-amount sv-last" t-esc="o._sv_receipt_money(receipt['total_deduction'])"/>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="sv-net">
+                <tr>
+                    <td class="sv-net-label">LÍQUIDO A RECIBIR</td>
+                    <td class="sv-net-amount" t-esc="o._sv_receipt_money(receipt['net'])"/>
+                </tr>
+            </table>
+
+            <div class="sv-words"><span>Son:</span> <t t-esc="receipt['net_words']"/></div>
+
+            <!-- Pie: fecha de generación y firma de recibido del colaborador (no en el recibo por correo) -->
+            <table class="sv-foot">
+                <tr>
+                    <td class="sv-generated">Recibo de nómina generado el: <t t-esc="receipt['generated']"/></td>
+                    <td t-if="not sv_hide_signature" style="width: 38%;">
+                        <div class="sv-sign">
+                            <t t-esc="o.employee_id.name"/>
+                            <div>RECIBÍ CONFORME</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_payslip_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-call="sv_rrhh.report_payslip_receipt_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_payslip_receipt" model="ir.actions.report">
+        <field name="name">Recibo de pago (El Salvador)</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_payslip_receipt</field>
+        <field name="report_file">sv_rrhh.report_payslip_receipt</field>
+        <field name="print_report_name">'Recibo - %s' % (object.employee_id.name)</field>
+        <field name="paperformat_id" ref="paperformat_receipt"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Recibo que va por correo (plantilla "Nómina: recibo de pago"): el mismo, sin la firma de recibido.
+         No aparece en el menú Imprimir. -->
+    <template id="report_payslip_receipt_email">
+        <t t-set="sv_hide_signature" t-value="True"/>
+        <t t-call="sv_rrhh.report_payslip_receipt"/>
+    </template>
+
+    <record id="action_report_payslip_receipt_email" model="ir.actions.report">
+        <field name="name">Recibo de pago (correo)</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_payslip_receipt_email</field>
+        <field name="report_file">sv_rrhh.report_payslip_receipt_email</field>
+        <field name="print_report_name">'Recibo - %s' % (object.employee_id.name)</field>
+        <field name="paperformat_id" ref="paperformat_receipt"/>
+    </record>
+</odoo>

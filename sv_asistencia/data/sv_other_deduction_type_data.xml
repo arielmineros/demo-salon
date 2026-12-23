@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sv_other_deduction_type_cash_shortage" model="sv.other.deduction.type">
+        <field name="name">Faltante de caja</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="sv_other_deduction_type_damage" model="sv.other.deduction.type">
+        <field name="name">Daño o pérdida</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="sv_other_deduction_type_uniform" model="sv.other.deduction.type">
+        <field name="name">Uniforme</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="sv_other_deduction_type_consumption" model="sv.other.deduction.type">
+        <field name="name">Consumo</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="sv_other_deduction_type_other" model="sv.other.deduction.type">
+        <field name="name">Otro</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sv_planilla_mensual_view_list" model="ir.ui.view">
+        <field name="name">sv.planilla.mensual.list</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="arch" type="xml">
+            <list string="Planilla Mensual">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="procesada"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_planilla_mensual_view_form" model="ir.ui.view">
+        <field name="name">sv.planilla.mensual.form</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="arch" type="xml">
+            <form string="Planilla Mensual">
+                <header>
+                    <button name="action_procesar" type="object" string="Procesar planilla" class="oe_highlight"
+                            groups="om_hr_payroll.group_hr_payroll_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_sv_reporte_renta" type="object" class="oe_stat_button" icon="fa-bars"
+                                string="Reporte de Renta" invisible="not linea_ids"/>
+                        <button name="action_sv_reporte_mensual" type="object" class="oe_stat_button" icon="fa-bars"
+                                string="Planilla Mensual" invisible="not linea_ids"/>
+                        <button name="action_sv_reporte_patronal" type="object" class="oe_stat_button" icon="fa-bars"
+                                string="Planilla Patronal" invisible="not linea_ids"/>
+                        <button name="action_sv_reporte_unica" type="object" class="oe_stat_button" icon="fa-bars"
+                                string="Planilla Única" invisible="not linea_ids"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="p. ej. Planilla de retenciones mes de octubre 2026"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="fecha"/>
+                            <field name="horas"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="procesada"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados" name="empleados">
+                            <field name="linea_ids" readonly="1">
+                                <list>
+                                    <field name="empleado_id"/>
+                                    <field name="tipo_planilla"/>
+                                    <field name="salario" sum="Total"/>
+                                    <field name="viaticos" sum="Total"/>
+                                    <field name="renta_viatico" sum="Total"/>
+                                    <field name="pago_adicional" sum="Total"/>
+                                    <field name="renta" sum="Total"/>
+                                    <field name="monto_vacacion" sum="Total"/>
+                                    <field name="isss" sum="Total" optional="hide"/>
+                                    <field name="isss_patronal" sum="Total" optional="hide"/>
+                                    <field name="afp" sum="Total" optional="hide"/>
+                                    <field name="afp_patronal" sum="Total" optional="hide"/>
+                                    <field name="dias_trabajados"/>
+                                    <field name="horas"/>
+                                    <field name="dias_vacacion"/>
+                                    <field name="comentario"/>
+                                    <field name="ob1"/>
+                                    <field name="ob2"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Lotes" name="lotes">
+                            <field name="payslip_run_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_planilla_mensual_view_search" model="ir.ui.view">
+        <field name="name">sv.planilla.mensual.search</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="arch" type="xml">
+            <search string="Planilla Mensual">
+                <field name="name"/>
+                <field name="payslip_run_ids"/>
+                <field name="linea_ids" string="Empleado" filter_domain="[('linea_ids.empleado_id', 'ilike', self)]"/>
+                <filter name="fecha" string="Fecha" date="fecha"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_planilla_mensual_action" model="ir.actions.act_window">
+        <field name="name">Planilla Mensual</field>
+        <field name="res_model">sv.planilla.mensual</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="sv_planilla_mensual_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cree la planilla del mes</p>
+            <p>Elija los lotes de nómina del mes y pulse "Procesar planilla" para sumar por empleado salario,
+                pagos adicionales, vacación, renta, ISSS y AFP. Desde Imprimir se saca el archivo del ISSS.</p>
+        </field>
+    </record>
+
+</odoo>

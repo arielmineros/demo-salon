@@ -1,0 +1,20 @@
+<odoo>
+    <record id="mi_vista_personalizada" model="ir.ui.view">
+        <field name="name">web.secondary_layout.custom</field>
+        <field name="model">ir.ui.view</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <template id="web_secondary_layout_custom">
+                <!-- Cabecera personalizada -->
+                <div class="header" style="width: 100%; position: relative;">
+                    <div class="row" style="position: absolute; top: 0; right: 0; text-align: right;">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 100px; max-width: 140px; object-fit: contain;" alt="Logo"/>
+                    </div>
+                </div>
+                
+                <div class="mi_contenido">
+                </div>
+            </template>
+        </field>
+    </record>
+</odoo>

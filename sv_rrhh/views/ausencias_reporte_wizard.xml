@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sv_ausencias_reporte_wizard_form" model="ir.ui.view">
+        <field name="name">sv.ausencias.reporte.wizard.form</field>
+        <field name="model">sv.ausencias.reporte.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reporte de faltas, vacaciones e incapacidades">
+                <group>
+                    <field name="payslip_run_ids" widget="many2many_tags"/>
+                </group>
+                <group string="Incluir">
+                    <field name="incluir_faltas"/>
+                    <field name="incluir_vacaciones"/>
+                    <field name="incluir_incapacidades"/>
+                    <field name="solo_aprobadas"/>
+                </group>
+                <footer>
+                    <button name="action_print" string="Imprimir" type="object" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_ausencias_reporte_wizard_action" model="ir.actions.act_window">
+        <field name="name">Reporte de faltas, vacaciones e incapacidades</field>
+        <field name="res_model">sv.ausencias.reporte.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú: Nómina → Reportes (sv_rrhh_menus.xml) -->
+
+</odoo>

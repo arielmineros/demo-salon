@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sv_fe_normativa_list" model="ir.ui.view">
+            <field name="name">sv_fe.normativa.list</field>
+            <field name="model">sv_fe.normativa</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="codigo"/>
+                    <field name="politica_invalidacion"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="sv_fe_normativa_form" model="ir.ui.view">
+            <field name="name">sv_fe.normativa.form</field>
+            <field name="model">sv_fe.normativa</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="codigo"/>
+                            <field name="sequence"/>
+                            <field name="politica_invalidacion"/>
+                            <field name="active"/>
+                        </group>
+                        <field name="esquema_ids" context="{'active_test': False}">
+                            <list editable="bottom">
+                                <field name="codigo"/>
+                                <field name="name"/>
+                                <field name="version"/>
+                                <field name="version_envio"/>
+                                <field name="implementado"/>
+                                <field name="active"/>
+                            </list>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="sv_fe_esquema_dte_list" model="ir.ui.view">
+            <field name="name">sv_fe.esquema_dte.list</field>
+            <field name="model">sv_fe.esquema_dte</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="codigo"/>
+                    <field name="name"/>
+                    <field name="version"/>
+                    <field name="version_envio" optional="hide"/>
+                    <field name="normativa_id"/>
+                    <field name="implementado"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="sv_fe_esquema_dte_search" model="ir.ui.view">
+            <field name="name">sv_fe.esquema_dte.search</field>
+            <field name="model">sv_fe.esquema_dte</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="codigo"/>
+                    <field name="normativa_id"/>
+                    <filter name="implementados" string="Implementados" domain="[('implementado', '=', True)]"/>
+                    <filter name="por_normativa" string="Normativa" context="{'group_by': 'normativa_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_sv_fe_normativa" model="ir.actions.act_window">
+            <field name="name">Normativas FE</field>
+            <field name="res_model">sv_fe.normativa</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_sv_fe_esquema_dte" model="ir.actions.act_window">
+            <field name="name">Esquemas DTE</field>
+            <field name="res_model">sv_fe.esquema_dte</field>
+            <field name="view_mode">list</field>
+            <field name="context">{'search_default_por_normativa': 1}</field>
+        </record>
+
+        <menuitem id="menu_sv_fe_normativa" name="Normativas FE" action="action_sv_fe_normativa"
+                  parent="account.menu_finance_configuration" groups="sv_fe.admin_sv_fe,base.group_system"/>
+        <menuitem id="menu_sv_fe_esquema_dte" name="Esquemas DTE" action="action_sv_fe_esquema_dte"
+                  parent="account.menu_finance_configuration" groups="sv_fe.admin_sv_fe,base.group_system"/>
+
+        <record id="fe_company_form_normativa" model="ir.ui.view">
+            <field name="name">fe_company_form_normativa</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="sv_fe.fe_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='fe_establecimiento_id']" position="after">
+                    <label for="fe_normativa_id"/>
+                    <div class="o_row">
+                        <field name="fe_normativa_id" readonly="1" nolabel="1"/>
+                        <button name="action_fe_activar_normativa" type="object" string="Activar normativa"
+                                class="btn-link" groups="sv_fe.admin_sv_fe,base.group_system"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sv_fe_activar_normativa_form" model="ir.ui.view">
+            <field name="name">sv_fe.activar_normativa.form</field>
+            <field name="model">sv_fe.activar_normativa</field>
+            <field name="arch" type="xml">
+                <form string="Activar normativa FE">
+                    <p>
+                        Los DTE nuevos se emitirán con los esquemas de la normativa elegida.
+                        Los DTE ya sellados por Hacienda conservan su versión y se pueden seguir invalidando.
+                    </p>
+                    <group>
+                        <field name="company_id" readonly="1" force_save="1"/>
+                        <field name="normativa_actual_id"/>
+                        <field name="normativa_id" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Impide la activación" invisible="not bloqueos">
+                        <field name="bloqueos" nolabel="1" colspan="2" class="text-danger"/>
+                    </group>
+                    <group string="Advertencias" invisible="not advertencias">
+                        <field name="advertencias" nolabel="1" colspan="2" class="text-warning"/>
+                    </group>
+                    <footer>
+                        <button name="action_activar" type="object" string="Activar" class="btn-primary"
+                                invisible="bloqueos or not normativa_id"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

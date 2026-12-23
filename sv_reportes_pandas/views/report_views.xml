@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Definición del formulario del wizard -->
+    <record id="view_report_wizard_form" model="ir.ui.view">
+        <field name="name">custom.report.wizard.form</field>
+        <field name="model">custom.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="report_type" options="{'no_create': true, 'no_open': true}" />
+                    </group>
+                    <group name="parameters" string="Parameters" invisible="report_type == False">
+                        <!-- Grupo Anexo1 -->
+                        <group name="anexo1_fields" invisible="report_type != 'anexo1_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupos adicionales para otros tipos de reporte -->
+                        <!-- Grupo Anexo2 -->
+                        <group name="anexo2_fields" invisible="report_type != 'anexo2_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo3 -->
+                        <group name="anexo3_fields" invisible="report_type != 'anexo3_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo5 -->
+                        <group name="anexo5_fields" invisible="report_type != 'anexo5_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+                        <!-- Grupo anexo 6 -->
+                        <group name="anexo6_fields" invisible="report_type != 'anexo6_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo7 -->
+                        <group name="anexo7_fields" invisible="report_type != 'anexo7_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo8 -->
+                        <group name="anexo8_fields" invisible="report_type != 'anexo8_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo2 Ventas-->
+                        <group name="anexo2_ventas_fields" invisible="report_type != 'ventas_consumidor_final'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Libro de Compras -->
+                        <group name="libro_compras_fields"
+                            invisible="report_type != 'libro_compras'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <field name="contador" />
+                        </group>
+
+                        <!-- Grupo Libro contribuyentes -->
+                        <group name="libro_contribuyente_fields"
+                            invisible="report_type != 'libro_ventas_contribuyentes_dte'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <!-- <field name="representante"
+                                placeholder="Nombre del representante legal" /> -->
+                            <field name="contador" placeholder="Nombre del contador" />
+                            <!-- <field name="auditor" placeholder="Nombre del auditor" /> -->
+                        </group>
+
+                        <!-- Grupo f960 Donacion -->
+                        <group name="donacion_fields" invisible="report_type != 'f960_donacion'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+
+                        <!-- Grupo Anexo1 -->
+                        <group name="anexo_f14_fields" invisible="report_type != 'anexo_f14'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>|
+                        <!-- Grupo Balance General - SIMPLIFICADO -->
+                        <group name="balance_general_fields"
+                            invisible="report_type != 'balance_general'">
+                            <group string="Parámetros del Balance General">
+                                <field name="date_from" />
+                                <field name="date_to" />
+                                <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                                <field name="acumulativo" />
+                                <field name="nivel_detalle" />
+                                <field name="move_status" />
+                            </group>
+                            <group string="Información para Firmas">
+                                <field name="representante"
+                                    placeholder="Nombre del representante legal" />
+                                <field name="contador" placeholder="Nombre del contador" />
+                                <field name="auditor" placeholder="Nombre del auditor" />
+                            </group>
+                            <group string="Información">
+                                <div style="color: #666; font-style: italic;">
+                                    <p>
+                                        <strong>ACTIVOS:</strong> Incluye automáticamente Cuentas
+                                        por Cobrar, Bancos y Efectivo, Activos Corrientes, No
+                                        Corrientes y Fijos</p>
+                                    <p>
+                                        <strong>PASIVOS Y CAPITAL:</strong> Incluye automáticamente
+                                        Cuentas por Pagar, Pasivos Corrientes, No Corrientes y
+                                        Patrimonio</p>
+                                    <p>
+                                        <strong>FORMATO:</strong> El reporte se generará en dos
+                                        columnas lado a lado con sección de firmas</p>
+                                </div>
+                            </group>
+                        </group>
+                        <!-- Grupo Balance de Resultados -->
+                        <group name="balance_resultados_fields"
+                            invisible="report_type != 'balance_resultados'">
+                            <group string="Parámetros del Balance de Resultados">
+                                <field name="date_from" />
+                                <field name="date_to" />
+                                <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                                <field name="acumulativo" />
+                                <field name="nivel_detalle" />
+                                <field name="move_status" />
+                                <field name="cuentas_analiticas" widget="many2many_tags"
+                                    options="{'no_create': true}" />
+                            </group>
+                            <group string="Información para Firmas">
+                                <field name="representante"
+                                    placeholder="Nombre del representante legal" />
+                                <field name="contador" placeholder="Nombre del contador" />
+                                <field name="auditor" placeholder="Nombre del auditor" />
+                            </group>
+                            <group string="Información">
+                                <div style="color: #666; font-style: italic;">
+                                    <p>
+                                        <strong>ACTIVOS:</strong> Incluye automáticamente Cuentas
+                                        por Cobrar, Bancos y Efectivo, Activos Corrientes, No
+                                        Corrientes y Fijos</p>
+                                    <p>
+                                        <strong>PASIVOS Y CAPITAL:</strong> Incluye automáticamente
+                                        Cuentas por Pagar, Pasivos Corrientes, No Corrientes y
+                                        Patrimonio</p>
+                                    <p>
+                                        <strong>FORMATO:</strong> El reporte se generará en dos
+                                        columnas lado a lado con sección de firmas</p>
+                                </div>
+                            </group>
+                        </group>
+                        <!-- Agregar dentro de <group name="parameters"> -->
+                        <!-- Grupo Anexos Estados Financieros -->
+                        <group name="anexos_ef_fields"
+                            invisible="report_type != 'anexos_estados_financieros'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <field name="move_status" />
+                        </group>
+                        <!-- Grupo Balance de Comprobacion -->
+                        <group name="balance_comprobacion_fields"
+                            invisible="report_type != 'balance_comprobacion'">
+                            <group string="Parámetros del Balance de Comprobación">
+                                <field name="date_from" />
+                                <field name="date_to" />
+                                <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                                <field name="acumulativo" />
+                                <field name="move_status" />
+                            </group>
+                            <group string="Información para Firmas">
+                                <field name="representante"
+                                    placeholder="Nombre del representante legal" />
+                                <field name="contador" placeholder="Nombre del contador" />
+                                <field name="auditor" placeholder="Nombre del auditor" />
+                            </group>
+                            <group string="Información">
+                                <div style="color: #666; font-style: italic;">
+                                    <p>
+                                        <strong>ACTIVOS:</strong> Incluye automáticamente Cuentas
+                                        por Cobrar, Bancos y Efectivo, Activos Corrientes, No
+                                        Corrientes y Fijos</p>
+                                    <p>
+                                        <strong>PASIVOS Y CAPITAL:</strong> Incluye automáticamente
+                                        Cuentas por Pagar, Pasivos Corrientes, No Corrientes y
+                                        Patrimonio</p>
+                                    <p>
+                                        <strong>FORMATO:</strong> El reporte se generará en dos
+                                        columnas lado a lado con sección de firmas</p>
+                                </div>
+                            </group>
+                        </group>
+                        <!-- Grupo Libro Ventas Consumidor -->
+                        <group name="libro_ventas_consumidor_fields"
+                            invisible="report_type != 'libro_ventas_consumidor'">
+                            <field name="year" />
+                            <field name="month" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <!-- <field name="representante"
+                                placeholder="Nombre del representante legal" /> -->
+                            <field name="contador" placeholder="Nombre del contador" />
+                            <!-- <field name="auditor" placeholder="Nombre del auditor" /> -->
+                        </group>
+                        <group name="ad_valorem_fields"
+                            invisible="report_type != 'ad_valorem_report'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="categoria_productos" options="{'no_create': true}"
+                                widget="many2many_tags" />
+                        </group>
+                        <!-- Grupo Libro Diario -->
+                        <group name="libro_mayor_fields" invisible="report_type != 'libro_mayor'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <field name="cuenta_desde" />
+                            <field name="cuenta_hasta" />
+                            <field name="nivel_detalle" />
+                            <field name="acumulativo" />
+                            <field name="mostrar_detalle" />
+                            <field name="move_status" />
+                            <!-- <field name="representante" />
+                            <field name="contador" />
+                            <field name="auditor" /> -->
+                        </group>
+                        <!-- Grupo Libro Auxiliar -->
+                        <group name="consulta_cuenta_fields"
+                            invisible="report_type != 'consulta_cuenta'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <!-- <field name="cuenta_desde" />
+                            <field name="cuenta_hasta" /> -->
+                            <!-- <field name="nivel" /> -->
+                            <field name="cuenta" widget="many2many_tags" />
+                            <!-- <field name="mostrar_detalle" /> -->
+                            <field name="move_status" />
+                            <field name="mostrar_detalle" />
+                            <!-- <field name="representante" />
+                            <field name="contador" />
+                            <field name="auditor" /> -->
+                        </group>
+                        <group name="mayor_auxiliar_fields"
+                            invisible="report_type != 'mayor_auxiliar'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <!-- <field name="cuenta_desde" />
+                            <field name="cuenta_hasta" /> -->
+                            <!-- <field name="nivel" /> -->
+                            <!-- <field name="cuenta" widget="many2many_tags" /> -->
+                            <!-- <field name="mostrar_detalle" /> -->
+                            <field name="move_status" />
+                            <field name="mostrar_detalle" />
+                            <!-- <field name="representante" />
+                            <field name="contador" />
+                            <field name="auditor" /> -->
+                        </group>
+                        <!-- Grupo Libro Auxiliar: apuntes contables de las cuentas elegidas -->
+                        <group name="libro_auxiliar_fields"
+                            invisible="report_type != 'libro_auxiliar'">
+                            <field name="date_from" required="report_type == 'libro_auxiliar'" />
+                            <field name="date_to" required="report_type == 'libro_auxiliar'" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si se deja vacío" />
+                            <field name="cuenta" widget="many2many_tags" options="{'no_create': true}"
+                                required="report_type == 'libro_auxiliar'" />
+                            <field name="move_status" />
+                        </group>
+                        <!-- Grupo Libro Diario General -->
+                        <group name="libro_diario_general_fields"
+                            invisible="report_type != 'libro_diario_general'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <field name="move_status" />
+                        </group>
+                        <group name="anexos_balance_fields"
+                            invisible="report_type != 'anexos_balance'">
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                            <field name="acumulativo" />
+                            <field name="move_status" />
+                        </group>
+                        <!-- Grupo Resumen de Compras -->
+                        <group name="resumen_compras_fields"
+                            invisible="report_type != 'resumen_compras'">
+                            <field name="date_from" required="report_type == 'resumen_compras'" />
+                            <field name="date_to" required="report_type == 'resumen_compras'" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+                        <!-- Grupo Reporte de Retención -->
+                        <group name="reporte_retencion_fields"
+                            invisible="report_type != 'reporte_retencion'">
+                            <field name="date_from" required="report_type == 'reporte_retencion'" />
+                            <field name="date_to" required="report_type == 'reporte_retencion'" />
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': true}"
+                                placeholder="Compañía activa si no elige ninguna" />
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_generate_pdf" string="Generar PDF" type="object"
+                            class="btn-primary" invisible="report_type not in ('resumen_compras', 'reporte_retencion')" />
+                        <button name="action_generate_excel" string="Download Excel" type="object"
+                            class="btn-primary" invisible="report_type == 'resumen_compras'" />
+                        <button name="action_generate_csv" string="Download CSV" type="object"
+                            class="btn-secondary" invisible="report_type in ('resumen_compras', 'reporte_retencion')" />
+                        <button string="Cancel" class="btn-secondary" special="cancel" />
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

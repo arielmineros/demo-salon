@@ -1,0 +1,1584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CAT-008 Distrito, generado del catálogo oficial de Hacienda (Catálogos - Facturación Electrónica.xlsx). -->
+<odoo>
+    <data>
+        <record id="svfe_distrito_00_00" model="sv_fe.distrito">
+            <field name="name">Otro (Para extranjeros)</field>
+            <field name="codigo">00</field>
+            <field name="municipio_id" ref="svfe_municipio_0"/>
+            <field name="departamento_id" ref="svfe_departamento_0"/>
+        </record>
+        <record id="svfe_distrito_01_01" model="sv_fe.distrito">
+            <field name="name">AHUACHAPÁN</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_264"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_02" model="sv_fe.distrito">
+            <field name="name">APANECA</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_264"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_03" model="sv_fe.distrito">
+            <field name="name">ATIQUIZAYA</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_263"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_04" model="sv_fe.distrito">
+            <field name="name">CONCEPCIÓN DE ATACO</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_264"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_05" model="sv_fe.distrito">
+            <field name="name">EL REFUGIO</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_263"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_06" model="sv_fe.distrito">
+            <field name="name">GUAYMANGO</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_265"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_07" model="sv_fe.distrito">
+            <field name="name">JUJUTLA</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_265"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_08" model="sv_fe.distrito">
+            <field name="name">SAN FRANCISCO MENÉNDEZ</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_265"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_09" model="sv_fe.distrito">
+            <field name="name">SAN LORENZO</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_263"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_10" model="sv_fe.distrito">
+            <field name="name">SAN PEDRO PUXTLA</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_265"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_11" model="sv_fe.distrito">
+            <field name="name">TACUBA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_264"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_01_12" model="sv_fe.distrito">
+            <field name="name">TURÍN</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_263"/>
+            <field name="departamento_id" ref="svfe_departamento_1"/>
+        </record>
+        <record id="svfe_distrito_02_01" model="sv_fe.distrito">
+            <field name="name">CANDELARIA DE LA FRONTERA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_02" model="sv_fe.distrito">
+            <field name="name">COATEPEQUE</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_268"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_03" model="sv_fe.distrito">
+            <field name="name">CHALCHUAPA</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_04" model="sv_fe.distrito">
+            <field name="name">EL CONGO</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_268"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_05" model="sv_fe.distrito">
+            <field name="name">EL PORVENIR</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_06" model="sv_fe.distrito">
+            <field name="name">MASAHUAT</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_266"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_07" model="sv_fe.distrito">
+            <field name="name">METAPÁN</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_266"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_08" model="sv_fe.distrito">
+            <field name="name">SAN ANTONIO PAJONAL</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_09" model="sv_fe.distrito">
+            <field name="name">SAN SEBASTIÁN SALITRILLO</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_10" model="sv_fe.distrito">
+            <field name="name">SANTA ANA</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_267"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_11" model="sv_fe.distrito">
+            <field name="name">STA ROSA GUACHI</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_266"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_12" model="sv_fe.distrito">
+            <field name="name">STGO D LA FRONT</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_269"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_02_13" model="sv_fe.distrito">
+            <field name="name">TEXISTEPEQUE</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_266"/>
+            <field name="departamento_id" ref="svfe_departamento_2"/>
+        </record>
+        <record id="svfe_distrito_03_01" model="sv_fe.distrito">
+            <field name="name">ACAJUTLA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_272"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_02" model="sv_fe.distrito">
+            <field name="name">ARMENIA</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_03" model="sv_fe.distrito">
+            <field name="name">CALUCO</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_04" model="sv_fe.distrito">
+            <field name="name">CUISNAHUAT</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_05" model="sv_fe.distrito">
+            <field name="name">STA I ISHUATAN</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_06" model="sv_fe.distrito">
+            <field name="name">IZALCO</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_07" model="sv_fe.distrito">
+            <field name="name">JUAYÚA</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_270"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_08" model="sv_fe.distrito">
+            <field name="name">NAHUIZALCO</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_270"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_09" model="sv_fe.distrito">
+            <field name="name">NAHULINGO</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_271"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_10" model="sv_fe.distrito">
+            <field name="name">SALCOATITÁN</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_270"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_11" model="sv_fe.distrito">
+            <field name="name">SAN ANTONIO DEL MONTE</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_271"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_12" model="sv_fe.distrito">
+            <field name="name">SAN JULIÁN</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_2800"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_13" model="sv_fe.distrito">
+            <field name="name">STA C MASAHUAT</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_270"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_14" model="sv_fe.distrito">
+            <field name="name">SANTO DOMINGO GUZMÁN</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_271"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_15" model="sv_fe.distrito">
+            <field name="name">SONSONATE</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_271"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_03_16" model="sv_fe.distrito">
+            <field name="name">SONZACATE</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_271"/>
+            <field name="departamento_id" ref="svfe_departamento_3"/>
+        </record>
+        <record id="svfe_distrito_04_01" model="sv_fe.distrito">
+            <field name="name">AGUA CALIENTE</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_02" model="sv_fe.distrito">
+            <field name="name">ARCATAO</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_03" model="sv_fe.distrito">
+            <field name="name">AZACUALPA</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_04" model="sv_fe.distrito">
+            <field name="name">CITALÁ</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_273"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_05" model="sv_fe.distrito">
+            <field name="name">COMALAPA</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_06" model="sv_fe.distrito">
+            <field name="name">CONCEPCIÓN QUEZALTEPEQUE</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_07" model="sv_fe.distrito">
+            <field name="name">CHALATENANGO</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_08" model="sv_fe.distrito">
+            <field name="name">DULCE NOM MARÍA</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_09" model="sv_fe.distrito">
+            <field name="name">EL CARRIZAL</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_10" model="sv_fe.distrito">
+            <field name="name">EL PARAÍSO</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_11" model="sv_fe.distrito">
+            <field name="name">LA LAGUNA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_12" model="sv_fe.distrito">
+            <field name="name">LA PALMA</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_273"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_13" model="sv_fe.distrito">
+            <field name="name">LA REINA</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_14" model="sv_fe.distrito">
+            <field name="name">LAS VUELTAS</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_15" model="sv_fe.distrito">
+            <field name="name">NOMBRE DE JESUS</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_16" model="sv_fe.distrito">
+            <field name="name">NVA CONCEPCIÓN</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_17" model="sv_fe.distrito">
+            <field name="name">NUEVA TRINIDAD</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_18" model="sv_fe.distrito">
+            <field name="name">OJOS DE AGUA</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_19" model="sv_fe.distrito">
+            <field name="name">POTONICO</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_20" model="sv_fe.distrito">
+            <field name="name">SAN ANT LA CRUZ</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_21" model="sv_fe.distrito">
+            <field name="name">SAN ANT RANCHOS</field>
+            <field name="codigo">21</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_22" model="sv_fe.distrito">
+            <field name="name">SAN FERNANDO</field>
+            <field name="codigo">22</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_23" model="sv_fe.distrito">
+            <field name="name">SAN FRANCISCO LEMPA</field>
+            <field name="codigo">23</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_24" model="sv_fe.distrito">
+            <field name="name">SAN FRANCISCO MORAZÁN</field>
+            <field name="codigo">24</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_25" model="sv_fe.distrito">
+            <field name="name">SAN IGNACIO</field>
+            <field name="codigo">25</field>
+            <field name="municipio_id" ref="svfe_municipio_273"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_26" model="sv_fe.distrito">
+            <field name="name">SAN I LABRADOR</field>
+            <field name="codigo">26</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_27" model="sv_fe.distrito">
+            <field name="name">SAN J CANCASQUE</field>
+            <field name="codigo">27</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_28" model="sv_fe.distrito">
+            <field name="name">SAN JOSE FLORES</field>
+            <field name="codigo">28</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_29" model="sv_fe.distrito">
+            <field name="name">SAN LUIS CARMEN</field>
+            <field name="codigo">29</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_30" model="sv_fe.distrito">
+            <field name="name">SN MIG MERCEDES</field>
+            <field name="codigo">30</field>
+            <field name="municipio_id" ref="svfe_municipio_275"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_31" model="sv_fe.distrito">
+            <field name="name">SAN RAFAEL</field>
+            <field name="codigo">31</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_32" model="sv_fe.distrito">
+            <field name="name">SANTA RITA</field>
+            <field name="codigo">32</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_04_33" model="sv_fe.distrito">
+            <field name="name">TEJUTLA</field>
+            <field name="codigo">33</field>
+            <field name="municipio_id" ref="svfe_municipio_274"/>
+            <field name="departamento_id" ref="svfe_departamento_4"/>
+        </record>
+        <record id="svfe_distrito_05_01" model="sv_fe.distrito">
+            <field name="name">ANTGO CUSCATLÁN</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_279"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_02" model="sv_fe.distrito">
+            <field name="name">CIUDAD ARCE</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_277"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_03" model="sv_fe.distrito">
+            <field name="name">COLON</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_278"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_04" model="sv_fe.distrito">
+            <field name="name">COMASAGUA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_281"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_05" model="sv_fe.distrito">
+            <field name="name">CHILTIUPAN</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_280"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_06" model="sv_fe.distrito">
+            <field name="name">HUIZÚCAR</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_279"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_07" model="sv_fe.distrito">
+            <field name="name">JAYAQUE</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_278"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_08" model="sv_fe.distrito">
+            <field name="name">JICALAPA</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_280"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_09" model="sv_fe.distrito">
+            <field name="name">LA LIBERTAD</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_280"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_10" model="sv_fe.distrito">
+            <field name="name">NUEVO CUSCATLÁN</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_279"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_11" model="sv_fe.distrito">
+            <field name="name">SANTA TECLA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_281"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_12" model="sv_fe.distrito">
+            <field name="name">QUEZALTEPEQUE</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_276"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_13" model="sv_fe.distrito">
+            <field name="name">SACACOYO</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_278"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_14" model="sv_fe.distrito">
+            <field name="name">SN J VILLANUEVA</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_279"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_15" model="sv_fe.distrito">
+            <field name="name">SAN JUAN OPICO</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_277"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_16" model="sv_fe.distrito">
+            <field name="name">SAN MATÍAS</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_276"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_17" model="sv_fe.distrito">
+            <field name="name">SAN P TACACHICO</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_276"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_18" model="sv_fe.distrito">
+            <field name="name">TAMANIQUE</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_280"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_19" model="sv_fe.distrito">
+            <field name="name">TALNIQUE</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_278"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_20" model="sv_fe.distrito">
+            <field name="name">TEOTEPEQUE</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_280"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_21" model="sv_fe.distrito">
+            <field name="name">TEPECOYO</field>
+            <field name="codigo">21</field>
+            <field name="municipio_id" ref="svfe_municipio_278"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_05_22" model="sv_fe.distrito">
+            <field name="name">ZARAGOZA</field>
+            <field name="codigo">22</field>
+            <field name="municipio_id" ref="svfe_municipio_279"/>
+            <field name="departamento_id" ref="svfe_departamento_5"/>
+        </record>
+        <record id="svfe_distrito_06_01" model="sv_fe.distrito">
+            <field name="name">AGUILARES</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_282"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_02" model="sv_fe.distrito">
+            <field name="name">APOPA</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_302"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_03" model="sv_fe.distrito">
+            <field name="name">AYUTUXTEPEQUE</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_284"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_04" model="sv_fe.distrito">
+            <field name="name">CUSCATANCINGO</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_284"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_05" model="sv_fe.distrito">
+            <field name="name">EL PAISNAL</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_282"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_06" model="sv_fe.distrito">
+            <field name="name">GUAZAPA</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_282"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_07" model="sv_fe.distrito">
+            <field name="name">ILOPANGO</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_283"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_08" model="sv_fe.distrito">
+            <field name="name">MEJICANOS</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_284"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_09" model="sv_fe.distrito">
+            <field name="name">NEJAPA</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_302"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_10" model="sv_fe.distrito">
+            <field name="name">PANCHIMALCO</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_285"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_11" model="sv_fe.distrito">
+            <field name="name">ROSARIO DE MORA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_285"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_12" model="sv_fe.distrito">
+            <field name="name">SAN MARCOS</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_285"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_13" model="sv_fe.distrito">
+            <field name="name">SAN MARTIN</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_283"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_14" model="sv_fe.distrito">
+            <field name="name">SAN SALVADOR</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_284"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_15" model="sv_fe.distrito">
+            <field name="name">STG TEXACUANGOS</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_285"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_16" model="sv_fe.distrito">
+            <field name="name">SANTO TOMAS</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_285"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_17" model="sv_fe.distrito">
+            <field name="name">SOYAPANGO</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_283"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_18" model="sv_fe.distrito">
+            <field name="name">TONACATEPEQUE</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_283"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_06_19" model="sv_fe.distrito">
+            <field name="name">CIUDAD DELGADO</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_284"/>
+            <field name="departamento_id" ref="svfe_departamento_6"/>
+        </record>
+        <record id="svfe_distrito_07_01" model="sv_fe.distrito">
+            <field name="name">CANDELARIA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_02" model="sv_fe.distrito">
+            <field name="name">COJUTEPEQUE</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_03" model="sv_fe.distrito">
+            <field name="name">EL CARMEN</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_04" model="sv_fe.distrito">
+            <field name="name">EL ROSARIO</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_05" model="sv_fe.distrito">
+            <field name="name">MONTE SAN JUAN</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_06" model="sv_fe.distrito">
+            <field name="name">ORAT CONCEPCIÓN</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_286"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_07" model="sv_fe.distrito">
+            <field name="name">SAN B PERULAPIA</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_286"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_08" model="sv_fe.distrito">
+            <field name="name">SAN CRISTÓBAL</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_09" model="sv_fe.distrito">
+            <field name="name">SAN J GUAYABAL</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_286"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_10" model="sv_fe.distrito">
+            <field name="name">SAN P PERULAPÁN</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_286"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_11" model="sv_fe.distrito">
+            <field name="name">SAN RAF CEDROS</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_12" model="sv_fe.distrito">
+            <field name="name">SAN RAMON</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_13" model="sv_fe.distrito">
+            <field name="name">STA C ANALQUITO</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_14" model="sv_fe.distrito">
+            <field name="name">STA C MICHAPA</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_15" model="sv_fe.distrito">
+            <field name="name">SUCHITOTO</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_286"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_07_16" model="sv_fe.distrito">
+            <field name="name">TENANCINGO</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_287"/>
+            <field name="departamento_id" ref="svfe_departamento_7"/>
+        </record>
+        <record id="svfe_distrito_08_01" model="sv_fe.distrito">
+            <field name="name">CUYULTITÁN</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_02" model="sv_fe.distrito">
+            <field name="name">EL ROSARIO</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_03" model="sv_fe.distrito">
+            <field name="name">JERUSALÉN</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_04" model="sv_fe.distrito">
+            <field name="name">MERCED LA CEIBA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_05" model="sv_fe.distrito">
+            <field name="name">OLOCUILTA</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_06" model="sv_fe.distrito">
+            <field name="name">PARAÍSO OSORIO</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_07" model="sv_fe.distrito">
+            <field name="name">SN ANT MASAHUAT</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_08" model="sv_fe.distrito">
+            <field name="name">SAN EMIGDIO</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_09" model="sv_fe.distrito">
+            <field name="name">SN FCO CHINAMEC</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_10" model="sv_fe.distrito">
+            <field name="name">SAN J NONUALCO</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_290"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_11" model="sv_fe.distrito">
+            <field name="name">SAN JUAN TALPA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_12" model="sv_fe.distrito">
+            <field name="name">SAN JUAN TEPEZONTES</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_13" model="sv_fe.distrito">
+            <field name="name">SAN LUIS TALPA</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_14" model="sv_fe.distrito">
+            <field name="name">SAN MIGUEL TEPEZONTES</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_15" model="sv_fe.distrito">
+            <field name="name">SAN PEDRO MASAHUAT</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_16" model="sv_fe.distrito">
+            <field name="name">SAN PEDRO NONUALCO</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_17" model="sv_fe.distrito">
+            <field name="name">SAN R OBRAJUELO</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_290"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_18" model="sv_fe.distrito">
+            <field name="name">STA MA OSTUMA</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_19" model="sv_fe.distrito">
+            <field name="name">STGO NONUALCO</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_20" model="sv_fe.distrito">
+            <field name="name">TAPALHUACA</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_288"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_21" model="sv_fe.distrito">
+            <field name="name">ZACATECOLUCA</field>
+            <field name="codigo">21</field>
+            <field name="municipio_id" ref="svfe_municipio_290"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_08_22" model="sv_fe.distrito">
+            <field name="name">SN LUIS LA HERR</field>
+            <field name="codigo">22</field>
+            <field name="municipio_id" ref="svfe_municipio_289"/>
+            <field name="departamento_id" ref="svfe_departamento_8"/>
+        </record>
+        <record id="svfe_distrito_09_01" model="sv_fe.distrito">
+            <field name="name">CINQUERA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_291"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_02" model="sv_fe.distrito">
+            <field name="name">GUACOTECTI</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_292"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_03" model="sv_fe.distrito">
+            <field name="name">ILOBASCO</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_291"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_04" model="sv_fe.distrito">
+            <field name="name">JUTIAPA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_291"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_05" model="sv_fe.distrito">
+            <field name="name">SAN ISIDRO</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_292"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_06" model="sv_fe.distrito">
+            <field name="name">SENSUNTEPEQUE</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_292"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_07" model="sv_fe.distrito">
+            <field name="name">TEJUTEPEQUE</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_291"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_08" model="sv_fe.distrito">
+            <field name="name">VICTORIA</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_292"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_09_09" model="sv_fe.distrito">
+            <field name="name">DOLORES</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_292"/>
+            <field name="departamento_id" ref="svfe_departamento_9"/>
+        </record>
+        <record id="svfe_distrito_10_01" model="sv_fe.distrito">
+            <field name="name">APASTEPEQUE</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_02" model="sv_fe.distrito">
+            <field name="name">GUADALUPE</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_03" model="sv_fe.distrito">
+            <field name="name">SAN CAY ISTEPEQ</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_04" model="sv_fe.distrito">
+            <field name="name">SANTA CLARA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_05" model="sv_fe.distrito">
+            <field name="name">SANTO DOMINGO</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_06" model="sv_fe.distrito">
+            <field name="name">SN EST CATARINA</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_07" model="sv_fe.distrito">
+            <field name="name">SAN ILDEFONSO</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_08" model="sv_fe.distrito">
+            <field name="name">SAN LORENZO</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_09" model="sv_fe.distrito">
+            <field name="name">SAN SEBASTIÁN</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_293"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_10" model="sv_fe.distrito">
+            <field name="name">SAN VICENTE</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_11" model="sv_fe.distrito">
+            <field name="name">TECOLUCA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_12" model="sv_fe.distrito">
+            <field name="name">TEPETITÁN</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_10_13" model="sv_fe.distrito">
+            <field name="name">VERAPAZ</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_294"/>
+            <field name="departamento_id" ref="svfe_departamento_10"/>
+        </record>
+        <record id="svfe_distrito_11_01" model="sv_fe.distrito">
+            <field name="name">ALEGRÍA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_02" model="sv_fe.distrito">
+            <field name="name">BERLÍN</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_03" model="sv_fe.distrito">
+            <field name="name">CALIFORNIA</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_04" model="sv_fe.distrito">
+            <field name="name">CONCEP BATRES</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_05" model="sv_fe.distrito">
+            <field name="name">EL TRIUNFO</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_06" model="sv_fe.distrito">
+            <field name="name">EREGUAYQUÍN</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_07" model="sv_fe.distrito">
+            <field name="name">ESTANZUELAS</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_08" model="sv_fe.distrito">
+            <field name="name">JIQUILISCO</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_297"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_09" model="sv_fe.distrito">
+            <field name="name">JUCUAPA</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_10" model="sv_fe.distrito">
+            <field name="name">JUCUARÁN</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_11" model="sv_fe.distrito">
+            <field name="name">MERCEDES UMAÑA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_12" model="sv_fe.distrito">
+            <field name="name">NUEVA GRANADA</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_13" model="sv_fe.distrito">
+            <field name="name">OZATLÁN</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_14" model="sv_fe.distrito">
+            <field name="name">PTO EL TRIUNFO</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_297"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_15" model="sv_fe.distrito">
+            <field name="name">SAN AGUSTÍN</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_297"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_16" model="sv_fe.distrito">
+            <field name="name">SN BUENAVENTURA</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_17" model="sv_fe.distrito">
+            <field name="name">SAN DIONISIO</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_18" model="sv_fe.distrito">
+            <field name="name">SANTA ELENA</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_19" model="sv_fe.distrito">
+            <field name="name">SAN FCO JAVIER</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_297"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_20" model="sv_fe.distrito">
+            <field name="name">SANTA MARÍA</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_21" model="sv_fe.distrito">
+            <field name="name">STGO DE MARÍA</field>
+            <field name="codigo">21</field>
+            <field name="municipio_id" ref="svfe_municipio_295"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_22" model="sv_fe.distrito">
+            <field name="name">TECAPÁN</field>
+            <field name="codigo">22</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_11_23" model="sv_fe.distrito">
+            <field name="name">USULUTÁN</field>
+            <field name="codigo">23</field>
+            <field name="municipio_id" ref="svfe_municipio_296"/>
+            <field name="departamento_id" ref="svfe_departamento_11"/>
+        </record>
+        <record id="svfe_distrito_12_01" model="sv_fe.distrito">
+            <field name="name">CAROLINA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_02" model="sv_fe.distrito">
+            <field name="name">CIUDAD BARRIOS</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_03" model="sv_fe.distrito">
+            <field name="name">COMACARÁN</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_04" model="sv_fe.distrito">
+            <field name="name">CHAPELTIQUE</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_05" model="sv_fe.distrito">
+            <field name="name">CHINAMECA</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_06" model="sv_fe.distrito">
+            <field name="name">CHIRILAGUA</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_07" model="sv_fe.distrito">
+            <field name="name">EL TRANSITO</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_08" model="sv_fe.distrito">
+            <field name="name">LOLOTIQUE</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_09" model="sv_fe.distrito">
+            <field name="name">MONCAGUA</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_10" model="sv_fe.distrito">
+            <field name="name">NUEVA GUADALUPE</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_11" model="sv_fe.distrito">
+            <field name="name">NVO EDÉN S JUAN</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_12" model="sv_fe.distrito">
+            <field name="name">QUELEPA</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_13" model="sv_fe.distrito">
+            <field name="name">SAN ANT D MOSCO</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_14" model="sv_fe.distrito">
+            <field name="name">SAN GERARDO</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_15" model="sv_fe.distrito">
+            <field name="name">SAN JORGE</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_16" model="sv_fe.distrito">
+            <field name="name">SAN LUIS REINA</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_17" model="sv_fe.distrito">
+            <field name="name">SAN MIGUEL</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_18" model="sv_fe.distrito">
+            <field name="name">SAN RAF ORIENTE</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_298"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_19" model="sv_fe.distrito">
+            <field name="name">SESORI</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_303"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_12_20" model="sv_fe.distrito">
+            <field name="name">ULUAZAPA</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_304"/>
+            <field name="departamento_id" ref="svfe_departamento_12"/>
+        </record>
+        <record id="svfe_distrito_13_01" model="sv_fe.distrito">
+            <field name="name">ARAMBALA</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_02" model="sv_fe.distrito">
+            <field name="name">CACAOPERA</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_03" model="sv_fe.distrito">
+            <field name="name">CORINTO</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_04" model="sv_fe.distrito">
+            <field name="name">CHILANGA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_05" model="sv_fe.distrito">
+            <field name="name">DELIC DE CONCEP</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_06" model="sv_fe.distrito">
+            <field name="name">EL DIVISADERO</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_07" model="sv_fe.distrito">
+            <field name="name">EL ROSARIO</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_08" model="sv_fe.distrito">
+            <field name="name">GUALOCOCTI</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_09" model="sv_fe.distrito">
+            <field name="name">GUATAJIAGUA</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_10" model="sv_fe.distrito">
+            <field name="name">JOATECA</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_11" model="sv_fe.distrito">
+            <field name="name">JOCOAITIQUE</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_12" model="sv_fe.distrito">
+            <field name="name">JOCORO</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_13" model="sv_fe.distrito">
+            <field name="name">LOLOTIQUILLO</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_14" model="sv_fe.distrito">
+            <field name="name">MEANGUERA</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_15" model="sv_fe.distrito">
+            <field name="name">OSICALA</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_16" model="sv_fe.distrito">
+            <field name="name">PERQUÍN</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_17" model="sv_fe.distrito">
+            <field name="name">SAN CARLOS</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_18" model="sv_fe.distrito">
+            <field name="name">SAN FERNANDO</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_19" model="sv_fe.distrito">
+            <field name="name">SAN FCO GOTERA</field>
+            <field name="codigo">19</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_20" model="sv_fe.distrito">
+            <field name="name">SAN ISIDRO</field>
+            <field name="codigo">20</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_21" model="sv_fe.distrito">
+            <field name="name">SAN SIMÓN</field>
+            <field name="codigo">21</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_22" model="sv_fe.distrito">
+            <field name="name">SENSEMBRA</field>
+            <field name="codigo">22</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_23" model="sv_fe.distrito">
+            <field name="name">SOCIEDAD</field>
+            <field name="codigo">23</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_24" model="sv_fe.distrito">
+            <field name="name">TOROLA</field>
+            <field name="codigo">24</field>
+            <field name="municipio_id" ref="svfe_municipio_299"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_25" model="sv_fe.distrito">
+            <field name="name">YAMABAL</field>
+            <field name="codigo">25</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_13_26" model="sv_fe.distrito">
+            <field name="name">YOLOAIQUÍN</field>
+            <field name="codigo">26</field>
+            <field name="municipio_id" ref="svfe_municipio_300"/>
+            <field name="departamento_id" ref="svfe_departamento_13"/>
+        </record>
+        <record id="svfe_distrito_14_01" model="sv_fe.distrito">
+            <field name="name">ANAMOROS</field>
+            <field name="codigo">01</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_02" model="sv_fe.distrito">
+            <field name="name">BOLÍVAR</field>
+            <field name="codigo">02</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_03" model="sv_fe.distrito">
+            <field name="name">CONCEP DE OTE</field>
+            <field name="codigo">03</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_04" model="sv_fe.distrito">
+            <field name="name">CONCHAGUA</field>
+            <field name="codigo">04</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_05" model="sv_fe.distrito">
+            <field name="name">EL CARMEN</field>
+            <field name="codigo">05</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_06" model="sv_fe.distrito">
+            <field name="name">EL SAUCE</field>
+            <field name="codigo">06</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_07" model="sv_fe.distrito">
+            <field name="name">INTIPUCÁ</field>
+            <field name="codigo">07</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_08" model="sv_fe.distrito">
+            <field name="name">LA UNIÓN</field>
+            <field name="codigo">08</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_09" model="sv_fe.distrito">
+            <field name="name">LISLIQUE</field>
+            <field name="codigo">09</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_10" model="sv_fe.distrito">
+            <field name="name">MEANG DEL GOLFO</field>
+            <field name="codigo">10</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_11" model="sv_fe.distrito">
+            <field name="name">NUEVA ESPARTA</field>
+            <field name="codigo">11</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_12" model="sv_fe.distrito">
+            <field name="name">PASAQUINA</field>
+            <field name="codigo">12</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_13" model="sv_fe.distrito">
+            <field name="name">POLORÓS</field>
+            <field name="codigo">13</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_14" model="sv_fe.distrito">
+            <field name="name">SAN ALEJO</field>
+            <field name="codigo">14</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_15" model="sv_fe.distrito">
+            <field name="name">SAN JOSE</field>
+            <field name="codigo">15</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_16" model="sv_fe.distrito">
+            <field name="name">SANTA ROSA LIMA</field>
+            <field name="codigo">16</field>
+            <field name="municipio_id" ref="svfe_municipio_305"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_17" model="sv_fe.distrito">
+            <field name="name">YAYANTIQUE</field>
+            <field name="codigo">17</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+        <record id="svfe_distrito_14_18" model="sv_fe.distrito">
+            <field name="name">YUCUAIQUÍN</field>
+            <field name="codigo">18</field>
+            <field name="municipio_id" ref="svfe_municipio_301"/>
+            <field name="departamento_id" ref="svfe_departamento_14"/>
+        </record>
+    </data>
+</odoo>

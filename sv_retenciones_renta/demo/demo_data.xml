@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Solo para bases de demostración: tipo de retención a proveedores con un porcentaje de ejemplo.
+         En producción el porcentaje y su base legal los configura el contador. -->
+    <record id="demo_retention_type_services" model="sv.retention.type">
+        <field name="name">DEMO - Servicios sin dependencia laboral</field>
+        <field name="code">DEMO_SERVICIOS</field>
+        <field name="beneficiary_type">natural</field>
+        <field name="domicile">1</field>
+        <field name="origin">invoice</field>
+        <field name="classification">acreditable</field>
+        <field name="base_type">untaxed</field>
+        <field name="income_code_id" ref="income_code_11"/>
+        <field name="operation_type">1</field>
+        <field name="f14_classification">2</field>
+        <field name="sector">4</field>
+        <field name="cost_type">2</field>
+        <field name="note">Dato de demostración: verifique el porcentaje con la ley vigente antes de usarlo.</field>
+    </record>
+    <record id="demo_retention_type_services_rate" model="sv.retention.type.rate">
+        <field name="type_id" ref="demo_retention_type_services"/>
+        <field name="rate">10</field>
+        <field name="date_from">2000-01-01</field>
+        <field name="legal_basis">DEMO</field>
+    </record>
+</odoo>

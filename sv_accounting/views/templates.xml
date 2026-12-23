@@ -1,0 +1,465 @@
+<odoo>
+    <data>
+
+  <record id="action_report_partida" model="ir.actions.report">
+    <field name="name">Partida</field>
+    <field name="model">account.move</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">sv_accounting.partida</field>
+    <field name="report_file">sv_accounting.partida</field>
+    <field name="binding_model_id" ref="account.model_account_move"/>
+    <field name="binding_type">report</field>
+</record>
+ 
+
+   
+
+  <template id="partida">
+      <t t-call="web.html_container">
+          <t t-foreach="docs" t-as="doc">
+              <t t-call="sv_accounting.partida_document" t-lang="doc.partner_id.lang"/>
+          </t>
+      </t>
+  </template>
+
+   
+  <template id="partida_document">
+      <t t-call="web.internal_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <t t-set="currency" t-value="doc.company_id.currency_id"/>
+
+            <div class="page" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: #333;">
+
+                <!-- Header Section -->
+                <div class="row mb-4">
+                    <div class="col-12 text-center">
+                        <h2 style="margin: 0; font-weight: 700; color: #2e4053; text-transform: uppercase; letter-spacing: 1px;">
+                            <span t-field="doc.company_id.name"/>
+                        </h2>
+                        <h5 style="margin-top: 5px; color: #7f8c8d; font-weight: 300; letter-spacing: 2px;">
+                            PARTIDA DE DIARIO
+                        </h5>
+                        <div style="width: 100px; height: 3px; background-color: #85c1e9; margin: 10px auto;"></div>
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="row mb-4" style="background-color: #f4f6f7; padding: 15px; border-radius: 5px; border-left: 5px solid #85c1e9;">
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-4 font-weight-bold text-muted">NÚMERO:</div>
+                            <div class="col-8">
+                                <span t-field="doc.name" style="font-weight: 600; color: #2e4053;"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-4 font-weight-bold text-muted">DIARIO:</div>
+                            <div class="col-8">
+                                <span t-field="doc.journal_id.name"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2" t-if="doc.partner_id">
+                            <div class="col-4 font-weight-bold text-muted">PROVEEDOR:</div>
+                            <div class="col-8">
+                                <span t-field="doc.partner_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-4 font-weight-bold text-muted">FECHA:</div>
+                            <div class="col-8">
+                                <span t-field="doc.date"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-4 font-weight-bold text-muted">REFERENCIA:</div>
+                            <div class="col-8">
+                                <span t-field="doc.ref"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2" t-if="doc.control">
+                            <div class="col-4 font-weight-bold text-muted">CONTROL:</div>
+                            <div class="col-8">
+                                <span t-field="doc.control"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lines Table -->
+                <table class="table table-sm table-striped" style="border: 1px solid #dee2e6;">
+                    <thead style="background-color: #d6eaf8; color: #21618c;">
+                        <tr>
+                            <th style="width: 15%; vertical-align: middle; padding: 8px;">CÓDIGO</th>
+                            <th style="width: 65%; vertical-align: middle; padding: 8px;">CUENTA</th>
+                            <th style="width: 10%; text-align: right; vertical-align: middle; padding: 8px;">DEBE</th>
+                            <th style="width: 10%; text-align: right; vertical-align: middle; padding: 8px;">HABER</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="total_debit" t-value="0"/>
+                        <t t-set="total_credit" t-value="0"/>
+                        <tr t-foreach="doc.line_ids" t-as="l">
+                            <td style="vertical-align: middle;">
+                                <span t-field="l.account_id.code" style="font-weight: 500;"/>
+                            </td>
+                            <td style="vertical-align: middle;">
+                                <span t-field="l.account_id.name"/>
+                                <t t-if="l.name and l.name != '/'">
+                                    <br/>
+                                    <small class="text-muted">
+                                        <i class="fa fa-caret-right"></i>
+                                        <span t-field="l.name"/>
+                                    </small>
+                                </t>
+                            </td>
+                            <td class="text-right" style="vertical-align: middle;">
+                                <span t-field="l.debit" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <td class="text-right" style="vertical-align: middle;">
+                                <span t-field="l.credit" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <t t-set="total_debit" t-value="total_debit + l.debit"/>
+                            <t t-set="total_credit" t-value="total_credit + l.credit"/>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="font-weight: bold; background-color: #ecf0f1;">
+                            <td colspan="2" class="text-right text-uppercase" style="padding: 10px;">Totales:</td>
+                            <td class="text-right" style="border-top: 2px solid #5dade2; padding: 10px;">
+                                <span t-esc="total_debit" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <td class="text-right" style="border-top: 2px solid #5dade2; padding: 10px;">
+                                <span t-esc="total_credit" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <!-- Footer / Signatures -->
+                <div class="row" style="margin-top: 80px;">
+                    <div class="col-4 text-center">
+                        <div style="border-top: 1px solid #7f8c8d; width: 80%; margin: 0 auto; padding-top: 5px;">
+                            <small class="text-muted text-uppercase" style="letter-spacing: 1px;">Elaborado por</small>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="border-top: 1px solid #7f8c8d; width: 80%; margin: 0 auto; padding-top: 5px;">
+                            <small class="text-muted text-uppercase" style="letter-spacing: 1px;">Revisado por</small>
+                        </div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="border-top: 1px solid #7f8c8d; width: 80%; margin: 0 auto; padding-top: 5px;">
+                            <small class="text-muted text-uppercase" style="letter-spacing: 1px;">Autorizado por</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </t>
+
+
+  </template>
+
+
+
+
+
+<!-- Voucher de cheque: cheque arriba (ciudad, fecha, monto, beneficiario, monto en letras) y póliza
+     abajo con los apuntes del asiento del pago. Formato del ejemplo 'Cheque Agricola SDA'. -->
+<record id="paperformat_voucher" model="report.paperformat">
+    <field name="name">Voucher de cheque (Carta)</field>
+    <field name="format">Letter</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">10</field>
+    <field name="margin_bottom">10</field>
+    <field name="margin_left">10</field>
+    <field name="margin_right">10</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">90</field>
+</record>
+
+<record id="action_report_voucher" model="ir.actions.report">
+    <field name="name">Voucher</field>
+    <field name="model">account.payment</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">sv_accounting.voucher</field>
+    <field name="report_file">sv_accounting.voucher</field>
+    <field name="paperformat_id" ref="sv_accounting.paperformat_voucher"/>
+    <field name="binding_model_id" ref="account.model_account_payment"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<template id="voucher">
+  <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+          <t t-call="sv_accounting.voucher_document"/>
+      </t>
+  </t>
+</template>
+
+<!-- Recibo de pago propio (menú Imprimir del pago): el recibo estándar de Odoo 18 en español con la
+     cuenta bancaria, el banco y el tipo de cuenta del proveedor debajo del método de pago. Es un reporte
+     aparte para no depender de la plantilla estándar (que puede estar copiada o personalizada). -->
+<record id="action_report_recibo_pago_banco" model="ir.actions.report">
+    <field name="name">Recibo de pago con banco</field>
+    <field name="model">account.payment</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">sv_accounting.recibo_pago_banco</field>
+    <field name="report_file">sv_accounting.recibo_pago_banco</field>
+    <field name="print_report_name">'Recibo de pago - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="account.model_account_payment"/>
+    <field name="binding_type">report</field>
+</record>
+
+<template id="recibo_pago_banco">
+  <t t-call="web.html_container">
+    <t t-foreach="docs" t-as="o">
+      <t t-set="lang" t-value="o.partner_id.lang or o.company_id.partner_id.lang"/>
+      <t t-call="sv_accounting.recibo_pago_banco_document" t-lang="lang"/>
+    </t>
+  </t>
+</template>
+
+<template id="recibo_pago_banco_document">
+  <t t-call="web.external_layout">
+    <t t-set="o" t-value="o.with_context(lang=lang)"/>
+    <t t-set="values" t-value="o._get_payment_receipt_report_values()"/>
+    <!-- Cuenta del pago (Cuenta bancaria destinataria) o, si no tiene, la primera del contacto -->
+    <t t-set="cuenta_proveedor" t-value="o.partner_bank_id or o.partner_id.commercial_partner_id.bank_ids[:1]"/>
+    <div class="page">
+      <h3><strong><span t-field="o.payment_receipt_title"/>: <span t-field="o.name"/></strong></h3>
+
+      <div class="mb-4 mt-3">
+        <div class="row">
+          <div class="col-6" t-if="o.date">
+            Fecha de pago: <span t-field="o.date"/>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6" t-if="o.partner_type">
+            <t t-if="o.partner_type == 'customer'">Cliente:</t>
+            <t t-else="">Proveedor:</t>
+            <span t-field="o.partner_id"/>
+          </div>
+          <div class="col-6">
+            <div t-if="o.payment_method_id">
+              Método de pago: <span t-field="o.payment_method_id.name"/>
+            </div>
+            <t t-if="o.partner_type == 'supplier'">
+              <div>Cuenta bancaria: <span t-out="cuenta_proveedor.acc_number or ''"/></div>
+              <div>Banco: <span t-out="cuenta_proveedor.bank_id.name or ''"/></div>
+              <div>Tipo de cuenta: <span t-out="{'ahorro': 'Ahorro', 'corriente': 'Corriente'}.get(cuenta_proveedor.tipo_cuenta, '')"/></div>
+            </t>
+          </div>
+        </div>
+        <div class="row mt-2">
+          <div class="col-6" t-if="o.amount">
+            Importe de pago: <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+          </div>
+          <div class="col-6" t-if="o.memo">
+            Memo: <span t-field="o.memo"/>
+          </div>
+        </div>
+      </div>
+
+      <table name="invoices" t-if="values['display_invoices']" class="table table-borderless">
+        <t t-set="invoices" t-value="o.reconciled_invoice_ids or o.reconciled_bill_ids"/>
+        <t t-foreach="invoices" t-as="inv">
+          <t t-if="any(inv.currency_id != par[2].currency_id for par in inv._get_reconciled_invoices_partials()[0])" t-set="otherCurrency" t-value="True"/>
+        </t>
+        <thead>
+          <tr>
+            <th><span>Fecha de factura</span></th>
+            <th><span>Número de factura</span></th>
+            <th><span>Referencia</span></th>
+            <th t-if="otherCurrency" class="text-end"><span>Importe en divisa</span></th>
+            <th class="text-end"><span>Importe</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <t t-foreach="invoices" t-as="inv">
+            <t t-if="inv.move_type != 'entry'">
+              <tr>
+                <td><span t-field="inv.invoice_date"/></td>
+                <td><span t-field="inv.name"/></td>
+                <td><span t-field="inv.ref"/></td>
+                <td t-if="otherCurrency"/>
+                <td class="text-end"><span t-field="inv.amount_total"/></td>
+              </tr>
+              <tr t-foreach="inv._get_reconciled_invoices_partials()[0]" t-as="par">
+                <t t-set="payment" t-value="par[2]"/>
+                <td><span t-field="payment.move_id.date"/></td>
+                <td><span t-field="payment.move_id.name"/></td>
+                <td><span t-field="payment.payment_id.memo"/></td>
+                <t t-set="amountPayment" t-value="-(par[0].debit_amount_currency if par[2].debit > 0 else par[0].credit_amount_currency)"/>
+                <t t-set="amountInvoice" t-value="-par[1]"/>
+                <t t-set="currencyPayment" t-value="payment.currency_id"/>
+                <t t-set="currencyInvoice" t-value="inv.currency_id"/>
+                <td t-if="otherCurrency" class="text-end"><span t-if="currencyPayment != currencyInvoice" t-out="amountPayment" t-options="{'widget': 'monetary', 'display_currency': currencyPayment}"/></td>
+                <td class="text-end"><span t-out="amountInvoice" t-options="{'widget': 'monetary', 'display_currency': currencyInvoice}"/></td>
+              </tr>
+              <tr>
+                <td/>
+                <td><strong>Importe adeudado para <span t-field="inv.name"/></strong></td>
+                <td/>
+                <td t-if="otherCurrency"/>
+                <td class="text-end"><strong><span t-field="inv.amount_residual"/></strong></td>
+              </tr>
+            </t>
+          </t>
+        </tbody>
+      </table>
+    </div>
+  </t>
+</template>
+
+
+<!-- El mismo voucher desde el asiento contable. Lleva su propio report_name: Odoo busca el
+     reporte por nombre y con uno compartido podría abrir el del pago con ids de asientos. -->
+<record id="action_report_voucher_move" model="ir.actions.report">
+    <field name="name">Voucher</field>
+    <field name="model">account.move</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">sv_accounting.voucher_move</field>
+    <field name="report_file">sv_accounting.voucher_move</field>
+    <field name="paperformat_id" ref="sv_accounting.paperformat_voucher"/>
+    <field name="binding_model_id" ref="account.model_account_move"/>
+    <field name="binding_type">report</field>
+</record>
+
+<template id="voucher_move">
+  <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+          <t t-call="sv_accounting.voucher_document"/>
+      </t>
+  </t>
+</template>
+
+
+<template id="voucher_document">
+  <t t-call="web.basic_layout">
+    <!-- Sin bordes salvo los de los estilos en línea (línea de arriba y de abajo del encabezado de la
+         partida y la línea de las firmas). Se quitan con 'none' y no con grosor 0: wkhtmltopdf dibuja
+         el borde 'solid' de grosor 0 de Bootstrap como rectángulos de grosor cero, que los lectores
+         de PDF pintan como líneas finas y Chrome no. -->
+    <style>
+      .o_sv_voucher table, .o_sv_voucher thead, .o_sv_voucher tbody,
+      .o_sv_voucher tr, .o_sv_voucher td, .o_sv_voucher th { border: none; }
+    </style>
+    <div class="page o_sv_voucher" style="font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000;">
+
+      <!-- ===================== Cheque ===================== -->
+      <!-- padding-top baja los campos del cheque ~1 línea para que caigan sobre las líneas del cheque
+           físico; con box-sizing border-box la altura sigue en 75mm y la póliza no se mueve. -->
+      <div style="height: 75mm; padding-top: 7mm; box-sizing: border-box;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr>
+            <td style="width: 10%;"/>
+            <td style="width: 42%;">
+              <span t-out="doc._voucher_ciudad()"/>, <span t-out="doc._voucher_fecha()"/>
+            </td>
+            <td style="width: 13%;"><span style="position: relative; left: -18mm;" t-out="doc.date and doc.date.year"/></td>
+            <td style="width: 35%; font-size: 16px; font-weight: bold; letter-spacing: 1px;">
+              <span style="position: relative; left: -18mm;" t-out="doc._voucher_monto_asteriscos()"/>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4" style="padding-left: 7%; padding-top: 8px; font-weight: bold;">
+              <span t-out="doc._voucher_a_favor_de()"/>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4" style="padding-left: 7%; padding-top: 10px; white-space: nowrap; overflow: hidden;">
+              <span t-out="doc._voucher_monto_letras()"/>
+              <span style="padding-left: 6px;">* * * * * * * * * * * * * * * * * * * * * * * * *</span>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- ===================== Póliza ===================== -->
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td colspan="2" style="padding-bottom: 4px;"><span t-out="doc.company_id.name"/></td>
+        </tr>
+        <tr>
+          <td style="width: 60%; padding: 3px 0;">Fecha: <span t-out="doc._voucher_fecha(True)"/></td>
+          <td style="width: 40%; padding: 3px 0;">Monto: <span style="padding-left: 20px;">$<t t-out="doc._voucher_monto()"/></span></td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0;">A favor :<span t-out="doc._voucher_a_favor_de()"/></td>
+          <td style="padding: 3px 0;">No. Pda. <span t-out="doc._voucher_partida()"/></td>
+        </tr>
+        <tr>
+          <td style="padding: 3px 0;">CONCEPTO:</td>
+          <td style="padding: 3px 0;">No. Cheque: <span t-out="doc._voucher_numero_cheque()"/></td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding: 3px 0;"><span t-out="doc._voucher_concepto()"/></td>
+        </tr>
+        <tr><td colspan="2" style="height: 18px;"/></tr>
+        <tr>
+          <td colspan="2" style="padding: 3px 0;">Banco: <span t-out="doc._voucher_banco()"/></td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding: 3px 0;">Nº Cta. Bancaria:<span t-out="doc._voucher_cuenta_bancaria()"/></td>
+        </tr>
+      </table>
+
+      <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 14%; text-align: center; font-weight: normal; border-top: 1px solid #000; border-bottom: 1px solid #000;">CUENTA</th>
+            <th style="width: 40%; text-align: center; font-weight: normal; border-top: 1px solid #000; border-bottom: 1px solid #000;">CONCEPTO</th>
+            <th style="width: 22%; text-align: center; font-weight: normal; border-top: 1px solid #000; border-bottom: 1px solid #000;">CENTRO DE COSTO</th>
+            <th style="width: 12%; text-align: right; font-weight: normal; border-top: 1px solid #000; border-bottom: 1px solid #000;">DEBE</th>
+            <th style="width: 12%; text-align: right; font-weight: normal; border-top: 1px solid #000; border-bottom: 1px solid #000;">HABER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr t-foreach="doc._voucher_lineas()" t-as="l" style="page-break-inside: avoid;">
+            <td style="vertical-align: top; padding-top: 4px;"><span t-out="l.account_id.code"/></td>
+            <td style="vertical-align: top; padding-top: 4px;">
+              <div t-out="l.account_id.name"/>
+              <div t-if="l.name" t-out="l.name"/>
+            </td>
+            <td style="vertical-align: top; padding-top: 4px; padding-left: 8px;">
+              <div t-foreach="doc._voucher_centros_costo(l)" t-as="cc" t-out="cc"/>
+            </td>
+            <td style="vertical-align: top; padding-top: 4px; text-align: right;">
+              <t t-if="l.debit" t-out="'{:,.2f}'.format(l.debit)"/>
+            </td>
+            <td style="vertical-align: top; padding-top: 4px; text-align: right;">
+              <t t-if="l.credit" t-out="'{:,.2f}'.format(l.credit)"/>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ===================== Firmas ===================== -->
+      <table style="width: 100%; border-collapse: collapse; margin-top: 70px; page-break-inside: avoid;">
+        <tr>
+          <td style="width: 21%; border-top: 1px solid #000; text-align: center;">ELABORADO</td>
+          <td style="width: 3%;"/>
+          <td style="width: 21%; border-top: 1px solid #000; text-align: center;">REVISADO</td>
+          <td style="width: 3%;"/>
+          <td style="width: 21%; border-top: 1px solid #000; text-align: center;">AUTORIZADO</td>
+          <td style="width: 3%;"/>
+          <td style="width: 21%; border-top: 1px solid #000; text-align: center;">RECIBIDO POR</td>
+          <td style="width: 7%;"/>
+        </tr>
+      </table>
+    </div>
+  </t>
+</template>
+
+
+
+
+
+    </data>
+</odoo>

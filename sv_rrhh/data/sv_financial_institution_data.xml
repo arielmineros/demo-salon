@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Instituciones de los préstamos del Odoo 14 de Biggest ("Instituciones Prestamos a Empleados").
+         Las cuentas contables las configura cada empresa. Categoría "Bancos" del Odoo 14 -> columna
+         "Descuentos préstamos"; categoría "Descuentos" (Otros Descuentos, Óptica) -> "Otros descuentos". -->
+    <record id="financial_institution_fsv" model="sv.financial.institution">
+        <field name="name">Fondo Social para la Vivienda</field>
+        <field name="input_type_id" ref="input_fsv"/>
+    </record>
+    <record id="financial_institution_agricola" model="sv.financial.institution">
+        <field name="name">Banco Agrícola</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_davivienda" model="sv.financial.institution">
+        <field name="name">Banco Davivienda</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_proamerica" model="sv.financial.institution">
+        <field name="name">Banco Proamérica</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_pgr" model="sv.financial.institution">
+        <field name="name">Procuraduría General de la República</field>
+        <field name="input_type_id" ref="input_pgr"/>
+    </record>
+    <record id="financial_institution_acopac" model="sv.financial.institution">
+        <field name="name">ACOPAC de R.L.</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_bac" model="sv.financial.institution">
+        <field name="name">Banco de América Central</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_hipotecaria" model="sv.financial.institution">
+        <field name="name">La Hipotecaria</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_juzgado_mercantil" model="sv.financial.institution">
+        <field name="name">Juzgado Tercero de lo Mercantil</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_employee_loans" model="sv.financial.institution">
+        <field name="name">Préstamos a empleados</field>
+        <field name="input_type_id" ref="input_personal_loan"/>
+    </record>
+    <record id="financial_institution_cc_aguilares" model="sv.financial.institution">
+        <field name="name">Caja de Crédito de Aguilares</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_cc_tonacatepeque" model="sv.financial.institution">
+        <field name="name">Caja de Crédito de Tonacatepeque</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_hacienda" model="sv.financial.institution">
+        <field name="name">Ministerio de Hacienda</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_pbt" model="sv.financial.institution">
+        <field name="name">Primer Banco de los Trabajadores</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_hipotecario" model="sv.financial.institution">
+        <field name="name">Banco Hipotecario</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_ipsfa" model="sv.financial.institution">
+        <field name="name">Instituto de Previsión Social de la Fuerza Armada</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_cuscatlan" model="sv.financial.institution">
+        <field name="name">Banco Cuscatlán</field>
+        <field name="input_type_id" ref="input_bank_loan"/>
+    </record>
+    <record id="financial_institution_other_deductions" model="sv.financial.institution">
+        <field name="name">Otros descuentos</field>
+        <field name="input_type_id" ref="input_other_deduction"/>
+    </record>
+    <record id="financial_institution_optica" model="sv.financial.institution">
+        <field name="name">Óptica Ojos y Vida</field>
+        <field name="input_type_id" ref="input_other_deduction"/>
+    </record>
+</odoo>

@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!--
+        Liquidación copiada de la estructura "Indemnizacion" del Odoo 14 de Biggest, con las mismas
+        reglas, fórmulas y orden. Como en Biggest, no tiene regla de neto ni total devengado.
+        Fecha de cálculo: la fecha de salida del empleado. Porcentaje: "Porcentaje de indemnización"
+        del lote (1 sin lote). Diferencias con Biggest: los días de antigüedad cuentan el día de ingreso
+        y el de salida; la antigüedad por retiro topa el salario en 4 salarios mínimos (despido)
+        o 2 (renuncia) y en despido su mínimo es el salario de 15 días (Art. 58 CT); el aguinaldo
+        proporcional paga 21 días con 10 años o más (Art. 198 CT).
+    -->
+    <record id="severance_rule_base" model="hr.salary.rule">
+        <field name="name">Sueldo base</field>
+        <field name="code">SV_SEV_BASE</field>
+        <field name="sequence">1</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = contract.wage</field>
+        </record>
+    <record id="severance_rule_vacation_days" model="hr.salary.rule">
+        <field name="name">Días de vacación proporcionales</field>
+        <field name="code">SV_SEV_VACATION_DAYS</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_severance_vacation_days()</field>
+        </record>
+    <record id="severance_rule_service_days" model="hr.salary.rule">
+        <field name="name">Días antigüedad</field>
+        <field name="code">SV_SEV_SERVICE_DAYS</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_severance_service_days()</field>
+        </record>
+    <record id="severance_rule_aguinaldo_days" model="hr.salary.rule">
+        <field name="name">Días aguinaldo proporcional</field>
+        <field name="code">SV_SEV_AGUINALDO_DAYS</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_input_amount('SV_SEV_AGUINALDO_DAYS')</field>
+        </record>
+    <record id="severance_rule_loan" model="hr.salary.rule">
+        <field name="name">Préstamo indemnización</field>
+        <field name="code">SV_SEV_LOAN</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="category_attachment"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_severance_loan_balance() > 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_severance_loan_balance()</field>
+        </record>
+    <record id="severance_rule_full_vacation" model="hr.salary.rule">
+        <field name="name">Vacaciones completas</field>
+        <field name="code">SV_SEV_FULL_VACATION</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">premium = 1 + slip._rule_parameter('sv_vacation_premium_rate') / 100
+result = contract.wage / 2 * premium * (slip._sv_input_amount('SV_SEV_FULL_VACATION_DAYS') // 365)</field>
+        </record>
+    <record id="severance_rule_proportional_vacation" model="hr.salary.rule">
+        <field name="name">Vacaciones proporcionales</field>
+        <field name="code">SV_SEV_PROP_VACATION</field>
+        <field name="sequence">6</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">premium = 1 + slip._rule_parameter('sv_vacation_premium_rate') / 100
+result = contract.wage / 2 * premium / 365 * SV_SEV_VACATION_DAYS</field>
+        </record>
+    <record id="severance_rule_proportional_aguinaldo" model="hr.salary.rule">
+        <field name="name">Aguinaldo proporcional</field>
+        <field name="code">SV_SEV_PROP_AGUINALDO</field>
+        <field name="sequence">7</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute"># 15 días con menos de 3 años, 19 con menos de 10 y 21 con 10 o más (Art. 198 CT)
+yearly = contract.wage / 30 * slip._sv_severance_aguinaldo_tier_days()
+result = yearly / 365 * SV_SEV_AGUINALDO_DAYS</field>
+        </record>
+    <record id="severance_rule_seniority" model="hr.salary.rule">
+        <field name="name">Antigüedad por retiro</field>
+        <field name="code">SV_SEV_SENIORITY</field>
+        <field name="sequence">8</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute"># salario con tope: 4 salarios mínimos en despido, 2 en renuncia
+# mínimo: en despido el salario de 15 días (Art. 58 CT); en renuncia el mínimo fijo de Biggest
+amount = slip._sv_severance_wage() * slip._sv_severance_rate() / 365 * SV_SEV_SERVICE_DAYS
+result = max(amount, slip._sv_severance_minimum())</field>
+        </record>
+<record id="structure_severance" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('severance_rule_base'), ref('regular_rule_overtime_day'), ref('regular_rule_night_shift'), ref('severance_rule_vacation_days'), ref('severance_rule_service_days'), ref('severance_rule_aguinaldo_days'), ref('severance_rule_loan'), ref('severance_rule_full_vacation'), ref('severance_rule_proportional_vacation'), ref('severance_rule_proportional_aguinaldo'), ref('severance_rule_seniority')])]"/></record>
+</odoo>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.sv</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <!-- "Send E-Mail" envía el recibo directo, sin abrir el asistente de correo: se pide confirmación -->
+            <xpath expr="//header/button[@name='action_send_email']" position="attributes">
+                <attribute name="string">Enviar recibo por correo</attribute>
+                <attribute name="confirm">Se enviará por correo el recibo de pago de esta nómina al empleado. ¿Continuar?</attribute>
+            </xpath>
+            <field name="credit_note" position="after">
+                <field name="sv_isss_observation"/>
+            </field>
+            <!-- Entradas: se elige el tipo y el código queda igual al que leen las reglas -->
+            <field name="input_line_ids" position="attributes">
+                <attribute name="context">{'default_contract_id': contract_id}</attribute>
+            </field>
+            <xpath expr="//field[@name='input_line_ids']/list/field[@name='name']" position="before">
+                <field name="input_type_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='input_line_ids']/list/field[@name='contract_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='input_line_ids']/list/field[@name='amount']" position="after">
+                <field name="sv_attachment_id" optional="show" readonly="1" force_save="1"/>
+            </xpath>
+            <!-- Días trabajados: el total sumaría "Días de la quincena" con "Días pagados" -->
+            <xpath expr="//field[@name='worked_days_line_ids']/list/field[@name='number_of_days']" position="attributes">
+                <attribute name="sum"/>
+            </xpath>
+            <xpath expr="//field[@name='worked_days_line_ids']/list/field[@name='number_of_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <!-- Cálculo del salario: solo el importe del líquido a pagar se puede ajustar a mano -->
+            <xpath expr="//field[@name='line_ids']/list/field[@name='amount']" position="attributes">
+                <attribute name="readonly">code != 'NET'</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.sv</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="om_hr_payroll.hr_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="sv_has_semi_monthly" invisible="1"/>
+                <field name="sv_has_monthly" invisible="1"/>
+                <field name="sv_has_quincena25" invisible="1"/>
+                <field name="sv_has_aguinaldo" invisible="1"/>
+                <field name="sv_has_vacation" invisible="1"/>
+                <field name="sv_has_sick_leave" invisible="1"/>
+                <button name="action_sv_recompute_slips" type="object" string="Calcular todas las nóminas"
+                        class="btn-primary" invisible="state != 'draft' or not slip_ids"/>
+                <button name="%(action_report_planilla_semi_monthly)d" type="action"
+                        string="Imprimir planilla quincenal" invisible="not sv_has_semi_monthly"/>
+                <button name="%(action_report_planilla_monthly)d" type="action"
+                        string="Imprimir planilla mensual" invisible="not sv_has_monthly"/>
+                <button name="%(action_report_planilla_quincena25)d" type="action"
+                        string="Imprimir planilla 25" invisible="not sv_has_quincena25"/>
+                <button name="%(action_report_planilla_aguinaldo)d" type="action"
+                        string="Imprimir planilla de aguinaldo" invisible="not sv_has_aguinaldo"/>
+                <button name="%(action_report_planilla_vacation)d" type="action"
+                        string="Imprimir planilla de vacaciones" invisible="not sv_has_vacation"/>
+                <button name="%(action_report_planilla_sick_leave)d" type="action"
+                        string="Imprimir planilla de incapacidades" invisible="not sv_has_sick_leave"/>
+                <button name="action_sv_export_planilla_xlsx" type="object" string="Exportar planilla (Excel)"
+                        invisible="not (sv_has_semi_monthly or sv_has_monthly or sv_has_quincena25 or sv_has_aguinaldo or sv_has_vacation or sv_has_sick_leave)"/>
+                <button name="action_sv_print_receipts" type="object" string="Imprimir recibos"
+                        invisible="not slip_ids"/>
+                <button name="action_sv_send_receipts" type="object" string="Enviar recibos por correo"
+                        invisible="not slip_ids"
+                        confirm="Se enviará por correo el recibo de pago de cada nómina confirmada del período a su empleado. ¿Continuar?"/>
+                <button name="action_sv_export_transfer" type="object" string="Archivo de transferencia"
+                        invisible="not slip_ids"/>
+            </xpath>
+            <xpath expr="//separator" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not sv_sick_leave_warning">
+                    Incapacidad sin planilla de incapacidad: la quincena no paga los días de incapacidad que
+                    corresponden a la empresa (van al 75 % en la planilla de incapacidad, de este período o de
+                    uno posterior si la constancia llega después) y a estos empleados aún no se les hizo:
+                    <field name="sv_sick_leave_warning" nolabel="1" readonly="1" class="fw-bold"/>
+                </div>
+            </xpath>
+            <!-- El cuadro de botones va directo en la hoja: dentro del título se mostraba dos veces -->
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_account_moves" type="object" class="oe_stat_button"
+                            icon="fa-book" invisible="account_move_count == 0">
+                        <field name="account_move_count" widget="statinfo" string="Asientos contables"/>
+                    </button>
+                </div>
+            </xpath>
+            <field name="credit_note" position="before">
+                <field name="sv_struct_id" readonly="state != 'draft'" options="{'no_create': True}"
+                       placeholder="Planilla ordinaria (estructura del contrato)"/>
+                <field name="sv_department_ids" widget="many2many_tags" readonly="state != 'draft'"
+                       options="{'no_create': True}" placeholder="Todos (empleados elegidos a mano)"/>
+                <field name="sv_transfer_concept"/>
+                <field name="sv_is_severance" invisible="1"/>
+                <field name="sv_severance_rate" invisible="not sv_is_severance" readonly="state != 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_run_tree" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.sv</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="om_hr_payroll.hr_payslip_run_tree"/>
+        <field name="arch" type="xml">
+            <field name="date_end" position="after">
+                <field name="sv_department_ids" widget="many2many_tags" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Generar nóminas: los departamentos llenan la lista de empleados, que se puede ajustar a mano -->
+    <record id="view_hr_payslip_by_employees" model="ir.ui.view">
+        <field name="name">hr.payslip.employees.form.sv</field>
+        <field name="model">hr.payslip.employees</field>
+        <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_by_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//separator" position="before">
+                <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"
+                       placeholder="Opcional: agrega los empleados de estos departamentos"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Cuentas por departamento: una sola regla, varias líneas de cuentas -->
+    <record id="hr_salary_rule_form_dept_accounts" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.sv.dept.accounts</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="om_hr_payroll.hr_salary_rule_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Cuentas por departamento" name="department_accounts">
+                    <field name="department_account_ids">
+                        <list editable="bottom">
+                            <field name="sv_employee_type"/>
+                            <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="account_debit"/>
+                            <field name="account_credit"/>
+                            <field name="analytic_account_id" optional="show"/>
+                        </list>
+                    </field>
+                    <div class="text-muted">
+                        Sin departamentos = aplica a todos los demás. "Solo para" (Honorarios o IPSFA) tiene prioridad sobre el departamento.
+                        Lo que quede vacío en la línea se toma de las cuentas de la regla.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

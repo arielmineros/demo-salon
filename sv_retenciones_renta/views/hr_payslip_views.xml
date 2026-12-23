@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_form_sv_retention" model="ir.ui.view">
+        <field name="name">hr.payslip.form.sv.retention</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_sv_view_retentions" type="object" class="oe_stat_button" icon="fa-percent"
+                        invisible="not sv_retention_count">
+                    <field name="sv_retention_count" widget="statinfo" string="Retenciones"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

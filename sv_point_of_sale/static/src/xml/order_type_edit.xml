@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sv_point_of_sale.EditOrderButton">
+        <button type="button" class="sv-order-type-btn sv-edit-order-btn" t-att-disabled="disabled" t-on-click="open">
+            <i class="fa fa-pencil"/>
+            <span>Editar orden</span>
+        </button>
+    </t>
+
+    <t t-name="sv_point_of_sale.EditOrderPopup">
+        <Dialog title="'Editar orden'" contentClass="'sv-edit-order-popup'">
+            <div class="sv-edit-list">
+                <t t-foreach="entries" t-as="entry" t-key="entry.line.uuid">
+                    <div t-attf-class="sv-edit-card{{ st(entry.line).remove ? ' sv-edit-card--removed' : '' }}">
+                        <div class="sv-edit-head">
+                            <div class="sv-edit-name">
+                                <span t-esc="entry.line.get_full_product_name()"/>
+                                <small class="sv-edit-price" t-esc="formatPrice(lineTotal(entry))"/>
+                            </div>
+                            <div class="sv-edit-qty">
+                                <button type="button" class="sv-edit-qty-btn" t-on-click="() => this.changeQty(entry, -1)">−</button>
+                                <span class="sv-edit-qty-value" t-esc="st(entry.line).qty"/>
+                                <button type="button" class="sv-edit-qty-btn" t-on-click="() => this.changeQty(entry, 1)">+</button>
+                            </div>
+                            <button type="button" class="sv-edit-remove" t-on-click="() => this.toggleRemove(entry)"
+                                    t-att-title="st(entry.line).remove ? 'Deshacer' : 'Quitar de la orden'">
+                                <i t-attf-class="fa {{ st(entry.line).remove ? 'fa-undo' : 'fa-trash' }}"/>
+                            </button>
+                        </div>
+                        <div t-if="st(entry.line).remove" class="sv-edit-removed-msg">Se quitará de la orden al guardar.</div>
+                        <t t-else="">
+                            <t t-call="sv_point_of_sale.EditOrderLine"><t t-set="l" t-value="entry.line"/></t>
+                            <div t-foreach="entry.children" t-as="child" t-key="child.line.uuid" class="sv-edit-child">
+                                <t t-call="sv_point_of_sale.EditOrderLine"><t t-set="l" t-value="child.line"/></t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </div>
+            <div t-if="state.error" class="sv-edit-error" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 gap-2">
+                    <button class="btn btn-lg btn-primary flex-grow-1" t-on-click="save">Guardar cambios</button>
+                    <button class="btn btn-lg btn-secondary" t-on-click="() => props.close()">Cancelar</button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Una línea (o un componente de combo): botón para abrir sus opciones -->
+    <t t-name="sv_point_of_sale.EditOrderLine">
+        <div t-if="l.combo_parent_id" class="sv-edit-child-name" t-esc="productOf(l).display_name"/>
+        <t t-if="hasOptions(l)">
+            <button type="button" class="sv-edit-toggle" t-on-click="() => this.toggleOpen(l)">
+                <i t-attf-class="fa {{ state.open[l.uuid] ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                <span t-esc="summary(l) or 'Editar opciones'"/>
+            </button>
+            <div t-if="state.open[l.uuid]" class="sv-edit-options">
+                <t t-if="itemsOf(l).length">
+                    <p class="sv-ingredient-hint">Cambiar opción del combo</p>
+                    <div class="sv-edit-chips">
+                        <button t-foreach="itemsOf(l)" t-as="item" t-key="item.id" type="button"
+                                t-attf-class="sv-edit-chip{{ st(l).itemId === item.id ? ' sv-edit-chip--on' : '' }}"
+                                t-on-click="() => this.pickItem(l, item)">
+                            <span t-esc="itemLabel(item)"/>
+                            <small t-if="itemExtra(item)" t-esc="itemExtra(item)"/>
+                        </button>
+                    </div>
+                </t>
+                <t t-foreach="stepsOf(l)" t-as="step" t-key="step.id">
+                    <p class="sv-ingredient-hint" t-esc="step.name"/>
+                    <div class="sv-edit-chips">
+                        <button t-foreach="step.values" t-as="val" t-key="val.id" type="button"
+                                t-attf-class="sv-edit-chip{{ st(l).values[step.id] === val.id ? ' sv-edit-chip--on' : '' }}"
+                                t-on-click="() => this.pickValue(l, step, val.id)">
+                            <span t-esc="val.name"/>
+                            <small t-if="val.price_extra" t-esc="'+ ' + formatPrice(val.price_extra)"/>
+                        </button>
+                    </div>
+                </t>
+                <t t-if="ingredientsOf(l).length and isCustomizable(l)">
+                    <p class="sv-ingredient-hint">Ingredientes (desmarca el que no lleva)</p>
+                    <div class="sv-ingredient-list">
+                        <label t-foreach="ingredientsOf(l)" t-as="ing" t-key="ing.id"
+                               t-attf-class="sv-ingredient-item{{ st(l).excluded[ing.id] ? ' sv-ingredient-item--off' : '' }}">
+                            <input type="checkbox" class="sv-ingredient-checkbox"
+                                   t-att-checked="!st(l).excluded[ing.id]"
+                                   t-on-change="() => this.toggleIngredient(l, ing.id)"/>
+                            <span t-esc="ing.name"/>
+                        </label>
+                    </div>
+                </t>
+                <t t-if="extrasOf(l).length">
+                    <p class="sv-ingredient-hint sv-extras-hint">Extras (se cobran aparte, máximo <t t-esc="maxExtraQty"/> de cada uno)</p>
+                    <div class="sv-ingredient-list sv-extras-list">
+                        <div t-foreach="extrasOf(l)" t-as="extra" t-key="extra.id"
+                             t-attf-class="sv-ingredient-item sv-extra-item{{ extraQty(l, extra.id) ? ' sv-extra-item--on' : '' }}">
+                            <span class="sv-extra-name" t-esc="extra.name"/>
+                            <span class="sv-extra-price" t-esc="'+ ' + formatPrice(extra.price)"/>
+                            <div class="sv-extra-counter">
+                                <button type="button" class="btn btn-secondary sv-extra-btn"
+                                        t-att-disabled="!extraQty(l, extra.id)"
+                                        t-on-click="() => this.removeExtra(l, extra.id)">−</button>
+                                <span class="sv-extra-qty" t-esc="extraQty(l, extra.id)"/>
+                                <button type="button" class="btn btn-primary sv-extra-btn"
+                                        t-att-disabled="extraQty(l, extra.id) >= maxExtraQty"
+                                        t-on-click="() => this.addExtra(l, extra.id)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </t>
+
+    <!-- Botón "Editar orden" junto a Aquí / Llevar -->
+    <t t-name="sv_point_of_sale.OrderTypeSelectorEdit"
+       t-inherit="sv_point_of_sale.OrderTypeSelector"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('sv-order-type')]" position="inside">
+            <EditOrderButton/>
+        </xpath>
+    </t>
+</templates>

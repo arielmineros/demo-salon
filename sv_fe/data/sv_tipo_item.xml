@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_tipo_item_1" model="sv_fe.tipo_item">
+            <field name="name">Bienes</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_tipo_item_2" model="sv_fe.tipo_item">
+            <field name="name">Servicios</field>
+            <field name="codigo">2</field>
+        </record>
+        <record id="svfe_tipo_item_3" model="sv_fe.tipo_item">
+            <field name="name">Ambos (Bienes y Servicios, incluye los dos inherente a los Productos o servicios)</field>
+            <field name="codigo">3</field>
+        </record>
+        <record id="svfe_tipo_item_4" model="sv_fe.tipo_item">
+            <field name="name">Otros tributos por ítem</field>
+            <field name="codigo">4</field>
+        </record>
+
+    </data>
+</odoo>

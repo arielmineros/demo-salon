@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_leave_type_view_form" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.sv</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <field name="time_type" position="after">
+                <field name="sv_count_calendar_days"/>
+                <field name="sv_pays_vacation_premium"/>
+                <field name="sv_isss_subsidy"/>
+                <field name="sv_employer_paid_days" invisible="not sv_isss_subsidy"/>
+                <field name="sv_categoria"/>
+            </field>
+        </field>
+    </record>
+</odoo>

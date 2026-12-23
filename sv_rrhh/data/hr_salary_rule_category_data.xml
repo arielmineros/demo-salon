@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Descuentos de ley del empleado (se suman en DED) -->
+    <record id="category_isss_employee" model="hr.salary.rule.category">
+        <field name="name">ISSS laboral</field>
+        <field name="code">SV_ISSS</field>
+        <field name="parent_id" ref="om_hr_payroll.DED"/>
+    </record>
+    <record id="category_pension_employee" model="hr.salary.rule.category">
+        <field name="name">AFP / IPSFA laboral</field>
+        <field name="code">SV_PENSION</field>
+        <field name="parent_id" ref="om_hr_payroll.DED"/>
+    </record>
+    <record id="category_income_tax" model="hr.salary.rule.category">
+        <field name="name">ISR</field>
+        <field name="code">SV_ISR</field>
+        <field name="parent_id" ref="om_hr_payroll.DED"/>
+    </record>
+    <record id="category_attachment" model="hr.salary.rule.category">
+        <field name="name">Retenciones (FSV, bancos, Procuraduría)</field>
+        <field name="code">SV_ATTACHMENT</field>
+        <field name="parent_id" ref="om_hr_payroll.DED"/>
+    </record>
+
+    <!-- Ingresos no gravados: no forman parte del bruto cotizable -->
+    <record id="category_non_taxable" model="hr.salary.rule.category">
+        <field name="name">Ingresos no gravados</field>
+        <field name="code">SV_NON_TAXABLE</field>
+    </record>
+
+    <!-- Aportes patronales (se suman en COMP) -->
+    <record id="category_isss_employer" model="hr.salary.rule.category">
+        <field name="name">ISSS patronal</field>
+        <field name="code">SV_ISSS_ER</field>
+        <field name="parent_id" ref="om_hr_payroll.COMP"/>
+    </record>
+    <record id="category_pension_employer" model="hr.salary.rule.category">
+        <field name="name">AFP / IPSFA patronal</field>
+        <field name="code">SV_PENSION_ER</field>
+        <field name="parent_id" ref="om_hr_payroll.COMP"/>
+    </record>
+    <record id="category_insaforp" model="hr.salary.rule.category">
+        <field name="name">INSAFORP</field>
+        <field name="code">SV_INSAFORP</field>
+        <field name="parent_id" ref="om_hr_payroll.COMP"/>
+    </record>
+
+    <!-- Cálculos intermedios que no afectan el neto -->
+    <record id="category_computation" model="hr.salary.rule.category">
+        <field name="name">Cálculos intermedios</field>
+        <field name="code">SV_COMPUTATION</field>
+    </record>
+</odoo>

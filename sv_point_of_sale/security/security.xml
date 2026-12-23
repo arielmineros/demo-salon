@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <record id="group_dte_notifications" model="res.groups">
+            <field name="name">Notificaciones DTE</field>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+    </data>
+</odoo>

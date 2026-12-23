@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sv_point_of_sale.KitchenDisplayAction">
+        <div class="sv-kitchen-display">
+            <header class="sv-kitchen-header">
+                <div class="sv-kitchen-brand">
+                    <span class="sv-kitchen-brand-icon"><t t-esc="screenInitials"/></span>
+                    <div class="sv-kitchen-brand-text">
+                        <h1><t t-call="sv_point_of_sale.IconFlame"/> <t t-esc="screenTitle"/></h1>
+                        <span class="sv-kitchen-subtitle"><t t-esc="screenSubtitle"/></span>
+                    </div>
+                </div>
+
+                <div class="sv-kitchen-header-right">
+                    <span class="sv-kitchen-count" t-att-data-empty="pendingCount === 0">
+                        <t t-esc="pendingCount"/> <t t-esc="pendingCount === 1 ? 'orden' : 'ordenes'"/>
+                    </span>
+
+                    <span t-if="lateCount" class="sv-kitchen-late-badge">
+                        <t t-esc="lateCount"/> <t t-esc="lateCount === 1 ? 'atrasada' : 'atrasadas'"/>
+                    </span>
+
+                    <button type="button" class="sv-kitchen-clear-btn" t-att-disabled="!pendingCount"
+                            t-on-click="(ev) => { ev.currentTarget.blur(); this.clearAll(); }">
+                        Borrar todo
+                    </button>
+
+                    <div class="sv-kitchen-recover">
+                        <button type="button" class="sv-kitchen-recover-btn"
+                                t-on-click="(ev) => { ev.currentTarget.blur(); this.toggleRecover(); }">
+                            Recuperar
+                        </button>
+                        <div t-if="state.recoverOpen" class="sv-kitchen-recover-panel">
+                            <div class="sv-kitchen-recover-title">Marcados hace menos de <t t-esc="recoverWindowMin"/> min</div>
+                            <div t-if="!state.recent.length" class="sv-kitchen-recover-empty">
+                                No hay pedidos para recuperar
+                            </div>
+                            <t t-foreach="state.recent" t-as="entry" t-key="entry.key">
+                                <div class="sv-kitchen-recover-row">
+                                    <div class="sv-kitchen-recover-info">
+                                        <span class="sv-kitchen-recover-ref">#<t t-esc="shortRef(entry.order_ref)"/></span>
+                                        <span t-if="state.configs.length > 1 and entry.config_name" class="sv-kitchen-config"><t t-esc="entry.config_name"/></span>
+                                        <span class="sv-kitchen-recover-ago">hace <t t-esc="minutesAgo(entry.ready_date)"/> min</span>
+                                        <div class="sv-kitchen-recover-items"><t t-esc="entry.names.join(', ')"/></div>
+                                    </div>
+                                    <button type="button" class="sv-kitchen-recover-restore"
+                                            t-on-click="(ev) => { ev.currentTarget.blur(); this.restoreOrder(entry); }">
+                                        Restaurar
+                                    </button>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Leyenda bump bar -->
+                    <div t-if="settings.show_bump_legend" class="sv-bump-legend">
+                        <t t-foreach="keyLegend" t-as="entry" t-key="entry_index">
+                            <span class="sv-bump-key"><t t-esc="entry.keys"/></span><span><t t-esc="entry.text"/></span>
+                        </t>
+                    </div>
+
+                    <span class="sv-kitchen-clock"><t t-esc="clockLabel"/></span>
+
+                    <span t-attf-class="sv-kitchen-status {{ state.connected ? 'is-live' : 'is-down' }}">
+                        <span class="sv-kitchen-status-dot"/>
+                        <t t-esc="state.connected ? 'En vivo' : 'Reconectando…'"/>
+                    </span>
+                </div>
+            </header>
+
+            <div t-if="settings.show_stock_alerts and state.stockAlerts.length" class="sv-stock-alert-banner">
+                <span class="sv-stock-alert-title">Stock de ingredientes</span>
+                <t t-foreach="state.stockAlerts" t-as="alert" t-key="alert.id">
+                    <span t-attf-class="sv-stock-alert-chip sv-stock-alert-chip--{{ alert.level }}">
+                        <t t-esc="alert.name"/>:
+                        <t t-if="alert.level === 'zero'">agotado</t>
+                        <t t-else="">quedan <t t-esc="alert.qty"/></t>
+                    </span>
+                </t>
+            </div>
+
+            <div t-attf-class="sv-kitchen-body {{ !station ? 'sv-kitchen-body--split' : '' }}">
+                <section class="sv-kitchen-zone sv-kitchen-zone--pending">
+                    <h2 class="sv-kitchen-zone-title"><t t-esc="pendingZoneTitle"/></h2>
+
+                    <div t-if="!state.loading and pendingOrders.length === 0" class="sv-kitchen-empty">
+                        <div class="sv-kitchen-empty-icon">
+                            <t t-call="sv_point_of_sale.IconCheckCircle"/>
+                        </div>
+                        <div class="sv-kitchen-empty-title">Todo al día</div>
+                        <div class="sv-kitchen-empty-sub">No hay pedidos pendientes en este momento</div>
+                    </div>
+
+                    <div class="sv-kitchen-grid">
+                        <t t-foreach="pendingOrders" t-as="order" t-key="order.key">
+                            <t t-call="sv_point_of_sale.KitchenOrderCard"/>
+                        </t>
+                    </div>
+                </section>
+
+                <section t-if="!station" class="sv-kitchen-zone sv-kitchen-zone--ready">
+                    <h2 class="sv-kitchen-zone-title"><t t-esc="readyZoneTitle"/></h2>
+
+                    <div t-if="!state.loading and readyOrders.length === 0" class="sv-kitchen-empty sv-kitchen-empty--ready">
+                        <div class="sv-kitchen-empty-sub">Todavía no hay pedidos listos</div>
+                    </div>
+
+                    <div class="sv-kitchen-grid">
+                        <t t-foreach="readyOrders" t-as="order" t-key="order.key">
+                            <t t-call="sv_point_of_sale.KitchenOrderCard"/>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+
+    <!-- Comanda individual: se reutiliza tanto en la columna de pendientes
+         como en la de listos (t-call comparte el contexto, así que "order"
+         del t-foreach que llama queda disponible aquí adentro). -->
+    <t t-name="sv_point_of_sale.KitchenOrderCard">
+        <div t-attf-class="sv-kitchen-card sv-kitchen-card--{{ urgency(order.create_date) }}{{ isBumpSelected(order) ? ' sv-kitchen-card--selected' : '' }}"
+             t-att-data-bump-index="bumpIndexOf(order)">
+            <div class="sv-kitchen-card-header">
+                <div class="sv-kitchen-card-header-text">
+                    <div class="sv-kitchen-order-line">
+                        <span class="sv-kitchen-order-ref">#<t t-esc="shortRef(order.order_ref)"/></span>
+                        <span t-if="settings.show_order_type" t-attf-class="sv-kitchen-type sv-kitchen-type--{{ order.order_type }}">
+                            <i t-attf-class="fa {{ orderTypeIcon(order.order_type) }}"/>
+                            <t t-esc="orderTypeLabel(order.order_type)"/>
+                        </span>
+                    </div>
+                    <span t-if="state.configs.length > 1 and order.config_name" class="sv-kitchen-config">
+                        <i class="fa fa-desktop"/> <t t-esc="order.config_name"/>
+                    </span>
+                    <span t-if="settings.show_full_ref" class="sv-kitchen-order-fullref"><t t-esc="order.order_ref"/></span>
+                    <span t-if="order.partner_name and settings.show_customer" class="sv-kitchen-customer">
+                        <t t-esc="order.partner_name"/>
+                    </span>
+                </div>
+                <div class="sv-kitchen-card-header-meta">
+                    <span class="sv-kitchen-time"><t t-esc="elapsedMinutes(order.create_date)"/> min</span>
+                    <span class="sv-kitchen-order-status"><t t-esc="orderStatusLabel(order)"/></span>
+                </div>
+            </div>
+
+            <div class="sv-kitchen-checklist-label">
+                Checklist de Productos:
+                <!-- Indicador de modo item cuando el bump bar esta dentro de esta orden -->
+                <span t-if="isBumpSelected(order) and inItemMode" class="sv-bump-item-mode-badge">
+                    &#x2630; MODO ITEM
+                </span>
+            </div>
+
+            <ul class="sv-kitchen-items">
+                <t t-foreach="order.items" t-as="item" t-key="item.ids[0]">
+                    <li t-attf-class="sv-kitchen-item{{ item.is_child ? ' sv-kitchen-item--child' : '' }}{{ item.ready ? ' sv-kitchen-item--ready' : '' }}{{ isBumpItemSelected(order, item_index) ? ' sv-kitchen-item--bump-active' : '' }}"
+                        t-att-data-bump-item-index="item_index"
+                        t-att-data-bump-order="bumpIndexOf(order)"
+                        t-on-click="() => this.onItemClick(item)">
+                        <span class="sv-kitchen-item-check"/>
+                        <span t-if="!item.is_child" class="sv-kitchen-qty"><t t-esc="item.quantity"/>x</span>
+                        <span class="sv-kitchen-item-text">
+                            <t t-set="pn" t-value="parseModifiers(item.product_name)"/>
+                            <span class="sv-kitchen-product">
+                                <t t-if="item.is_child">- <t t-if="item.quantity &gt; 1"><t t-esc="item.quantity"/>x </t></t>
+                                <t t-esc="pn.name"/>
+                            </span>
+                            <ul t-if="settings.show_notes and pn.mods.length" class="sv-kitchen-mods">
+                                <li t-foreach="pn.mods" t-as="mod" t-key="mod_index" t-attf-class="sv-kitchen-mod sv-kitchen-mod--{{ mod.kind }}"><t t-esc="mod.text"/></li>
+                            </ul>
+                            <ul t-if="settings.show_combo_details &amp;&amp; item.combo_details &amp;&amp; item.combo_details.length" class="sv-kitchen-combo-details">
+                                <t t-foreach="item.combo_details" t-as="c_detail" t-key="c_detail_index">
+                                    <t t-set="cd" t-value="parseModifiers(c_detail)"/>
+                                    <li>- <t t-esc="cd.name"/>
+                                        <ul t-if="settings.show_notes and cd.mods.length" class="sv-kitchen-mods">
+                                            <li t-foreach="cd.mods" t-as="cmod" t-key="cmod_index" t-attf-class="sv-kitchen-mod sv-kitchen-mod--{{ cmod.kind }}"><t t-esc="cmod.text"/></li>
+                                        </ul>
+                                    </li>
+                                </t>
+                            </ul>
+                            <t t-if="item.notes and settings.show_notes">
+                                <ul class="sv-kitchen-mods">
+                                    <li t-foreach="parseNote(item.notes)" t-as="nmod" t-key="nmod_index" t-attf-class="sv-kitchen-mod sv-kitchen-mod--{{ nmod.kind }}"><t t-esc="nmod.text"/></li>
+                                </ul>
+                            </t>
+                        </span>
+                    </li>
+                </t>
+            </ul>
+
+            <button t-attf-class="sv-kitchen-done-btn {{ isOrderReady(order) ? 'sv-kitchen-done-btn--ready' : 'sv-kitchen-done-btn--muted' }}"
+                    t-on-click="() => this.markOrderReady(order)">
+                <t t-esc="doneButtonLabel"/>
+            </button>
+        </div>
+    </t>
+</templates>

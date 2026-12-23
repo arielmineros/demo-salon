@@ -1,0 +1,145 @@
+.sv-ingredient-popup .modal-dialog {
+    max-width: 480px;
+}
+
+.sv-ingredient-hint {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0 0 12px 0;
+}
+
+.sv-ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+/* Fila táctil grande: fácil de tocar en tablet, no solo el checkbox chico. */
+.sv-ingredient-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    font-size: 16px;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.sv-ingredient-item:active {
+    background: #f3f4f6;
+}
+
+.sv-ingredient-item--off {
+    opacity: 0.55;
+    border-color: #e5e7eb;
+    text-decoration: line-through;
+}
+
+/* Empaque del tipo de pedido (bolsa, domo...): se ve, pero no se puede tocar. */
+.sv-ingredient-item--fijo {
+    cursor: default;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.sv-ingredient-item--fijo:active {
+    background: #f3f4f6;
+}
+
+.sv-ingredient-lock {
+    margin-left: auto;
+    color: #9ca3af;
+}
+
+.sv-ingredient-checkbox {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    accent-color: var(--sv-navy-800, #123a5c);
+    touch-action: manipulation;
+}
+
+
+/* Extras con precio adicional */
+.sv-extras-hint {
+    margin-top: 16px;
+}
+
+.sv-extra-item {
+    justify-content: flex-start;
+}
+
+.sv-extra-name {
+    flex: 1;
+}
+
+.sv-extra-price {
+    font-weight: 700;
+    color: #15803d;
+}
+
+.sv-extra-item--on {
+    border-color: #15803d;
+    background: #f0fdf4;
+}
+
+/* Contador de unidades de cada extra (− 0 +) */
+.sv-extra-counter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+}
+
+.sv-extra-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+    touch-action: manipulation;
+}
+
+.sv-extra-qty {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* ¿Desea partirla en porciones? */
+.sv-portions-hint {
+    margin-top: 16px;
+}
+
+.sv-portions {
+    display: flex;
+    gap: 10px;
+}
+
+.sv-portion-btn {
+    flex: 1;
+    padding: 14px 10px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    color: #374151;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sv-portion-btn--on {
+    border-color: var(--sv-navy-800, #123a5c);
+    background: var(--sv-navy-800, #123a5c);
+    color: #fff;
+}

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_oferta_tecnica_ipcom">
+        <t t-name="custom_report_ventas.report_oferta_tecnica_ipcom">
+    <t t-call="custom_report_ventas.encabezado_y_pie">
+            <t t-foreach="docs" t-as="doc">
+
+                    <!-- Página 1: Carta de presentación -->
+                    <div class="page" style="font-family: Arial, sans-serif; padding: 0;">
+                        <main>
+                            <div style="margin-top: 0px; margin-left: 40px;">
+
+                                <p>Estimados Señores:</p>
+                                <p>
+                                   <strong><span t-esc="doc.partner_id.name"></span></strong>
+                                    Presente. –
+                                </p>
+
+                                <p>
+                                    <strong>IPCOM SOLUTIONS</strong> como empresa integradora especializada en soluciones Tecnológicas, ofrecemos a nuestros clientes infraestructura, operación y servicios y contamos con el personal certificado para poder implementar soluciones integrales, brindamos un soporte especializado en proyectos que generan valor a nuestros clientes.
+                                </p>
+                                <p>
+                                    <strong>IPCOM SOLUTIONS</strong>, agradece la oportunidad de poder presentar nuestra oferta técnico -financiera de nuestra solución.
+                                </p>
+                                <p>
+                                    Tomando en cuenta los requerimientos que determinamos en la inspección, presentamos nuestra <strong>Oferta Técnica-Económica #<span t-esc=" doc.name  "/></strong>; en páginas anexas nuestras alternativas.
+                                </p>
+                                <p>
+                                    En espera que esta oferta sea de su entera aceptación y con los deseos de poder servirles, quedo a sus órdenes.
+                                </p>
+
+                                <p>Atentamente,</p>
+                                <br/>
+                                <div style="margin-top: 200px;">
+                                    <strong><span t-esc="doc.user_id.name"/></strong><br/>
+                                    PBX:<span t-esc="doc.user_id.phone"/><br/>
+                                    Cel:<span t-esc="doc.user_id.mobile"/><br/>
+                                    Email:<span t-esc="doc.user_id.login"/><br/>
+                                </div>
+
+                            </div>
+                        </main>
+                    </div>
+                    <!-- Página 2: Presupuesto detallado -->
+                    <div class="page" style="font-family: Arial, sans-serif;margin-top:650px;padding-top: 0px;">
+                        <main>
+                            <div style="margin: 40px;">
+
+                                <h2 class="text-end" style="margin-top: 10px;">Presupuesto # <span t-field="doc.name"/></h2>
+
+                                <!-- Datos de empresa -->
+                                <!-- Datos de empresa -->
+                        <t t-set="forced_vat" t-value="doc.fiscal_position_id.foreign_vat"/> <!-- Este sí se puede dejar como t-set porque no imprime nada -->
+
+                        <!-- Dirección del cliente -->
+                        <div>
+                            <div t-field="doc.partner_id"
+                                t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                            <p t-if="doc.partner_id.vat">
+                                <t t-if="doc.company_id.account_fiscal_country_id.vat_label" t-out="doc.company_id.account_fiscal_country_id.vat_label"/>
+                                <t t-else="">Tax ID</t>: <span t-field="doc.partner_id.vat"/>
+                            </p>
+                        </div>
+
+                        <!-- Información de envío/facturación -->
+                        <t t-if="doc.partner_shipping_id == doc.partner_invoice_id
+                                and doc.partner_invoice_id != doc.partner_id
+                                or doc.partner_shipping_id != doc.partner_invoice_id">
+                            <div>
+                                <strong>
+                                    <t t-if="doc.partner_shipping_id == doc.partner_invoice_id">
+                                        Invoicing and Shipping Address
+                                    </t>
+                                    <t t-else="">
+                                        Invoicing Address
+                                    </t>
+                                </strong>
+                                <div t-field="doc.partner_invoice_id"
+                                    t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+                                
+                                <t t-if="doc.partner_shipping_id != doc.partner_invoice_id">
+                                    <strong>Shipping Address</strong>
+                                    <div t-field="doc.partner_shipping_id"
+                                        t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+                                </t>
+                            </div>
+                        </t>
+                        <!-- Fechas y comercial -->
+                        <table style="width: 100%; font-size: 14px; margin-bottom: 25px;">
+                            <tr>
+                                <td><strong>Fecha del presupuesto</strong><br/><span t-field="doc.date_order" t-options='{"widget": "date"}'/></td>
+                                <td><strong>Vencimiento</strong><br/><span t-field="doc.validity_date" t-options='{"widget": "date"}'/></td>
+                                <td><strong>Comercial</strong><br/><span t-field="doc.user_id.name"/></td>
+                            </tr>
+                        </table>
+
+                        <style>
+                        table {
+                            width: 100%;
+                            border-collapse: separate;
+                            border-spacing: 0 4px;
+                            font-size: 14px;
+                            font-family: Arial, sans-serif;
+                        }
+
+                        thead {
+                            display: table-header-group;
+                        }
+
+                        thead div.header-wrapper {
+                            border: 2px solid #0177c6;
+                            border-radius: 20px;
+                            background-color: #ffffff;
+                            overflow: hidden;
+                            display: table;
+                            width: 100%;
+                            table-layout: fixed;
+                            color: black;
+                            font-weight: 600;
+                            font-size: 14px;
+                        }
+
+                        thead div.header-wrapper > div {
+                            display: table-cell;
+                            padding: 8px;
+                            vertical-align: middle;
+                        }
+
+                        thead div.header-wrapper > div:nth-child(1) {
+                            text-align: left;
+                            width: 40%;
+                        }
+
+                        thead div.header-wrapper > div:nth-child(2) {
+                            text-align: center;
+                            width: 15%;
+                        }
+
+                        thead div.header-wrapper > div:nth-child(3),
+                        thead div.header-wrapper > div:nth-child(4),
+                        thead div.header-wrapper > div:nth-child(5) {
+                            text-align: right;
+                            width: 15%;
+                        }
+
+                        tbody {
+                            margin-top: 10px;
+                            display: table-row-group;
+                        }
+
+                        tbody td {
+                            padding: 6px 8px;
+                            border: none;
+                            font-size: 14px;
+                        }
+
+                        tbody tr:nth-child(even) {
+                            background-color: #A0CFFF;
+                        }
+                        </style>
+
+                        <table>
+                        <thead>
+                            <tr>
+                            <th colspan="5" style="padding: 0; border: none;">
+                                <div class="header-wrapper">
+                                <div>Descripción</div>
+                                <div>Cantidad</div>
+                                <div>Precio unitario</div>
+                                <div>Impuestos</div>
+                                <div>Importe</div>
+                                </div>
+                            </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <t t-set="index" t-value="1"/>
+                        <t t-foreach="doc.order_line" t-as="line">
+                            <tr>
+                            <td style="vertical-align: top;width: 45%;">
+                                <strong><span t-field="line.name"/></strong>
+                            </td>
+                            <td style="text-align: center;">
+                                <span t-field="line.product_uom_qty"/>
+                            </td>
+                            <td style="text-align: right;">
+                                <span t-field="line.price_unit"/>
+                            </td>
+                            <td style="text-align: right;">
+                                <t t-set="taxes" t-value="', '.join([(tax.name or tax.invoice_label) for tax in line.tax_id])"/>
+                                <span t-out="taxes"/>
+                            </td>
+                            <td style="text-align: right;">
+                                <span t-field="line.price_subtotal"/>
+                            </td>
+                            </tr>
+                        </t>
+                        </tbody>
+
+                        </table>
+
+                        <!-- Totales -->
+                        <table style="width: 300px; float: right; margin-top: 20px; font-size: 14px;">
+                            <tr>
+                                <td style="text-align: right;">Base imponible</td>
+                                <td style="text-align: right;"><span t-esc="doc.amount_untaxed"/></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right;">IVA</td>
+                                <td style="text-align: right;"><span t-esc="doc.amount_tax"/></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align: right;"><strong>Total</strong></td>
+                                <td style="text-align: right;"><strong><span t-esc="doc.amount_total"/></strong></td>
+                            </tr>
+                        </table>
+
+                        <!-- Condiciones de pago -->
+                        <div style="clear: both; margin-top: 60px; font-size: 14px;">
+                            <p><strong>Condiciones de pago:</strong> 
+                                <t t-if="doc.payment_term_id.note">
+                                    <span t-field="doc.payment_term_id.note"/>
+                                </t>
+                                <t t-else="">30 días</t>
+                            </p>
+                        </div>
+
+                        </div>
+                    </main>
+                </div>
+
+            </t>
+        </t>
+</t>
+
+    </template>
+
+    <record id="action_report_oferta_tecnica" model="ir.actions.report">
+        <field name="name">PRESUPUESTO / PEDIDO</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_ventas.report_oferta_tecnica_ipcom</field>
+        <field name="report_file">custom_report_ventas.report_oferta_tecnica_ipcom</field>
+        <field name="print_report_name">'Oferta_Tecnica_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_ventas.formato_papel_eva"/>
+    </record>
+</odoo>

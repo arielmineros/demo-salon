@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!--
+        Planilla ordinaria: las reglas de la planilla quincenal del Odoo 14 de Biggest
+        (Sueldo Quincenal Adm / Venta / Prod / Ipsfa), una sola vez para todos los departamentos.
+        El departamento solo cambia la cuenta contable (pestaña "Cuentas por departamento").
+        Los cálculos viven en hr.payslip (métodos _sv_*); aquí solo se encadenan las reglas.
+    -->
+
+    <!-- Sueldo -->
+    <record id="regular_rule_late" model="hr.salary.rule">
+        <field name="name">Llegadas tarde</field>
+        <field name="code">SV_LATE</field>
+        <field name="sequence">5</field>
+        <!-- Como en Biggest: línea informativa; el descuento ya va restado en el salario básico -->
+        <field name="category_id" ref="category_computation"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_LATE_MINUTES')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_late_discount()</field>
+        </record>
+    <record id="regular_rule_basic" model="hr.salary.rule">
+        <field name="name">Salario básico</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="om_hr_payroll.BASIC"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_basic_salary()</field>
+        </record>
+
+    <!-- Horas -->
+    <record id="regular_rule_overtime_day" model="hr.salary.rule">
+        <field name="name">Horas extras</field>
+        <field name="code">SV_OT_DAY</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_OT_DAY')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_hours_amount('SV_OT_DAY', 'overtime_day')</field>
+        </record>
+    <record id="regular_rule_night_shift" model="hr.salary.rule">
+        <field name="name">Horas nocturnas</field>
+        <field name="code">SV_NIGHT_SHIFT</field>
+        <field name="sequence">21</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sv_apply_night_hours and slip._sv_has_input('SV_NIGHT_SHIFT')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_hours_amount('SV_NIGHT_SHIFT', 'night_shift')</field>
+        </record>
+    <record id="regular_rule_holiday_day" model="hr.salary.rule">
+        <field name="name">Horas asueto</field>
+        <field name="code">SV_HOLIDAY_DAY</field>
+        <field name="sequence">22</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_HOLIDAY_DAY')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_hours_amount('SV_HOLIDAY_DAY', 'holiday_day')</field>
+        </record>
+    <!-- Solo en la estructura de vacaciones (Vacaciones Gozadas del Odoo 14) -->
+    <record id="regular_rule_vacation_premium" model="hr.salary.rule">
+        <field name="name">Vacaciones</field>
+        <field name="code">SV_VACATION</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(slip._sv_vacation_days())</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_vacation_premium(slip._sv_vacation_days())</field>
+        </record>
+    <record id="regular_rule_commission" model="hr.salary.rule">
+        <field name="name">Comisiones</field>
+        <field name="code">SV_COMMISSION</field>
+        <field name="sequence">31</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_COMMISSION')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_input_amount('SV_COMMISSION')</field>
+        </record>
+
+    <record id="regular_rule_gross" model="hr.salary.rule">
+        <field name="name">Total devengado</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="om_hr_payroll.GROSS"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+        </record>
+
+    <!-- Descuentos de ley -->
+    <record id="regular_rule_isss" model="hr.salary.rule">
+        <field name="name">ISSS laboral</field>
+        <field name="code">SV_ISSS</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="category_isss_employee"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = not employee.sv_isss_exempt and not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_isss(amounts.sum('BASIC', 'SV_VACATION', 'SV_OT_DAY', 'SV_NIGHT_SHIFT', 'SV_HOLIDAY_DAY', 'SV_COMMISSION'))</field>
+        </record>
+    <record id="regular_rule_pension" model="hr.salary.rule">
+        <field name="name">AFP laboral</field>
+        <field name="code">SV_PENSION</field>
+        <field name="sequence">111</field>
+        <field name="category_id" ref="category_pension_employee"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(employee.sv_afp_id) and not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_pension(slip._sv_pension_base(amounts))</field>
+        </record>
+    <record id="regular_rule_income_tax" model="hr.salary.rule">
+        <field name="name">Renta</field>
+        <field name="code">SV_ISR</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="category_income_tax"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = not slip._sv_isr_recalculation_table() and not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute"># Regla "isr" de Biggest: SB + horas + horasn + horasas + isssl + afpl + OI + comi.
+# En la 2.ª quincena: tabla mensual sobre todo el mes menos lo retenido en la 1.ª
+taxable_income = amounts.sum('BASIC', 'SV_OT_DAY', 'SV_NIGHT_SHIFT', 'SV_HOLIDAY_DAY', 'SV_ISSS', 'SV_PENSION', 'SV_VACATION', 'SV_COMMISSION')
+result = -slip._sv_period_income_tax(taxable_income)</field>
+        </record>
+    <record id="regular_rule_income_tax_professional_services" model="hr.salary.rule">
+        <field name="name">Renta honorarios</field>
+        <field name="code">SV_ISR_FEES</field>
+        <field name="sequence">122</field>
+        <field name="category_id" ref="category_income_tax"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_professional_services_tax(amounts.sum('BASIC', 'SV_VACATION', 'SV_OT_DAY', 'SV_NIGHT_SHIFT', 'SV_HOLIDAY_DAY'))</field>
+        </record>
+    <!-- Recálculo de junio y diciembre (Recalculo Junio / Recalculo Diciembre del Odoo 14).
+         Se crea archivada: se activa en Reglas cuando se quiera aplicar; actualizar el módulo no la vuelve a archivar -->
+    <data noupdate="1">
+        <record id="regular_rule_income_tax_recalculation" model="hr.salary.rule">
+            <field name="name">Renta (recálculo de junio y diciembre)</field>
+            <field name="code">SV_ISR_RECALC</field>
+            <field name="sequence">121</field>
+            <field name="category_id" ref="category_income_tax"/>
+            <field name="active" eval="False"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = bool(slip._sv_isr_recalculation_table())</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">taxable_income = categories.GROSS + categories.SV_ISSS + categories.SV_PENSION
+result = -slip._sv_isr_recalculation(taxable_income)</field>
+            </record>
+    </data>
+
+    <!-- Préstamos y retenciones (la cuenta de cada banco va en la institución financiera) -->
+    <record id="regular_rule_fsv" model="hr.salary.rule">
+        <field name="name">Fondo Social para la Vivienda</field>
+        <field name="code">SV_FSV</field>
+        <field name="sequence">130</field>
+        <field name="category_id" ref="category_attachment"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_FSV')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_input_amount('SV_FSV')</field>
+        </record>
+    <record id="regular_rule_bank_loan" model="hr.salary.rule">
+        <field name="name">Préstamos bancarios</field>
+        <field name="code">SV_BANK_LOAN</field>
+        <field name="sequence">131</field>
+        <field name="category_id" ref="category_attachment"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_BANK_LOAN')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_input_amount('SV_BANK_LOAN')</field>
+        </record>
+    <record id="regular_rule_pgr" model="hr.salary.rule">
+        <field name="name">Procuraduría</field>
+        <field name="code">SV_PGR</field>
+        <field name="sequence">132</field>
+        <field name="category_id" ref="category_attachment"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_PGR')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_input_amount('SV_PGR')</field>
+        </record>
+    <record id="regular_rule_personal_loan" model="hr.salary.rule">
+        <field name="name">Préstamos a empleados</field>
+        <field name="code">SV_PERSONAL_LOAN</field>
+        <field name="sequence">133</field>
+        <field name="category_id" ref="category_attachment"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_PERSONAL_LOAN')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_input_amount('SV_PERSONAL_LOAN')</field>
+        </record>
+    <record id="regular_rule_other_deduction" model="hr.salary.rule">
+        <field name="name">Otros descuentos</field>
+        <field name="code">SV_OTHER_DED</field>
+        <field name="sequence">141</field>
+        <field name="category_id" ref="om_hr_payroll.DED"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_OTHER_DED')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_input_amount('SV_OTHER_DED')</field>
+        </record>
+
+    <!-- Viáticos (no gravados) y su bono renta -->
+    <record id="regular_rule_housing" model="hr.salary.rule">
+        <field name="name">Viáticos</field>
+        <field name="code">SV_HOUSING</field>
+        <field name="sequence">150</field>
+        <field name="category_id" ref="category_non_taxable"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(contract.sv_housing_allowance) and categories.BASIC > 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_monthly_allowance(contract.sv_housing_allowance)</field>
+        </record>
+    <record id="regular_rule_housing_tax" model="hr.salary.rule">
+        <field name="name">Bono renta</field>
+        <field name="code">SV_HOUSING_TAX</field>
+        <field name="sequence">151</field>
+        <field name="category_id" ref="category_income_tax"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(categories.SV_NON_TAXABLE)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_allowance_tax(categories.SV_NON_TAXABLE)</field>
+        </record>
+
+    <record id="regular_rule_net" model="hr.salary.rule">
+        <field name="name">Neto</field>
+        <field name="code">NET</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="om_hr_payroll.NET"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute"># Regla "neto" de Biggest, en su mismo orden
+result = amounts.sum('BASIC', 'SV_VACATION', 'SV_OT_DAY', 'SV_HOLIDAY_DAY', 'SV_NIGHT_SHIFT', 'SV_ISSS', 'SV_PENSION', 'SV_ISR', 'SV_ISR_RECALC', 'SV_ISR_FEES', 'SV_FSV', 'SV_BANK_LOAN', 'SV_PGR', 'SV_PERSONAL_LOAN', 'SV_HOUSING', 'SV_HOUSING_TAX', 'SV_OTHER_DED', 'SV_COMMISSION')</field>
+        </record>
+
+    <!-- Aportes patronales (no afectan el neto) -->
+    <record id="regular_rule_isss_employer" model="hr.salary.rule">
+        <field name="name">ISSS patronal</field>
+        <field name="code">SV_ISSS_ER</field>
+        <field name="sequence">300</field>
+        <field name="category_id" ref="category_isss_employer"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = not employee.sv_isss_exempt and not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_isss(amounts.sum('BASIC', 'SV_VACATION', 'SV_OT_DAY', 'SV_HOLIDAY_DAY', 'SV_NIGHT_SHIFT', 'SV_COMMISSION'), employer=True)</field>
+        </record>
+    <record id="regular_rule_pension_employer" model="hr.salary.rule">
+        <field name="name">AFP patronal</field>
+        <field name="code">SV_PENSION_ER</field>
+        <field name="sequence">301</field>
+        <field name="category_id" ref="category_pension_employer"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = bool(employee.sv_afp_id) and not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_pension(slip._sv_pension_base(amounts, employer=True), employer=True)</field>
+        </record>
+    <record id="regular_rule_insaforp" model="hr.salary.rule">
+        <field name="name">Insaforp</field>
+        <field name="code">SV_INSAFORP</field>
+        <!-- Archivada: en el Odoo 14 de Biggest el Insaforp siempre daba 0 -->
+        <field name="active" eval="False"/>
+        <field name="sequence">302</field>
+        <field name="category_id" ref="category_insaforp"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = not contract.sv_professional_services</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_insaforp(categories.GROSS)</field>
+        </record>
+
+<record id="structure_regular" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('regular_rule_late'), ref('regular_rule_basic'), ref('regular_rule_overtime_day'), ref('regular_rule_night_shift'), ref('regular_rule_holiday_day'), ref('regular_rule_commission'), ref('regular_rule_gross'), ref('regular_rule_isss'), ref('regular_rule_pension'), ref('regular_rule_income_tax'), ref('regular_rule_income_tax_recalculation'), ref('regular_rule_income_tax_professional_services'), ref('regular_rule_fsv'), ref('regular_rule_bank_loan'), ref('regular_rule_pgr'), ref('regular_rule_personal_loan'), ref('regular_rule_other_deduction'), ref('regular_rule_housing'), ref('regular_rule_housing_tax'), ref('regular_rule_net'), ref('regular_rule_isss_employer'), ref('regular_rule_pension_employer'), ref('regular_rule_insaforp')])]"/></record>
+
+    <!-- Estructura y reglas de ejemplo de om_hr_payroll: Biggest no las usa -->
+    <function model="hr.salary.rule" name="_sv_remove_om_examples"/>
+</odoo>

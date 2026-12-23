@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_pos_bac_transaccion_list" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.list</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="anulada">
+                <field name="fecha"/>
+                <field name="tipo" widget="badge"
+                       decoration-info="tipo == 'SALE'"
+                       decoration-warning="tipo == 'VOID'"
+                       decoration-danger="tipo == 'REVERSE'"
+                       decoration-muted="tipo in ('BATCH_INQUIRY', 'BATCH_SETTLEMENT')"/>
+                <field name="resultado" widget="badge"
+                       decoration-success="resultado == 'aprobada'"
+                       decoration-muted="resultado == 'lote_vacio'"
+                       decoration-warning="resultado in ('revisar', 'sin_conexion')"
+                       decoration-danger="resultado == 'rechazada'"/>
+                <field name="monto" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="tarjeta_corta"/>
+                <field name="autorizacion"/>
+                <field name="orden_ref"/>
+                <field name="config_id"/>
+                <field name="anulada" widget="boolean" optional="show"/>
+                <field name="monto_neto" widget="monetary" options="{'currency_field': 'currency_id'}"
+                       sum="Neto con tarjeta" optional="show"/>
+                <field name="descripcion_respuesta" optional="hide"/>
+                <field name="codigo_respuesta" optional="hide"/>
+                <field name="invoice" optional="hide"/>
+                <field name="referencia" optional="hide"/>
+                <field name="terminal_id" optional="hide"/>
+                <field name="session_id" optional="hide"/>
+                <field name="user_id" optional="hide"/>
+                <field name="seg_numero" optional="hide"/>
+                <field name="seg_tm" optional="show"/>
+                <field name="seg_guardar" optional="hide"/>
+                <field name="seg_ticket" optional="show"/>
+                <field name="seg_hacienda" optional="hide"/>
+                <field name="seg_total" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_pos_bac_transaccion_form" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.form</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <widget name="web_ribbon" title="Anulada" bg_color="text-bg-warning" invisible="not anulada"/>
+                    <widget name="web_ribbon" title="Rechazada" bg_color="text-bg-danger" invisible="resultado != 'rechazada'"/>
+                    <widget name="web_ribbon" title="Revisar" bg_color="text-bg-warning" invisible="resultado not in ('revisar', 'sin_conexion')"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1 class="d-flex flex-wrap align-items-baseline gap-3">
+                            <field name="tipo" readonly="1"/>
+                            <field name="monto" widget="monetary" options="{'currency_field': 'currency_id'}"
+                                   invisible="tipo in ('BATCH_INQUIRY', 'BATCH_SETTLEMENT')"/>
+                        </h1>
+                        <field name="resultado" widget="badge"
+                               decoration-success="resultado == 'aprobada'"
+                               decoration-muted="resultado == 'lote_vacio'"
+                               decoration-warning="resultado in ('revisar', 'sin_conexion')"
+                               decoration-danger="resultado == 'rechazada'"/>
+                    </div>
+                    <group>
+                        <group string="Transacción">
+                            <field name="fecha"/>
+                            <field name="invoice"/>
+                            <field name="codigo_respuesta"/>
+                            <field name="descripcion_respuesta"/>
+                            <field name="autorizacion"/>
+                            <field name="referencia"/>
+                            <field name="transaction_id"/>
+                            <field name="monto" string="Monto del lote" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"
+                                   invisible="tipo not in ('BATCH_INQUIRY', 'BATCH_SETTLEMENT')"/>
+                        </group>
+                        <group string="Tarjeta" invisible="tipo in ('BATCH_INQUIRY', 'BATCH_SETTLEMENT')">
+                            <field name="tarjeta"/>
+                            <field name="marca"/>
+                            <field name="modo_entrada"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="order_id"/>
+                            <field name="orden_ref" invisible="order_id"/>
+                            <field name="config_id"/>
+                            <field name="session_id"/>
+                            <field name="payment_method_id"/>
+                            <field name="terminal_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Tiempos (segundos)" invisible="not seg_tm and not seg_total">
+                            <field name="seg_numero" invisible="not seg_numero"/>
+                            <field name="seg_tm"/>
+                            <field name="seg_guardar" invisible="not seg_guardar"/>
+                            <field name="seg_ticket" invisible="not seg_ticket"/>
+                            <field name="seg_total" invisible="not seg_total"/>
+                            <field name="seg_hacienda" invisible="not seg_hacienda"/>
+                        </group>
+                        <group string="Relacionadas" invisible="not venta_origen_id and not anulacion_id">
+                            <field name="venta_origen_id" invisible="not venta_origen_id"/>
+                            <field name="anulacion_id" invisible="not anulacion_id"/>
+                            <field name="anulada" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Voucher" name="voucher">
+                            <field name="voucher" nolabel="1" widget="text" class="font-monospace"/>
+                        </page>
+                        <page string="Request / Response" name="tecnico" groups="base.group_system">
+                            <group>
+                                <field name="request_json" class="font-monospace"/>
+                                <field name="response_json" class="font-monospace"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_pos_bac_transaccion_pivot" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.pivot</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="arch" type="xml">
+            <pivot string="Transacciones BAC">
+                <field name="fecha" interval="day" type="row"/>
+                <field name="config_id" type="col"/>
+                <field name="monto_neto" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Tiempos de los cobros: promedio por hora y por caja, solo ventas aprobadas -->
+    <record id="sv_pos_bac_transaccion_pivot_tiempos" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.pivot.tiempos</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <pivot string="Tiempos de cobro (promedio en segundos)" disable_linking="1">
+                <field name="fecha" interval="hour" type="row"/>
+                <field name="config_id" type="col"/>
+                <field name="seg_tm" type="measure"/>
+                <field name="seg_ticket" type="measure"/>
+                <field name="seg_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_sv_pos_bac_tiempos" model="ir.actions.act_window">
+        <field name="name">Tiempos de cobro BAC</field>
+        <field name="res_model">sv.pos.bac.transaccion</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('sv_pos_bac_transaccion_pivot_tiempos')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('sv_pos_bac_transaccion_list')})]"/>
+        <field name="domain">[('tipo', '=', 'SALE'), ('aprobada', '=', True)]</field>
+        <field name="context">{'search_default_hoy': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Todavía no hay cobros con tiempos medidos</p>
+            <p>Cada venta con tarjeta aprobada guarda cuánto tardó cada paso: Odoo, datáfono y BAC, el ticket y Hacienda.</p>
+        </field>
+    </record>
+
+    <record id="sv_pos_bac_transaccion_graph" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.graph</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="arch" type="xml">
+            <graph string="Transacciones BAC" type="bar">
+                <field name="fecha" interval="day"/>
+                <field name="monto_neto" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sv_pos_bac_transaccion_search" model="ir.ui.view">
+        <field name="name">sv.pos.bac.transaccion.search</field>
+        <field name="model">sv.pos.bac.transaccion</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="orden_ref"/>
+                <field name="tarjeta" string="Tarjeta (últimos 4)"/>
+                <field name="autorizacion"/>
+                <field name="invoice"/>
+                <field name="config_id"/>
+                <field name="session_id"/>
+                <filter name="ventas" string="Ventas" domain="[('tipo', '=', 'SALE')]"/>
+                <filter name="anulaciones" string="Anulaciones" domain="[('tipo', '=', 'VOID')]"/>
+                <filter name="reversas" string="Reversas" domain="[('tipo', '=', 'REVERSE')]"/>
+                <filter name="lotes" string="Consultas y cierres de lote"
+                        domain="[('tipo', 'in', ('BATCH_INQUIRY', 'BATCH_SETTLEMENT'))]"/>
+                <separator/>
+                <filter name="aprobadas" string="Aprobadas" domain="[('resultado', '=', 'aprobada')]"/>
+                <filter name="revisar" string="Para revisar" domain="[('resultado', 'in', ('revisar', 'sin_conexion'))]"/>
+                <filter name="rechazadas" string="Rechazadas" domain="[('resultado', '=', 'rechazada')]"/>
+                <separator/>
+                <filter name="anuladas" string="Ventas anuladas" domain="[('anulada', '=', True)]"/>
+                <separator/>
+                <filter name="hoy" string="Hoy"
+                        domain="[('fecha', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter name="filtro_fecha" string="Fecha" date="fecha"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="g_config" string="Punto de venta" context="{'group_by': 'config_id'}"/>
+                    <filter name="g_sesion" string="Sesión" context="{'group_by': 'session_id'}"/>
+                    <filter name="g_tipo" string="Tipo" context="{'group_by': 'tipo'}"/>
+                    <filter name="g_resultado" string="Resultado" context="{'group_by': 'resultado'}"/>
+                    <filter name="g_marca" string="Marca" context="{'group_by': 'marca'}"/>
+                    <filter name="g_dia" string="Día" context="{'group_by': 'fecha:day'}"/>
+                    <filter name="g_hora" string="Hora" context="{'group_by': 'fecha:hour'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_pos_bac_transaccion" model="ir.actions.act_window">
+        <field name="name">Transacciones BAC</field>
+        <field name="res_model">sv.pos.bac.transaccion</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'search_default_hoy': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Todavía no hay operaciones con el datáfono BAC</p>
+            <p>Cada cobro, anulación, reversa, consulta y cierre de lote que se haga desde el POS aparece aquí.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sv_pos_bac_transaccion"
+              name="Transacciones BAC"
+              parent="point_of_sale.menu_point_of_sale"
+              action="action_sv_pos_bac_transaccion"
+              groups="point_of_sale.group_pos_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_sv_pos_bac_tiempos"
+              name="Tiempos de cobro BAC"
+              parent="point_of_sale.menu_point_of_sale"
+              action="action_sv_pos_bac_tiempos"
+              groups="point_of_sale.group_pos_manager"
+              sequence="91"/>
+</odoo>

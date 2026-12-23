@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_country_form_sv_retention" model="ir.ui.view">
+        <field name="name">res.country.form.sv.retention</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="sv_mh_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_country_tree_sv_retention" model="ir.ui.view">
+        <field name="name">res.country.list.sv.retention</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="sv_mh_code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_country" model="ir.actions.act_window">
+        <field name="name">Códigos de país MH</field>
+        <field name="res_model">res.country</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

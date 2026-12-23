@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--Este registro agrega campos a la configuración para mostrar cantidades y restringir productos sin stock -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">
+            res.config.settings.view.form.inherit.pos.restrict.product.stock
+        </field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//block[@id='pos_interface_section']" position="after">
+               <block title="Configuración de Inventario" id="stock_config_section">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="is_display_stock" readonly="False"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="is_display_stock"/>
+                            <div class="text-muted">
+                                Mostrar la cantidad del producto basado en
+                                el tipo de inventario.
+                            </div>
+                        </div>
+                        <br/>
+                        <div>
+                            <div class="o_setting_left_pane">
+                                <field name="is_restrict_product"
+                                       readonly="False"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="is_restrict_product"/>
+                                <div class="text-muted">
+                                    Restringir la venta de productos sin stock
+                                    basado en la cantidad mostrada.
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="o_setting_right_pane"
+                                 invisible="not is_display_stock or not is_restrict_product">
+                                <label for="stock_type"/>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="stock_type"
+                                               class="o_light_label"
+                                               widget="radio"
+                                               readonly="False"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="o_setting_right_pane">
+                                <label for="stock_alert_user_ids"/>
+                                <div class="text-muted">
+                                    Reciben un aviso cuando un ingrediente de las
+                                    recetas se agota o llega a su stock mínimo.
+                                </div>
+                                <field name="stock_alert_user_ids"
+                                       widget="many2many_tags"
+                                       readonly="False"/>
+                            </div>
+                            <br/>
+                            <div class="o_setting_right_pane">
+                                <label for="kitchen_warn_minutes" string="Tiempos de espera en cocina"/>
+                                <div class="text-muted">
+                                    Minutos para que un pedido pase de verde a amarillo y luego a rojo
+                                    en las pantallas de cocina.
+                                </div>
+                                <div class="content-group mt8">
+                                    <div class="row">
+                                        <label for="kitchen_warn_minutes" string="Amarillo después de" class="col-lg-5 o_light_label"/>
+                                        <field name="kitchen_warn_minutes" class="col-lg-2" readonly="False"/>
+                                        <span class="col-lg-3">min</span>
+                                    </div>
+                                    <div class="row">
+                                        <label for="kitchen_late_minutes" string="Rojo después de" class="col-lg-5 o_light_label"/>
+                                        <field name="kitchen_late_minutes" class="col-lg-2" readonly="False"/>
+                                        <span class="col-lg-3">min</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="o_setting_right_pane">
+                                <label for="sv_takeout_fee_product_id" string="Cargo por pedido para llevar"/>
+                                <div class="text-muted">
+                                    Producto de tipo servicio (por ejemplo el empaque) que se agrega solo a la
+                                    orden al elegir "Llevar". Déjalo vacío si no hay cargo.
+                                </div>
+                                <field name="sv_takeout_fee_product_id" readonly="False"
+                                       options="{'no_create': True}"/>
+                            </div>
+                        </div>
+                    </div>
+               </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

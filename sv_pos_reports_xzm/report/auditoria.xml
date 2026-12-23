@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_auditoria">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <meta charset="utf-8"/>
+
+                <style>
+                @page {
+                    size: 80mm auto;
+                    margin: 0;
+                }
+                
+                body {
+                    font-family: 'Courier New', monospace;
+                    font-size: 12px;
+                    font-weight: bold;
+                    line-height: 1.5;
+                    margin: 0;
+                    padding: 8px;
+                    width: 80mm;
+                }
+                
+                .ticket {
+                    max-width: 80mm;
+                }
+                
+                /* Encabezado de sesión */
+                .session-info {
+                    background: #f8f8f8;
+                    border: 2px solid #333;
+                    padding: 8px;
+                    margin-bottom: 10px;
+                    border-radius: 3px;
+                }
+                
+                .session-header {
+                    text-align: center;
+                    font-weight: bold;
+                    font-size: 14px;
+                    margin-bottom: 6px;
+                    padding-bottom: 4px;
+                    border-bottom: 1px dashed #666;
+                    letter-spacing: 1px;
+                }
+                
+                .session-info > div {
+                    margin: 3px 0;
+                    font-size: 11px;
+                }
+                
+                .session-info strong {
+                    display: inline-block;
+                    width: 65px;
+                    font-weight: bold;
+                }
+                
+                /* Títulos de sección */
+                .section-title {
+                    text-align: center;
+                    font-weight: bold;
+                    font-size: 12px;
+                    margin: 12px 0 8px 0;
+                    letter-spacing: 0.5px;
+                }
+                
+                .divider {
+                    border-top: 1px dashed #999;
+                    margin: 8px 0;
+                }
+                
+                .divider-thick {
+                    border-top: 2px solid #333;
+                    margin: 10px 0;
+                }
+                
+                /* Órdenes */
+                .order-section {
+                    margin-bottom: 12px;
+                    page-break-inside: avoid;
+                }
+                
+                .order-header {
+                    background: #e8e8e8;
+                    border: 1px solid #999;
+                    padding: 6px;
+                    margin-bottom: 6px;
+                    border-radius: 2px;
+                }
+                
+                .order-number {
+                    font-weight: bold;
+                    font-size: 12px;
+                    margin-bottom: 4px;
+                    text-align: center;
+                    color: #333;
+                }
+                
+                .order-details {
+                    font-size: 10px;
+                    color: #333;
+                    font-weight: bold;
+                }
+                
+                .order-details > div {
+                    margin: 2px 0;
+                }
+                
+                .order-details strong {
+                    display: inline-block;
+                    width: 60px;
+                    font-weight: bold;
+                }
+                
+                /* Tabla de productos */
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 6px 0;
+                    font-size: 9px;
+                }
+                
+                thead {
+                    background: #e8e8e8;
+                    border-top: 1px solid #999;
+                    border-bottom: 1px solid #999;
+                }
+                
+                th {
+                    padding: 4px 2px;
+                    font-weight: bold;
+                    text-align: left;
+                    font-size: 9px;
+                }
+                
+                td {
+                    padding: 3px 2px;
+                    border-bottom: 1px dotted #ddd;
+                }
+                
+                .quantity, .price {
+                    text-align: right;
+                }
+                
+                th.quantity, th.price {
+                    text-align: right;
+                }
+                
+                /* Total de orden */
+                .order-total {
+                    text-align: right;
+                    font-weight: bold;
+                    font-size: 12px;
+                    margin-top: 6px;
+                    padding: 6px;
+                    background: #f0f0f0;
+                    border: 1px solid #ccc;
+                    border-radius: 2px;
+                }
+                
+                /* Sección de pagos */
+                .payments-title {
+                    font-weight: bold;
+                    font-size: 10px;
+                    margin: 6px 0 3px 0;
+                    text-align: center;
+                    color: #666;
+                }
+                
+                .payments-table {
+                    margin: 0;
+                    border: none;
+                }
+                
+                .payments-table td {
+                    padding: 2px;
+                    font-size: 10px;
+                    border-bottom: none;
+                }
+                
+                .payment-amount {
+                    font-weight: bold;
+                }
+                
+                .payment-change-label {
+                    font-size: 9px;
+                    color: #666;
+                    font-weight: normal;
+                }
+                
+                .payment-change-amount {
+                    font-size: 9px;
+                    color: #666;
+                    font-weight: normal;
+                }
+                
+                /* Resumen final */
+                .summary-section {
+                    margin-top: 15px;
+                    border: 2px solid #333;
+                    padding: 10px;
+                    background: #f8f8f8;
+                    border-radius: 3px;
+                }
+                
+                .summary-title {
+                    text-align: center;
+                    font-weight: bold;
+                    font-size: 13px;
+                    margin-bottom: 10px;
+                    padding-bottom: 6px;
+                    border-bottom: 2px solid #333;
+                    letter-spacing: 1px;
+                }
+                
+                .summary-item {
+                    text-align: center;
+                    margin: 8px 0;
+                    padding: 6px;
+                    background: white;
+                    border-radius: 2px;
+                }
+                
+                .summary-value {
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: #333;
+                    margin-bottom: 2px;
+                }
+                
+                .summary-label {
+                    font-size: 10px;
+                    color: #666;
+                    letter-spacing: 0.5px;
+                }
+                </style>
+
+                <div class="ticket">
+                    <!-- SESIÓN -->
+                    <div class="session-info">
+                        <div class="session-header">DATOS DE SESIÓN</div>
+                        <div>
+                            <strong>Punto:</strong>
+                            <t t-esc="doc.config_id.name"/>
+                        </div>
+                        <div>
+                            <strong>Usuario:</strong>
+                            <t t-esc="doc.user_id.name"/>
+                        </div>
+                        <div>
+                            <strong>Inicio:</strong>
+                            <t t-esc="doc.start_at"/>
+                        </div>
+                        <div>
+                            <strong>Estado:</strong>
+                            <t t-esc="doc.state"/>
+                        </div>
+                        <div>
+                            <strong>Órdenes:</strong>
+                            <t t-esc="len(doc.order_ids)"/>
+                        </div>
+                    </div>
+
+                    <div class="section-title">DETALLE DE ÓRDENES</div>
+                    <div class="divider-thick"></div>
+
+                    <!-- ÓRDENES -->
+                    <t t-foreach="doc.order_ids" t-as="order">
+                        <div class="order-section">
+                            <div class="order-header">
+                                <div class="order-number">ORDEN #<t t-esc="order.name"/>
+                                </div>
+                                <div class="order-details">
+                                    <div>
+                                        <strong>Cliente:</strong>
+                                        <t t-esc="order.partner_id.name or 'Cliente Ocasional'"/>
+                                    </div>
+                                    <div>
+                                        <strong>Vendedor:</strong>
+                                        <t t-esc="order.user_id.name"/>
+                                    </div>
+                                    <div>
+                                        <strong>Fecha:</strong>
+                                        <t t-esc="order.date_order"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th class="quantity">Cant</th>
+                                        <th class="price">P.Unit</th>
+                                        <th class="price">Desc%</th>
+                                        <th class="price">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="order.lines" t-as="line">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.product_id.name"/>
+                                            </td>
+                                            <td class="quantity">
+                                                <t t-esc="line.qty"/>
+                                            </td>
+                                            <td class="price">
+                                                <t t-esc="'{:.2f}'.format(line.price_unit)"/>
+                                            </td>
+                                            <td class="price">
+                                                <t t-esc="'{:.1f}'.format(line.discount)"/>
+%
+                                            </td>
+                                            <td class="price">
+                                                <t t-esc="'{:.2f}'.format(line.price_subtotal_incl)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <!-- PAGOS -->
+                            <t t-if="order.payment_ids">
+                                <div class="divider"></div>
+                                <div class="payments-title">PAGOS</div>
+                                <table class="payments-table">
+                                    <tbody>
+                                        <t t-set="processed_payments" t-value="[]"/>
+                                        <t t-foreach="order.payment_ids" t-as="payment">
+                                            <!-- Solo procesar pagos positivos, los negativos se mostrarán como cambio -->
+                                            <t t-if="payment.amount &gt; 0">
+                                                <t t-set="payment_method_id" t-value="payment.payment_method_id.id"/>
+                                                <t t-set="has_change" t-value="False"/>
+                                                <t t-set="change_amount" t-value="0"/>
+
+                                                <!-- Buscar si hay cambio para este método -->
+                                                <t t-foreach="order.payment_ids" t-as="change_payment">
+                                                    <t t-if="change_payment.amount &lt; 0 and change_payment.payment_method_id.id == payment_method_id">
+                                                        <t t-set="has_change" t-value="True"/>
+                                                        <t t-set="change_amount" t-value="abs(change_payment.amount)"/>
+                                                    </t>
+                                                </t>
+
+                                                <tr>
+                                                    <td>
+                                                        <strong>Entrada - <t t-esc="payment.payment_method_id.name"/>
+:</strong>
+                                                    </td>
+                                                    <td class="price payment-amount">
+                                                    $                                                        <t t-esc="'{:.2f}'.format(payment.amount)"/>
+                                                    </td>
+                                                </tr>
+
+                                                <!-- Mostrar cambio si existe -->
+                                                <t t-if="has_change">
+                                                    <tr>
+                                                        <td>
+                                                            <span class="payment-change-label">Cambio - <t t-esc="payment.payment_method_id.name"/>
+:</span>
+                                                        </td>
+                                                        <td class="price payment-change-amount">
+                                                        $                                                            <t t-esc="'{:.2f}'.format(change_amount)"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <div class="order-total">TOTAL: $<t t-esc="'{:.2f}'.format(order.amount_total)"/>
+                            </div>
+                        </div>
+
+                        <div class="divider-thick"></div>
+                    </t>
+
+                    <!-- RESUMEN -->
+                    <div class="summary-section">
+                        <div class="summary-title">RESUMEN DE SESIÓN</div>
+                        <div class="summary-item">
+                            <div class="summary-value">
+                                <t t-esc="len(doc.order_ids)"/>
+                            </div>
+                            <div class="summary-label">ÓRDENES TOTALES</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">
+                            $                                <t t-esc="'{:.2f}'.format(sum(order.amount_total for order in doc.order_ids))"/>
+                            </div>
+                            <div class="summary-label">TOTAL GENERAL</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+
+</odoo>

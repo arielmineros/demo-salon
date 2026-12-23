@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_cotizaciones_form" model="ir.ui.view">
+        <field name="name">sv.cotizaciones.form</field>
+        <field name="model">sv.cotizaciones</field>
+        <field name="arch" type="xml">
+
+            <form string="Cotización" class="o_sale_order">
+
+                <header>
+
+                    <button name="action_confirm" type="object" string="Confirmar" class="btn-success" icon="fa-check" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancelar" class="btn-danger" icon="fa-times" invisible="state in ['confirmed']"/>
+                    <button name="action_draf" type="object" string="Restablecer a borrador" class="btn-secondary" icon="fa-undo" invisible="state in ['draft']"/>
+                    <button name="crear_sale_order" type="object" string="Crear orden de venta" class="btn-warning" icon="fa-shopping-cart" invisible="state in ['cancelled', 'draft']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled"/>
+
+                </header>
+
+                <sheet>
+                    <div name="button_box">
+                        <button name="action_open_cotizaciones" class="oe_stat_button" icon="fa-shopping-cart" type="object">
+                            <field name="cotizaciones_count" string="Cotizaciones realizadas" widget="statinfo"/>
+                        </button>
+                        <!-- <button name="print_cotizacion" type="object" class="oe_stat_button btn-primary" icon="fa-file-pdf-o" string="Imprimir Cotización" invisible="state in ['draft']"/> -->
+
+
+                        <div class="oe_button_box" name="button_box2">
+                            <div class="btn-group dropend">
+                                <button type="button" class="oe_stat_button btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" name="print_cotizacion" invisible="state in ['draft']">
+                                    <i class="fa fa-file-pdf-o"/>
+                                 Imprimir Cotización
+                                </button>
+
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <button type="object" name="print_cotizacion_1hoja" class="dropdown-item">
+                                            <i class="fa fa-file-pdf-o"/>
+                                        Cotización 1 Hoja
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="object" name="print_cotizacion" class="dropdown-item">
+                                            <i class="fa fa-file-pdf-o"/>
+                                                     Cotización 2 Hojas
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="object" name="print_cotizacion_mym" class="dropdown-item">
+                                            <i class="fa fa-file-pdf-o"/>
+                                            Cotización MYM
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group name="cotizacion_header">
+                        <group name="partner_details">
+                            <field name="partner_id" placeholder="Selecciona un cliente" readonly="state in ['cancelled','confirmed']"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+
+                        <group name="order_details">
+                            <field name="fecha" readonly="state in ['cancelled','confirmed']"/>
+                            <field name="payment_term_id" placeholder="Inmediato" readonly="state in ['cancelled','confirmed']"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Líneas de Cotización" name="order_lines">
+                            <field name="cotizaciones_line_ids" widget="one2many_list" editable="bottom" readonly="state in ['cancelled','confirmed']">
+                                <list name="productos " editable="bottom">
+                                    <field name="product_id" options="{'no_create': true}" />
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="impuestos_id" widget="many2many_tags"/>
+                                    <field name="price_subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                        <div style="flex: 1; margin-right: 16px;">
+                            <field name="description_general" widget="textarea" options="{'rows': 6}" placeholder="Escribe una descripción..." style="min-height: 120px; width: 100%;" nolabel="1" readonly="state != 'draft'"/>
+                        </div>
+                        <div style="flex-shrink: 0;">
+                            <group class="oe_subtotal_footer">
+                                <field name="tax_totals_html" nolabel="1" readonly="1" style="text-align: right;"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cotizaciones_list_views" model="ir.ui.view">
+        <field name="name">sv.cotizaciones.list</field>
+        <field name="model">sv.cotizaciones</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list default_order="create_date desc">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="create_date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="fecha"/>
+                <field name="total_amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'" decoration-danger="state == 'cancelled'" decoration-warning="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cotizaciones_search_view" model="ir.ui.view">
+        <field name="name">sv.cotizaciones.search</field>
+        <field name="model">sv.cotizaciones</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Cotizaciones">
+                <field name="name" string="Nombre o Cliente" 
+                    filter_domain="['|', '|', '|', ('name', 'ilike', self), ('partner_id.name', 'ilike', self), ('user_id.name', 'ilike', self), ('fecha', 'ilike', self)]"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="user_id" string="Vendedor"/>
+                <field name="fecha" string="Fecha"/>
+                <filter name="draft" string="Borradores" domain="[('state','=','draft')]" help="Cotizaciones en borrador"/>
+                <filter name="confirmed" string="Confirmadas" domain="[('state','=','confirmed')]" help="Cotizaciones confirmadas"/>
+                <filter name="cancelled" string="Canceladas" domain="[('state','=','cancelled')]" help="Cotizaciones canceladas"/>
+                <separator/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Cliente" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Vendedor" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Estado" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Fecha" name="group_by_fecha" context="{'group_by': 'fecha'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+</odoo> 

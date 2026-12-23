@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- AFP -->
+    <record id="sv_afp_view_list" model="ir.ui.view">
+        <field name="name">sv.afp.view.list</field>
+        <field name="model">sv.afp</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="regime"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="sv_afp_action" model="ir.actions.act_window">
+        <field name="name">AFP</field>
+        <field name="res_model">sv.afp</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Instituciones financieras -->
+    <record id="sv_financial_institution_view_list" model="ir.ui.view">
+        <field name="name">sv.financial.institution.view.list</field>
+        <field name="model">sv.financial.institution</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="input_type_id" options="{'no_create': True}"/>
+                <field name="partner_id"/>
+                <field name="account_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="sv_financial_institution_action" model="ir.actions.act_window">
+        <field name="name">Instituciones financieras</field>
+        <field name="res_model">sv.financial.institution</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Parámetros legales (tasas, topes y tablas por fecha de vigencia) -->
+    <record id="sv_rule_parameter_view_list" model="ir.ui.view">
+        <field name="name">sv.rule.parameter.view.list</field>
+        <field name="model">sv.rule.parameter</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+    <record id="sv_rule_parameter_view_form" model="ir.ui.view">
+        <field name="name">sv.rule.parameter.view.form</field>
+        <field name="model">sv.rule.parameter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                    </group>
+                    <field name="description" readonly="1"/>
+                    <separator string="Versiones"/>
+                    <field name="parameter_version_ids">
+                        <list editable="top">
+                            <field name="date_from"/>
+                            <field name="parameter_value"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="sv_rule_parameter_action" model="ir.actions.act_window">
+        <field name="name">Parámetros legales</field>
+        <field name="res_model">sv.rule.parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Tasas, topes y tablas de ley. Ante un cambio de ley se agrega una versión con su fecha de vigencia.</p>
+        </field>
+    </record>
+
+    <!-- Tipos de entrada del recibo -->
+    <record id="sv_payslip_input_type_view_list" model="ir.ui.view">
+        <field name="name">sv.payslip.input.type.view.list</field>
+        <field name="model">sv.payslip.input.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_quantity"/>
+                <field name="available_in_attachments"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="sv_payslip_input_type_action" model="ir.actions.act_window">
+        <field name="name">Tipos de entrada</field>
+        <field name="res_model">sv.payslip.input.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

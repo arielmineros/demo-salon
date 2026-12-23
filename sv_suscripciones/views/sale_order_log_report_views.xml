@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_order_log_view_graph" model="ir.ui.view">
+        <field name="name">sale.order.log.graph</field>
+        <field name="model">sale.order.log</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis de MRR" type="bar" sample="1">
+                <field name="event_date" interval="month"/>
+                <field name="event_type"/>
+                <field name="amount_signed" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_order_log_view_pivot" model="ir.ui.view">
+        <field name="name">sale.order.log.pivot</field>
+        <field name="model">sale.order.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de MRR" sample="1">
+                <field name="event_date" interval="month" type="row"/>
+                <field name="event_type" type="col"/>
+                <field name="amount_signed" type="measure"/>
+                <field name="recurring_monthly" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_order_log_view_list" model="ir.ui.view">
+        <field name="name">sale.order.log.list</field>
+        <field name="model">sale.order.log</field>
+        <field name="arch" type="xml">
+            <list string="Movimientos de MRR" create="false">
+                <field name="event_date"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="event_type"/>
+                <field name="amount_signed" sum="Variación" widget="monetary"/>
+                <field name="recurring_monthly" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_order_log_view_search" model="ir.ui.view">
+        <field name="name">sale.order.log.search</field>
+        <field name="model">sale.order.log</field>
+        <field name="arch" type="xml">
+            <search string="Movimientos de MRR">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <filter name="new" string="Nuevas"
+                        domain="[('event_type', '=', '0_creation')]"/>
+                <filter name="expansion" string="Expansión"
+                        domain="[('event_type', '=', '1_expansion')]"/>
+                <filter name="contraction" string="Contracción"
+                        domain="[('event_type', '=', '15_contraction')]"/>
+                <filter name="churn" string="Cancelación"
+                        domain="[('event_type', '=', '3_churn')]"/>
+                <separator/>
+                <filter name="this_year" string="Este año"
+                        domain="[('event_date', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_event_date" string="Mes del evento"
+                            context="{'group_by': 'event_date:month'}"/>
+                    <filter name="group_event_type" string="Tipo de evento"
+                            context="{'group_by': 'event_type'}"/>
+                    <filter name="group_plan" string="Plan"
+                            context="{'group_by': 'plan_id'}"/>
+                    <filter name="group_partner" string="Cliente"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_order_log_report_action" model="ir.actions.act_window">
+        <field name="name">Análisis de MRR</field>
+        <field name="res_model">sale.order.log</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="sale_order_log_view_search"/>
+        <field name="context">{'search_default_group_event_date': 1, 'search_default_group_event_type': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aún no hay movimientos de MRR</p>
+            <p>Cada alta, expansión, contracción o cancelación de una suscripción
+               genera un registro aquí, para analizar tu MRR y tu churn.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sv_point_of_sale.CustomerNamePopup">
+        <Dialog title="'Nombre del cliente'" size="'md'">
+            <label class="form-label fw-bold" for="sv-customer-name">Nombre del cliente</label>
+            <input id="sv-customer-name" type="text" class="form-control form-control-lg" t-ref="input"
+                   t-model="state.name" t-on-keydown="onKeydown" maxlength="60" autocomplete="off"
+                   placeholder="Escriba el nombre"/>
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 gap-2">
+                    <button class="btn btn-lg btn-primary flex-grow-1" t-on-click="confirm">Guardar</button>
+                    <button t-if="props.name" class="btn btn-lg btn-light" t-on-click="clear">Quitar nombre</button>
+                    <button class="btn btn-lg btn-secondary" t-on-click="() => props.close()">Cancelar</button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Botón "Nombre" junto al botón nativo "Cliente" -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons" class="btn btn-light btn-lg lh-lg text-truncate w-auto flex-shrink-0" style="max-width: 9rem;"
+                    t-on-click="() => this.clickCustomerName()">
+                <div class="text-truncate" t-att-class="{'text-action': currentOrder?.sv_customer_name}">
+                    <i class="fa fa-pencil me-1"/><t t-esc="currentOrder?.sv_customer_name || 'Nombre'"/>
+                </div>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- "Abrir cajón" (pide el PIN de un supervisor) junto a "Nota de cocina" -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//OrderlineNoteButton[@label='internalNoteLabel()']" position="after">
+            <button t-if="pos.config.iface_cashdrawer" t-att-class="buttonClass" class="flex-shrink-0" title="Abrir cajón" t-on-click="() => this.abrirCajonConPin()">
+                <i class="fa fa-archive"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

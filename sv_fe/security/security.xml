@@ -1,0 +1,647 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Grupos -->
+        <record model="res.groups" id="emisores_fe">
+            <field name="name">Emisores FE (Solo Lectura)</field>
+        </record>
+
+        <record model="res.groups" id="admin_sv_fe">
+            <field name="name">Admin SV FE (Acceso Total)</field>
+        </record>
+
+        <record model="ir.module.category" id="sv_fe_permisos">
+            <field name="name">Gestión de permisos Facturación Electrónica</field>
+            <field name="description">Permisos</field>
+            <field name="sequence">99</field>
+        </record>
+        <record model="res.groups" id="admin_descargar_doc_dte">
+            <field name="category_id" ref="sv_fe_permisos"/>
+            <field name="name">Descargar DTEs</field>
+        </record>
+      
+
+        <!-- ====================================================== -->
+        <!-- PERMISOS PARA GRUPO "emisores_fe" (SOLO LECTURA) -->
+        <!-- ====================================================== -->
+        <record model="ir.model.access" id="sv_fe_ambiente">
+            <field name="name">sv_fe_ambiente</field>
+            <field name="model_id" ref="model_sv_fe_ambiente"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_doc">
+            <field name="name">sv_fe_tipo_doc</field>
+            <field name="model_id" ref="model_sv_fe_tipo_doc"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_modelo">
+            <field name="name">sv_fe_modelo</field>
+            <field name="model_id" ref="model_sv_fe_modelo"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_transmision">
+            <field name="name">sv_fe_transmision</field>
+            <field name="model_id" ref="model_sv_fe_transmision"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_contingencia">
+            <field name="name">sv_fe_contingencia</field>
+            <field name="model_id" ref="model_sv_fe_contingencia"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_retencion">
+            <field name="name">sv_fe_retencion</field>
+            <field name="model_id" ref="model_sv_fe_retencion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_generacion">
+            <field name="name">sv_fe_generacion</field>
+            <field name="model_id" ref="model_sv_fe_generacion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_establecimiento">
+            <field name="name">sv_fe_tipo_establecimiento</field>
+            <field name="model_id" ref="model_sv_fe_tipo_establecimiento"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_servicio_medico">
+            <field name="name">sv_fe_tipo_servicio_medico</field>
+            <field name="model_id" ref="model_sv_fe_servicio_medico"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_item">
+            <field name="name">sv_fe_tipo_item</field>
+            <field name="model_id" ref="model_sv_fe_tipo_item"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_municipio">
+            <field name="name">sv_fe_municipio</field>
+            <field name="model_id" ref="model_sv_fe_municipio"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_unidad">
+            <field name="name">sv_fe_unidad</field>
+            <field name="model_id" ref="model_sv_fe_unidad"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tributo">
+            <field name="name">sv_fe_tributo</field>
+            <field name="model_id" ref="model_sv_fe_tributo"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_condicion">
+            <field name="name">sv_fe_condicion</field>
+            <field name="model_id" ref="model_sv_fe_condicion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_formapago">
+            <field name="name">sv_fe_formapago</field>
+            <field name="model_id" ref="model_sv_fe_formapago"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_plazo">
+            <field name="name">sv_fe_plazo</field>
+            <field name="model_id" ref="model_sv_fe_plazo"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_actividad">
+            <field name="name">sv_fe_actividad</field>
+            <field name="model_id" ref="model_sv_fe_actividad"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_docasociado">
+            <field name="name">sv_fe_docasociado</field>
+            <field name="model_id" ref="model_sv_fe_docasociado"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_doc_identificacion">
+            <field name="name">sv_fe_doc_identificacion</field>
+            <field name="model_id" ref="model_sv_fe_doc_identificacion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_doc_contingencia">
+            <field name="name">sv_fe_doc_contingencia</field>
+            <field name="model_id" ref="model_sv_fe_doc_contingencia"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_validacion">
+            <field name="name">sv_fe_validacion</field>
+            <field name="model_id" ref="model_sv_fe_validacion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_remision">
+            <field name="name">sv_fe_remision</field>
+            <field name="model_id" ref="model_sv_fe_remision"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_donacion">
+            <field name="name">sv_fe_donacion</field>
+            <field name="model_id" ref="model_sv_fe_donacion"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_resinto">
+            <field name="name">sv_fe_resinto</field>
+            <field name="model_id" ref="model_sv_fe_resinto"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_regimen">
+            <field name="name">sv_fe_regimen</field>
+            <field name="model_id" ref="model_sv_fe_regimen"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_persona">
+            <field name="name">sv_fe_tipo_persona</field>
+            <field name="model_id" ref="model_sv_fe_tipo_persona"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_transporte">
+            <field name="name">sv_fe_transporte</field>
+            <field name="model_id" ref="model_sv_fe_transporte"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_incoterms">
+            <field name="name">sv_fe_incoterms</field>
+            <field name="model_id" ref="model_sv_fe_incoterms"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_domicilio">
+            <field name="name">sv_fe_domicilio</field>
+            <field name="model_id" ref="model_sv_fe_domicilio"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+        <record model="ir.model.access" id="sv_fe_domicilio_admin">
+            <field name="name">model_sv_fe_donacion_wizard</field>
+            <field name="model_id" ref="model_sv_fe_donacion_wizard"/>
+            <field name="group_id" ref="emisores_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ====================================================== -->
+        <!-- PERMISOS PARA GRUPO "admin_sv_fe" (TODOS LOS PERMISOS) -->
+        <!-- ====================================================== -->
+        <record model="ir.model.access" id="sv_fe_ambiente_admin">
+            <field name="name">sv_fe_ambiente_admin</field>
+            <field name="model_id" ref="model_sv_fe_ambiente"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+        <record model="ir.model.access" id="sv_fe_donacion_sv">
+            <field name="name">sv_fe.donacion_doc</field>
+            <field name="model_id" ref="model_sv_fe_donacion_doc"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_ocurrencia">
+            <field name="name">sv_fe.contingencia_ocurrencia</field>
+            <field name="model_id" ref="model_sv_fe_contingencia_ocurrencia"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+        <record model="ir.model.access" id="sv_fe_tipo_doc_admin">
+            <field name="name">sv_fe_tipo_doc_admin</field>
+            <field name="model_id" ref="model_sv_fe_tipo_doc"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_modelo_admin">
+            <field name="name">sv_fe_modelo_admin</field>
+            <field name="model_id" ref="model_sv_fe_modelo"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_transmision_admin">
+            <field name="name">sv_fe_transmision_admin</field>
+            <field name="model_id" ref="model_sv_fe_transmision"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_contingencia_admin">
+            <field name="name">sv_fe_contingencia_admin</field>
+            <field name="model_id" ref="model_sv_fe_contingencia"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_retencion_admin">
+            <field name="name">sv_fe_retencion_admin</field>
+            <field name="model_id" ref="model_sv_fe_retencion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_generacion_admin">
+            <field name="name">sv_fe_generacion_admin</field>
+            <field name="model_id" ref="model_sv_fe_generacion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_establecimiento_admin">
+            <field name="name">sv_fe_tipo_establecimiento_admin</field>
+            <field name="model_id" ref="model_sv_fe_tipo_establecimiento"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_servicio_medico_admin">
+            <field name="name">sv_fe_tipo_servicio_medico_admin</field>
+            <field name="model_id" ref="model_sv_fe_servicio_medico"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_item_admin">
+            <field name="name">sv_fe_tipo_item_admin</field>
+            <field name="model_id" ref="model_sv_fe_tipo_item"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_municipio_admin">
+            <field name="name">sv_fe_municipio_admin</field>
+            <field name="model_id" ref="model_sv_fe_municipio"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_unidad_admin">
+            <field name="name">sv_fe_unidad_admin</field>
+            <field name="model_id" ref="model_sv_fe_unidad"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tributo_admin">
+            <field name="name">sv_fe_tributo_admin</field>
+            <field name="model_id" ref="model_sv_fe_tributo"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_condicion_admin">
+            <field name="name">sv_fe_condicion_admin</field>
+            <field name="model_id" ref="model_sv_fe_condicion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_formapago_admin">
+            <field name="name">sv_fe_formapago_admin</field>
+            <field name="model_id" ref="model_sv_fe_formapago"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_plazo_admin">
+            <field name="name">sv_fe_plazo_admin</field>
+            <field name="model_id" ref="model_sv_fe_plazo"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_actividad_admin">
+            <field name="name">sv_fe_actividad_admin</field>
+            <field name="model_id" ref="model_sv_fe_actividad"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_docasociado_admin">
+            <field name="name">sv_fe_docasociado_admin</field>
+            <field name="model_id" ref="model_sv_fe_docasociado"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_doc_identificacion_admin">
+            <field name="name">sv_fe_doc_identificacion_admin</field>
+            <field name="model_id" ref="model_sv_fe_doc_identificacion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_doc_contingencia_admin">
+            <field name="name">sv_fe_doc_contingencia_admin</field>
+            <field name="model_id" ref="model_sv_fe_doc_contingencia"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_validacion_admin">
+            <field name="name">sv_fe_validacion_admin</field>
+            <field name="model_id" ref="model_sv_fe_validacion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_remision_admin">
+            <field name="name">sv_fe_remision_admin</field>
+            <field name="model_id" ref="model_sv_fe_remision"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_donacion_admin">
+            <field name="name">sv_fe_donacion_admin</field>
+            <field name="model_id" ref="model_sv_fe_donacion"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_resinto_admin">
+            <field name="name">sv_fe_resinto_admin</field>
+            <field name="model_id" ref="model_sv_fe_resinto"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_regimen_admin">
+            <field name="name">sv_fe_regimen_admin</field>
+            <field name="model_id" ref="model_sv_fe_regimen"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_tipo_persona_admin">
+            <field name="name">sv_fe_tipo_persona_admin</field>
+            <field name="model_id" ref="model_sv_fe_tipo_persona"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_transporte_admin">
+            <field name="name">sv_fe_transporte_admin</field>
+            <field name="model_id" ref="model_sv_fe_transporte"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_incoterms_admin">
+            <field name="name">sv_fe_incoterms_admin</field>
+            <field name="model_id" ref="model_sv_fe_incoterms"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record model="ir.model.access" id="sv_fe_domicilio_admin">
+            <field name="name">sv_fe_domicilio_admin</field>
+            <field name="model_id" ref="model_sv_fe_domicilio"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+        <record model="ir.model.access" id="sv_fe_domicilio_admin">
+            <field name="name">model_sv_fe_donacion_wizard</field>
+            <field name="model_id" ref="model_sv_fe_donacion_wizard"/>
+            <field name="group_id" ref="admin_sv_fe"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+    </data>
+</odoo>

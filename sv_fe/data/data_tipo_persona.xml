@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_persona_1" model="sv_fe.tipo_persona">
+            <field name="name">Persona Natural</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_persona_2" model="sv_fe.tipo_persona">
+            <field name="name">Persona Jurídica</field>
+            <field name="codigo">2</field>
+        </record>
+
+    </data>
+</odoo>

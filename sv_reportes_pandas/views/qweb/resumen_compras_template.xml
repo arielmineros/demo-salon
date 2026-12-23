@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Carta horizontal, márgenes pequeños: el encabezado va dentro de la tabla (thead) para que
+         se repita en cada página, como en el formato del sistema anterior. -->
+    <record id="paperformat_resumen_compras" model="report.paperformat">
+        <field name="name">Resumen de Compras (carta horizontal)</field>
+        <field name="default" eval="False"/>
+        <field name="format">Letter</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_resumen_compras" model="ir.actions.report">
+        <field name="name">Resumen de Compras</field>
+        <field name="model">custom.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_reportes_pandas.resumen_compras_template</field>
+        <field name="report_file">sv_reportes_pandas.resumen_compras_template</field>
+        <field name="print_report_name">'Resumen_de_Compras_%s_%s' % (object.date_from or '', object.date_to or '')</field>
+        <field name="paperformat_id" ref="paperformat_resumen_compras"/>
+    </record>
+
+    <template id="resumen_compras_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <style>
+                    .rc { font-family: Arial, Helvetica, sans-serif; color: #000; }
+                    .rc table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                    .rc thead { display: table-header-group; }
+                    .rc tr { page-break-inside: avoid; }
+                    .rc .titulo td { text-align: center; font-size: 20px; font-weight: bold; padding: 0 0 10px 0; border: none; }
+                    .rc .info td { font-size: 12px; padding: 0 0 6px 0; border: none; }
+                    .rc .columnas th { background: #c6e0fb; border: 1px solid #000; font-size: 12px;
+                                       font-weight: normal; text-align: center; vertical-align: middle; padding: 3px 1px; }
+                    .rc .linea td { border: 1px solid #000; font-size: 9px; vertical-align: top; padding: 1px 1px;
+                                    line-height: 1.05; height: 22px; word-wrap: break-word; }
+                    .rc .total td { background: #c6e0fb; border: 1px solid #000; font-size: 12px;
+                                    vertical-align: middle; height: 30px; padding: 0 1px; }
+                    .rc .num { text-align: right; }
+                    .rc .centro { text-align: center; }
+                </style>
+                <div class="page rc">
+                    <table>
+                        <colgroup>
+                            <col style="width: 5.2%"/>
+                            <col style="width: 10%"/>
+                            <col style="width: 21.6%"/>
+                            <col style="width: 20.4%"/>
+                            <col style="width: 6.6%"/>
+                            <col style="width: 6.4%"/>
+                            <col style="width: 5.4%"/>
+                            <col style="width: 6.6%"/>
+                            <col style="width: 14.4%"/>
+                        </colgroup>
+                        <thead>
+                            <tr class="titulo"><td colspan="9">RESUMEN DE COMPRAS</td></tr>
+                            <tr class="info">
+                                <td><strong>De:</strong></td>
+                                <td><t t-esc="desde"/></td>
+                                <td><strong style="margin-left: 15px;">Hasta:</strong>
+                                    <span style="margin-left: 10px;" t-esc="hasta"/></td>
+                                <td colspan="6" style="text-align: right; padding-right: 40px;">
+                                    Impreso : <t t-esc="impreso"/></td>
+                            </tr>
+                            <tr class="columnas">
+                                <th>PEDIDO</th>
+                                <th>FECHA</th>
+                                <th>PROVEEDOR</th>
+                                <th>PRODUCTO</th>
+                                <th>CANT.</th>
+                                <th>FACT.</th>
+                                <th>PREC.<br/>UNIT.</th>
+                                <th>MONTO</th>
+                                <th>RESPONSABLE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="pedidos" t-as="pedido">
+                                <tr class="linea" t-foreach="pedido['lineas']" t-as="linea">
+                                    <td t-esc="linea['pedido']"/>
+                                    <td t-esc="linea['fecha']"/>
+                                    <td t-esc="linea['proveedor']"/>
+                                    <td t-esc="linea['producto']"/>
+                                    <td class="num" t-esc="'{:,.2f}'.format(linea['cantidad'])"/>
+                                    <td class="num" t-esc="linea['factura']"/>
+                                    <td class="num" t-esc="'${:,.2f}'.format(linea['precio_unitario'])"/>
+                                    <td class="num" t-esc="'${:,.2f}'.format(linea['monto'])"/>
+                                    <td class="centro" t-esc="linea['responsable']"/>
+                                </tr>
+                                <tr class="total">
+                                    <td colspan="5">TOTAL:<t t-esc="pedido['pedido']"/></td>
+                                    <td/>
+                                    <td/>
+                                    <td class="num" style="font-size: 9px;" t-esc="'${:,.2f}'.format(pedido['total'])"/>
+                                    <td/>
+                                </tr>
+                            </t>
+                            <tr class="total" t-if="pedidos">
+                                <td colspan="5"><strong>TOTAL GENERAL</strong></td>
+                                <td/>
+                                <td/>
+                                <td class="num" style="font-size: 9px;"><strong t-esc="'${:,.2f}'.format(total_general)"/></td>
+                                <td/>
+                            </tr>
+                            <tr t-if="not pedidos">
+                                <td colspan="9" style="text-align: center; padding: 20px; font-size: 12px;">
+                                    No hay compras confirmadas en este período.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

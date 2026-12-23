@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Comprobante de Retención Electrónico (07): detalle y totales. Lo llama sv_fe.dte_report_ipcomla
+         (reports/DTE-IPCOMLA.xml) en lugar de las líneas de factura; encabezado, QR, agente y sujeto de
+         retención son los mismos de los demás DTE. Todo sale del JSON, así el PDF dice lo mismo que lo
+         que se transmite. -->
+    <template id="dte_cr_cuerpo">
+        <t t-set="cr_tipos" t-value="{'01': 'Factura', '03': 'Comprobante de crédito fiscal'}"/>
+        <t t-set="cr_generacion" t-value="{1: 'Físico', 2: 'Electrónico'}"/>
+        <t t-set="cr_resumen" t-value="json.get('resumen') or {}"/>
+        <div style="width: 100%; border: 3px solid #0d4691; color: #0d4691; padding: 20px; box-sizing: border-box; border-radius: 20px; font-family: 'Montserrat', sans-serif;">
+            <div style="text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 12px;">
+                DOCUMENTOS SUJETOS A RETENCIÓN
+            </div>
+            <table style="width: 100%; font-size: 13px; border-collapse: separate; border-spacing: 0; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="padding: 6px; border: 2px solid #0d4691; border-top-left-radius: 20px; border-bottom-left-radius: 20px;">No.</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">TIPO DE DOCUMENTO</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">GENERACIÓN</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">NÚMERO DE DOCUMENTO</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">FECHA</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">DESCRIPCIÓN</th>
+                        <th style="padding: 6px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">MONTO SUJETO</th>
+                        <th style="padding: 6px; border: 2px solid #0d4691; border-top-right-radius: 20px; border-bottom-right-radius: 20px;">IVA RETENIDO</th>
+                    </tr>
+                </thead>
+                <tbody style="color: black;">
+                    <t t-foreach="json.get('cuerpoDocumento') or []" t-as="l">
+                        <tr t-att-class="'row-blue' if l_index % 2 else 'row-white'">
+                            <td style="padding: 6px;"><span t-esc="l.get('numItem')"/></td>
+                            <td style="padding: 6px;">
+                                <span t-esc="l.get('tipoDte')"/> -
+                                <span t-esc="cr_tipos.get(l.get('tipoDte'), '')"/>
+                            </td>
+                            <td style="padding: 6px;"><span t-esc="cr_generacion.get(l.get('tipoGeneracion'), '')"/></td>
+                            <td style="padding: 6px; font-size: 11px;"><span t-esc="l.get('numeroDocumento')"/></td>
+                            <td style="padding: 6px;"><span t-esc="l.get('fechaEmision')"/></td>
+                            <td style="padding: 6px;">
+                                <span t-esc="l.get('descripcion') or ''"/>
+                                (<span t-esc="l.get('codigoRetencionMH')"/>)
+                            </td>
+                            <td style="padding: 6px; text-align: right;">
+                                <span t-esc="l.get('montoSujetoGrav') or 0.0" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </td>
+                            <td style="padding: 6px; text-align: right;">
+                                <span t-esc="l.get('ivaRetenido') or 0.0" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <table style="width: 100%; margin-top: 25px; font-size: 14px;">
+                <tr>
+                    <td style="width: 58%; vertical-align: top; padding-right: 15px;">
+                        <strong>Valor en letras (IVA retenido):</strong>
+                        <span style="color: black;" t-esc="cr_resumen.get('totalLetras') or ''"/>
+                        <br/><br/>
+                        <strong>Observaciones:</strong>
+                        <span style="color: black;" t-esc="cr_resumen.get('observaciones') or ''"/>
+                    </td>
+                    <td style="width: 42%; vertical-align: top;">
+                        <!-- Totales de la compra, como en el sistema anterior: el JSON solo trae monto sujeto y
+                             retenido; IVA, subtotal y total salen de la compra (o._cr_resumen_pdf). -->
+                        <t t-set="cr_tot" t-value="o._cr_resumen_pdf(json)"/>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #0d4691;">Sumas:</td>
+                                <td style="padding: 5px; border: 1px solid #0d4691; text-align: right; color: black;">
+                                    <span t-esc="cr_tot['sumas']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #0d4691;">IVA (13%):</td>
+                                <td style="padding: 5px; border: 1px solid #0d4691; text-align: right; color: black;">
+                                    <span t-esc="cr_tot['iva']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #0d4691;">Sub-Total:</td>
+                                <td style="padding: 5px; border: 1px solid #0d4691; text-align: right; color: black;">
+                                    <span t-esc="cr_tot['subtotal']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr style="font-weight: bold;">
+                                <td style="padding: 5px; border: 1px solid #0d4691;"><span t-esc="cr_tot['etiqueta_retenido']"/></td>
+                                <td style="padding: 5px; border: 1px solid #0d4691; text-align: right;">
+                                    -<span t-esc="cr_tot['retenido']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #0d4691;">Monto total de la operación:</td>
+                                <td style="padding: 5px; border: 1px solid #0d4691; text-align: right; color: black;">
+                                    <span t-esc="cr_tot['total']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+</odoo>

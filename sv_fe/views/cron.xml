@@ -1,0 +1,78 @@
+<odoo>
+    <data >
+
+        <!-- <record id="mi_cron_planificado_dte" model="ir.cron">
+            <field name="name">Descargar Documetos DTES</field>
+            <field name="model_id" ref="model_descarga_dte_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.action_descargar_dtes()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="False"/>
+        </record> -->
+        <record id="mi_cron_planificado_dte_reinicio_secuencias" model="ir.cron">
+            <field name="name">Reiniciar secuencias Anuales</field>
+            <field name="model_id" ref="model_odoosv_fiscal_document"/>
+            <field name="state">code</field>
+            <field name="code">model.reiniciar_sca()</field>
+            <field name="interval_number">12</field>
+            <field name="interval_type">months</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="ir_cron_procesar_lotes_zip" model="ir.cron">
+            <field name="name">DTE: Procesar Lotes de Descarga ZIP</field>
+            <field name="model_id" ref="model_dte_download_history"/>
+            <field name="state">code</field>
+            <field name="code">model._procesar_lotes_zip(batch_size=50)</field>
+            <field name="interval_number">4</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="ir_cron_procesar_pdf_and_json" model="ir.cron">
+            <field name="name">DTE: pdf and json ZIP</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">model._procesar_pdf_and_json()</field>
+            <field name="interval_number">4</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="action_transmitir_dte_cola" model="ir.actions.server">
+            <field name="name">Transmitir DTE a Hacienda</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">
+            action = records.action_transmitir_dte()
+            </field>
+        </record>
+        <record id="action_generar_reporte_pdf" model="ir.actions.server">
+            <field name="name">Generar PDF y JSON</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">
+            action = records.action_generar_reportes_dte_cola()
+            </field>
+        </record>
+        <record id="action_generar_vereficar_correos" model="ir.actions.server">
+            <field name="name">Verefificar estasdo del correo</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">
+            action = records.action_verificar_envio_correo_dte()
+            </field>
+        </record>
+        <record id="action_generar_vereficar_enviar_mutiples_correos" model="ir.actions.server">
+            <field name="name">enviar  correos</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">
+            action = records.action_enviar_correo_dte_cola()
+            </field>
+        </record>
+    </data>
+</odoo>

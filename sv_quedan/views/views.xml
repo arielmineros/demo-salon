@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--Window action for sv.quedan client type-->
+        <record id="sv_quedan_client_action" model="ir.actions.act_window">
+            <field name="name">Quedan cliente</field>
+            <field name="res_model">sv.quedan</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="domain">[('type','=','client')]</field>
+            <field name="context">{'default_type':'client'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Quedan clientes</p>
+            </field>
+        </record>
+
+        <!--Menu item for quedan client-->
+        <menuitem 
+            id="sv_quedan_client_menu" 
+            name="Quedan"
+            action="sv_quedan_client_action"
+            parent="account.menu_finance_receivables"
+            sequence="100"
+        />
+
+        <!--Window action for sv.quedan supplier type-->
+        <record id="sv_quedan_supplier_action" model="ir.actions.act_window">
+            <field name="name">Quedan Proveedores</field>
+            <field name="res_model">sv.quedan</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="domain">[('type','=','supplier')]</field>
+            <field name="context">{'default_type':'supplier','default_payment_term':'Se notificará'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Quedan Proveedores</p>
+            </field>
+        </record>
+
+        <!--Menu item for quedan supplier-->
+        <menuitem 
+            id="sv_quedan_supplier_menu" 
+            name="Quedan"
+            action="sv_quedan_supplier_action"
+            parent="account.menu_finance_payables"
+            sequence="100"
+        />
+
+        <!--Kanban view sv.quedan-->
+        <record model="ir.ui.view" id="quedan_kanban_view">
+            <field name="name">quedan_kanban_view</field>
+            <field name="model">sv.quedan</field>
+            <field name="arch" type="xml">
+                <kanban default_order="create_date desc">
+                    <field name="partner_id"/>
+                    <field name="partner_shipping_id"/>
+                    <field name="amount"/>
+                    <field name="payment_term"/>
+                    <templates>
+                        <t t-name="menu">
+                            <a role="menuitem" type="open" class="dropdown-item">Editar</a>
+                            <a role="menuitem" type="delete" class="dropdown-item">Eliminar</a>
+                        </t>
+                        <t t-name="card">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <ul class="list-unstyled small mb-2">
+                                <li t-if="record.partner_id.raw_value"><strong>Cliente: </strong><field name="partner_id"/></li>
+                                <li t-if="record.partner_shipping_id.raw_value and record.partner_shipping_id.raw_value != record.partner_id.raw_value"><strong>Sucursal: </strong><field name="partner_shipping_id"/></li>
+                                <li t-if="record.amount.raw_value &gt; 0"><strong>Monto: $</strong><field name="amount"/></li>
+                                <li t-if="record.payment_term.raw_value"><strong>Condición de pago: </strong><field name="payment_term"/></li>
+                            </ul>
+                            <div class="text-center">
+                                <button type="object" name="open_report" string="Ver quedan" class="btn btn-info" icon="fa-eye"/>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!--List view for sv.quedan-->
+        <record model="ir.ui.view" id="quedan_list_view">
+            <field name="name">quedan_list_view</field>
+            <field name="model">sv.quedan</field>
+            <field name="arch" type="xml">
+                <list default_order="create_date desc">
+                    <header>
+                        <button 
+                            name="print_client_document" 
+                            string="Imprimir Quedan" 
+                            type="object" 
+                            class="btn-primary" 
+                            icon="fa-print"
+                            groups="base.group_user"/>
+                    </header>
+                    <field name="create_uid" optional="show"/>
+                    <field name="name" optional="show"/>
+                    <field name="partner_id" optional="show"/>
+                    <field name="amount" optional="show"/>
+                    <field name="partner_shipping_id" optional="show"/>
+                    <field name="document" optional="show" />
+                    <field name="type" optional="show"/>
+                    <field name="payment_term" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <!--Form view for sv.quedan-->
+        <record model="ir.ui.view" id="quedan_form_view">
+            <field name="name">quedan_form_view</field>
+            <field name="model">sv.quedan</field>
+            <field name="arch" type="xml">
+                <form string="Quedan">
+                    <header>
+                        <!--Campo de estado-->
+                        <field name="type" widget="statusbar" statusbar_visible=" "/>  
+                    </header>
+                    <sheet>
+                        <!--titulo-->
+                        <div class="oe_title">
+                            <h1 class="mt0" invisible="not name">
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+                        <!--Informacion-->
+                        <group name="general_info">
+                            <group name="client_info">
+                                <field name="partner_id" required="1" domain="['|',('customer_rank','&gt;',0),('supplier_rank','&gt;',0)]"/>
+                                <field name="partner_shipping_id" domain="['|',('parent_id','=',partner_id),('id','=',partner_id)]" invisible="type != 'client'"/>
+                                <field name="document" readonly="type == 'client'"/>
+                                <field name="amount"/>
+                                <field name="payment_term" readonly="type == 'client'"/>
+                            </group>
+                           <group name="modify_info" col="2">
+                                <field name="create_date" string="Creado el" readonly="1"/>
+                                <field name="create_uid" string="Creado por" readonly="1"/>
+                                <field name="descripcionxd" string="Descripción"/>
+                                <field name="company_id" required="1"/>
+                                <field name="url" invisible="1"/>
+                                <field name="breakdown" invisible="type != 'client'"/>
+                                <field name="fields_to_show" invisible="not breakdown"/>
+                                <field name="print_count" invisible="type != 'supplier'"/>
+                            </group>
+
+                        </group>
+
+                        <!--Facturas asociadas-->
+                        <field name="invoice_ids" nolabel="1"
+                               domain="[('move_type','=','out_invoice'),('state','=','posted'),('partner_id','=',partner_id),('payment_state','in',('not_paid','partial'))]"
+                               invisible="type == 'supplier' or not partner_id">
+                            <list>
+                                <field name="name" string="Número de factura"/>
+                                <field name="control" optional="show"/>
+                                <field name="uuid" optional="hide"/>
+                                <field name="invoice_date" optional="show"/>
+                                <field name="invoice_date_due" optional="hide"/>
+                                <field name="amount_total"/>
+                                <field name="amount_residual" optional="hide"/>
+                                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-danger="state == 'cancel'" decoration-info="state == 'draft'"/>
+                                <field name="payment_state" optional="hide" widget="badge"
+                                       decoration-success="payment_state == 'paid'"
+                                       decoration-warning="payment_state in ('in_payment','partial')"
+                                       decoration-danger="payment_state in ('not_paid','reversed')"/>
+                            </list>
+                        </field>
+
+                        <!--Facturas asociadas proveedor-->
+                        <field name="bill_ids" nolabel="1"
+                               domain="[('move_type','=','in_invoice'),('state','=','posted'),('partner_id','=',partner_id),('payment_state','in',('not_paid','partial'))]"
+                               invisible="type == 'client' or not partner_id">
+                            <list>
+                                <field name="name" string="Número interno" optional="show"/>
+                                <field name="ref" string="Número de factura" optional="show"/>
+                                <field name="control" optional="show"/>
+                                <field name="uuid" optional="hide"/>
+                                <field name="invoice_date" optional="show"/>
+                                <field name="invoice_date_due" optional="hide"/>
+                                <field name="amount_total"/>
+                                <field name="amount_residual" optional="hide"/>
+                                <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-danger="state == 'cancel'" decoration-info="state == 'draft'"/>
+                                <field name="payment_state" optional="hide" widget="badge"
+                                       decoration-success="payment_state == 'paid'"
+                                       decoration-warning="payment_state in ('in_payment','partial')"
+                                       decoration-danger="payment_state in ('not_paid','reversed')"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <chatter/> 
+                </form>
+            </field>
+        </record>
+
+        <!--Botón inteligente de quedan en la factura de proveedor-->
+        <record id="view_move_form_inherit_sv_quedan" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.sv.quedan</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_quedan" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                            invisible="move_type != 'in_invoice' or quedan_count == 0">
+                        <field name="quedan_count" widget="statinfo" string="Quedan"/>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit res.company to add logo
+        <record id="view_company_form_inherit_logo" model="ir.ui.view">
+            <field name="name">res.company.form.inherit.logo</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='footer_img']" position="after">
+                    <field name="my_image" widget="image" string="Logo Secundario"/>
+                </xpath>
+            </field>
+        </record> -->
+    </data>
+</odoo>

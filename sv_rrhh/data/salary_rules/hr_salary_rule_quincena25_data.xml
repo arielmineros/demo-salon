@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!--
+        Quincena 25 como en el Odoo 14 de Biggest: medio salario × porcentaje a aplicar. El porcentaje
+        es 1 con un año o más de servicio (o si el empleado tiene "Otorgar Quincena 25 completa") y,
+        si no, días de servicio / 365. Solo la recibe quien gana hasta el tope salarial, salvo que
+        tenga "Otorgar Quincena 25 completa". No lleva descuentos.
+    -->
+    <record id="quincena25_rule_percentage" model="hr.salary.rule">
+        <field name="name">Porcentaje a aplicar</field>
+        <field name="code">SV_Q25_PERCENT</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_quincena25_percentage()</field>
+        </record>
+    <record id="quincena25_rule_basic" model="hr.salary.rule">
+        <field name="name">Valor quincena 25</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="om_hr_payroll.BASIC"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage / 2) * SV_Q25_PERCENT if slip._sv_quincena25_eligible() else 0</field>
+        </record>
+    <record id="quincena25_rule_gross" model="hr.salary.rule">
+        <field name="name">Total devengado</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="om_hr_payroll.GROSS"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC</field>
+        </record>
+    <record id="quincena25_rule_net" model="hr.salary.rule">
+        <field name="name">Neto quincena 25</field>
+        <field name="code">NET</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="om_hr_payroll.NET"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.GROSS</field>
+        </record>
+<record id="structure_quincena25" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('quincena25_rule_percentage'), ref('quincena25_rule_basic'), ref('quincena25_rule_gross'), ref('quincena25_rule_net')])]"/></record>
+</odoo>

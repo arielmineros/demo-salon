@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="sv_point_of_sale.PaymentPinDialog" owl="1">
+    <div class="modal d-flex align-items-center justify-content-center" style="background:rgba(0,0,0,0.5); position:fixed; inset:0; z-index:9999;">
+      <div class="bg-white rounded-3 shadow-lg p-4" style="width:320px; max-width:95vw;">
+
+        <!-- Título -->
+        <h4 class="text-center fw-bold text-primary mb-3">
+          <i class="fa fa-lock me-2"/>
+          Ingrese el PIN
+        </h4>
+
+        <!-- Display PIN -->
+        <div class="d-flex justify-content-center mb-3">
+          <div style="
+            background:#f0f4ff;
+            border:2px solid #007bff;
+            border-radius:12px;
+            padding:12px 24px;
+            font-size:28px;
+            letter-spacing:10px;
+            min-width:200px;
+            text-align:center;
+            color:#1b3b54;
+          ">
+            <t t-esc="pinDisplay"/>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2" style="grid-template-columns: repeat(3, 1fr); display:grid;">
+          <t t-foreach="[1,2,3,4,5,6,7,8,9]" t-as="digit" t-key="digit">
+            <button class="btn btn-outline-primary fw-bold" style="font-size:22px; padding:14px;"
+                    t-on-click="() => this.pressDigit(digit)">
+              <t t-esc="digit"/>
+            </button>
+          </t>
+          <button class="btn btn-outline-danger fw-bold" style="font-size:20px; padding:14px;"
+                  t-on-click="pressBackspace">
+            ⌫
+          </button>
+          <button class="btn btn-outline-primary fw-bold" style="font-size:22px; padding:14px;"
+                  t-on-click="() => this.pressDigit(0)">
+            0
+          </button>
+          <button class="btn btn-success fw-bold" style="font-size:18px; padding:14px;"
+                  t-on-click="confirm">
+            ✓
+          </button>
+        </div>
+
+        <div class="mt-3 text-center">
+          <button class="btn btn-link text-danger" t-on-click="cancel">
+            Cancelar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </t>
+</templates>

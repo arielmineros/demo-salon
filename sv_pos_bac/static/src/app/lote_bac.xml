@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="sv_pos_bac.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[contains(text(), 'Close Register')]" position="before">
+            <t t-if="bacMetodos.length">
+                <DropdownItem onSelected="() => this.bacConsultaLote()">
+                    BAC: Consulta de lote
+                </DropdownItem>
+                <DropdownItem onSelected="() => this.bacCierreLote()">
+                    BAC: Cierre de lote
+                </DropdownItem>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

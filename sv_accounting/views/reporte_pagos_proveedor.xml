@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reporte de pagos a proveedores: Facturación / Proveedores -->
+    <record id="sv_accounting_reporte_pagos_proveedor_form" model="ir.ui.view">
+        <field name="name">sv_accounting.reporte_pagos_proveedor.form</field>
+        <field name="model">sv_accounting.reporte_pagos_proveedor</field>
+        <field name="arch" type="xml">
+            <form string="Pagos a proveedores">
+                <group>
+                    <group>
+                        <field name="fecha_desde"/>
+                        <field name="fecha_hasta"/>
+                    </group>
+                    <group>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="partner_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_imprimir" type="object" string="Imprimir PDF" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_accounting_reporte_pagos_proveedor" model="ir.actions.act_window">
+        <field name="name">Reporte de pagos a proveedores</field>
+        <field name="res_model">sv_accounting.reporte_pagos_proveedor</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_sv_accounting_reporte_pagos_proveedor"
+              name="Reporte de pagos"
+              parent="account.menu_finance_payables"
+              action="action_sv_accounting_reporte_pagos_proveedor"
+              sequence="25"/>
+
+    <record id="action_report_pagos_proveedor" model="ir.actions.report">
+        <field name="name">Pagos a proveedores</field>
+        <field name="model">sv_accounting.reporte_pagos_proveedor</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_accounting.report_pagos_proveedor</field>
+        <field name="report_file">sv_accounting.report_pagos_proveedor</field>
+        <field name="print_report_name">'Pagos a proveedores %s a %s' % (object.fecha_desde, object.fecha_hasta)</field>
+    </record>
+
+    <!-- Mismo formato corporativo que el reporte de cheques emitidos (bordes explícitos en línea). -->
+    <template id="report_pagos_proveedor">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.journal_id.company_id or o.env.company"/>
+                <t t-call="web.external_layout">
+                    <t t-set="pagos" t-value="o._pagos()"/>
+                    <t t-set="total_general" t-value="sum(abs(p.amount_company_currency_signed) for p in pagos)"/>
+                    <t t-set="azul" t-value="'#1f3864'"/>
+                    <style>
+                        .o_sv_pagos table, .o_sv_pagos thead, .o_sv_pagos tbody, .o_sv_pagos tfoot,
+                        .o_sv_pagos tr, .o_sv_pagos td, .o_sv_pagos th { border: none; }
+                        .o_sv_pagos .etiqueta { color: #6c757d; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; }
+                        .o_sv_pagos .valor { color: #1f3864; font-size: 12px; font-weight: bold; }
+                    </style>
+                    <div class="page o_sv_pagos" style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #212529;">
+
+                        <!-- Título -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
+                            <tr>
+                                <td t-attf-style="background-color: {{azul}}; color: #ffffff; padding: 10px 14px;">
+                                    <div style="font-size: 18px; font-weight: bold; letter-spacing: 1px;">REPORTE DE PAGOS A PROVEEDORES</div>
+                                    <div style="font-size: 10px; opacity: 0.85;">Pagos por transferencia realizados en el período</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Filtros -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; background-color: #f2f4f8;">
+                            <tr>
+                                <td t-attf-style="width: 30%; padding: 8px 12px; border-left: 4px solid {{azul}};">
+                                    <div class="etiqueta">Diario de pago</div>
+                                    <div class="valor"><span t-out="o.journal_id.name or 'Todos'"/></div>
+                                </td>
+                                <td style="width: 30%; padding: 8px 12px;">
+                                    <div class="etiqueta">Proveedor</div>
+                                    <div class="valor"><span t-out="o.partner_id.name or 'Todos'"/></div>
+                                </td>
+                                <td style="width: 24%; padding: 8px 12px;">
+                                    <div class="etiqueta">Período</div>
+                                    <div class="valor"><span t-field="o.fecha_desde"/> al <span t-field="o.fecha_hasta"/></div>
+                                </td>
+                                <td style="width: 16%; padding: 8px 12px;">
+                                    <div class="etiqueta">Emitido</div>
+                                    <div class="valor"><span t-out="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Detalle -->
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="display: table-header-group;">
+                                <tr t-attf-style="background-color: {{azul}}; color: #ffffff;">
+                                    <th style="width: 6%; padding: 7px 8px; text-align: center; font-weight: bold;">N.</th>
+                                    <th style="width: 12%; padding: 7px 8px; text-align: left; font-weight: bold;">FECHA DEL PAGO</th>
+                                    <th style="width: 18%; padding: 7px 8px; text-align: left; font-weight: bold;">NÚMERO DEL PAGO</th>
+                                    <th style="width: 33%; padding: 7px 8px; text-align: left; font-weight: bold;">PROVEEDOR</th>
+                                    <th style="width: 15%; padding: 7px 8px; text-align: right; font-weight: bold;">TOTAL</th>
+                                    <th style="width: 16%; padding: 7px 8px; text-align: left; font-weight: bold;">BRANCH</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="pagos" t-as="p"
+                                    t-attf-style="page-break-inside: avoid; background-color: {{ '#f7f9fc' if p_index % 2 else '#ffffff' }}; border-bottom: 1px solid #e3e7ee;">
+                                    <td style="padding: 6px 8px; vertical-align: top; text-align: center; color: #6c757d;"><span t-out="p_index + 1"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top;"><span t-field="p.date"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top; font-weight: bold;"><span t-out="p.name or '-'"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top;"><span t-out="p.partner_id.name"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top; text-align: right; white-space: nowrap;">
+                                        <span t-field="p.amount" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/>
+                                    </td>
+                                    <td style="padding: 6px 8px; vertical-align: top;"><span t-out="p.company_id.name"/></td>
+                                </tr>
+                                <tr t-if="not pagos">
+                                    <td colspan="6" style="padding: 18px; text-align: center; color: #6c757d; font-style: italic;">
+                                        No hay pagos por transferencia a proveedores en el período seleccionado.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen -->
+                        <table t-if="pagos" style="width: 100%; border-collapse: collapse; margin-top: 12px; page-break-inside: avoid;">
+                            <tr>
+                                <td style="width: 55%;"/>
+                                <td style="width: 45%;">
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding: 5px 10px; color: #6c757d; border-bottom: 1px solid #e3e7ee;">Cantidad de pagos</td>
+                                            <td style="padding: 5px 10px; text-align: right; border-bottom: 1px solid #e3e7ee;"><span t-out="len(pagos)"/></td>
+                                        </tr>
+                                        <tr t-attf-style="background-color: {{azul}}; color: #ffffff;">
+                                            <td style="padding: 8px 10px; font-weight: bold; font-size: 12px;">TOTAL PAGADO</td>
+                                            <td style="padding: 8px 10px; text-align: right; font-weight: bold; font-size: 12px; white-space: nowrap;">
+                                                <span t-out="total_general" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Firmas -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 70px; page-break-inside: avoid;">
+                            <tr>
+                                <td style="width: 10%;"/>
+                                <td style="width: 30%; border-top: 1px solid #495057; padding-top: 5px; text-align: center; font-size: 10px; color: #495057;">ELABORADO POR</td>
+                                <td style="width: 20%;"/>
+                                <td style="width: 30%; border-top: 1px solid #495057; padding-top: 5px; text-align: center; font-size: 10px; color: #495057;">REVISADO POR</td>
+                                <td style="width: 10%;"/>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

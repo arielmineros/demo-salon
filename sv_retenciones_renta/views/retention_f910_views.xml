@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_retention_f910_list" model="ir.ui.view">
+        <field name="name">sv.retention.f910.list</field>
+        <field name="model">sv.retention.f910</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="total_base"/>
+                <field name="total_amount"/>
+                <field name="presentation_date" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state in ('validated', 'generated')" decoration-success="state == 'presented'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_f910_form" model="ir.ui.view">
+        <field name="name">sv.retention.f910.form</field>
+        <field name="model">sv.retention.f910</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute_lines" type="object" string="Recalcular líneas"
+                            invisible="state != 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_validate" type="object" string="Validar" class="oe_highlight"
+                            invisible="state != 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_generate_file" type="object" string="Generar archivo" class="oe_highlight"
+                            invisible="state != 'validated'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_download_file" type="object" string="Descargar archivo"
+                            invisible="not file_data"/>
+                    <button name="action_print" type="object" string="Reporte anual PDF"/>
+                    <button name="action_present" type="object" string="Marcar presentado" class="oe_highlight"
+                            invisible="state != 'generated'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_draft" type="object" string="Volver a borrador"
+                            invisible="state == 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft' or line_ids"/>
+                            <field name="year" readonly="state != 'draft' or line_ids"/>
+                            <field name="version" readonly="state != 'draft'"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" invisible="not file_data"/>
+                        </group>
+                        <group string="Totales">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_base"/>
+                            <field name="total_amount"/>
+                            <field name="presentation_date" readonly="state == 'presented'"/>
+                            <field name="presentation_file_name" invisible="1"/>
+                            <field name="presentation_file" filename="presentation_file_name"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Líneas" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="beneficiary_name"/>
+                                    <field name="nit"/>
+                                    <field name="income_code"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="base_amount" sum="Total"/>
+                                    <field name="bonus_amount" optional="hide" sum="Total"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="aguinaldo_exempt" optional="show" sum="Total"/>
+                                    <field name="aguinaldo_taxed" optional="show" sum="Total"/>
+                                    <field name="isss_amount" optional="show" sum="Total"/>
+                                    <field name="afp_amount" optional="show" sum="Total"/>
+                                    <field name="ipsfa_amount" optional="hide"/>
+                                    <field name="cefafa_amount" optional="hide"/>
+                                    <field name="inpep_amount" optional="hide"/>
+                                    <field name="bienestar_amount" optional="hide"/>
+                                    <field name="m01_base" optional="hide"/>
+                                    <field name="m01_tax" optional="hide"/>
+                                    <field name="m06_base" optional="hide"/>
+                                    <field name="m06_tax" optional="hide"/>
+                                    <field name="m12_base" optional="hide"/>
+                                    <field name="m12_tax" optional="hide"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="beneficiary_name"/>
+                                            <field name="nit"/>
+                                            <field name="income_code"/>
+                                            <field name="partner_id"/>
+                                            <field name="currency_id" invisible="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="base_amount"/>
+                                            <field name="bonus_amount"/>
+                                            <field name="amount"/>
+                                            <field name="aguinaldo_exempt"/>
+                                            <field name="aguinaldo_taxed"/>
+                                            <field name="isss_amount"/>
+                                            <field name="afp_amount"/>
+                                            <field name="ipsfa_amount"/>
+                                            <field name="cefafa_amount"/>
+                                            <field name="inpep_amount"/>
+                                            <field name="bienestar_amount"/>
+                                        </group>
+                                    </group>
+                                    <group string="Detalle mensual">
+                                        <group>
+                                            <field name="m01_base"/><field name="m01_tax"/><field name="m01_afp"/>
+                                            <field name="m02_base"/><field name="m02_tax"/><field name="m02_afp"/>
+                                            <field name="m03_base"/><field name="m03_tax"/><field name="m03_afp"/>
+                                            <field name="m04_base"/><field name="m04_tax"/><field name="m04_afp"/>
+                                            <field name="m05_base"/><field name="m05_tax"/><field name="m05_afp"/>
+                                            <field name="m06_base"/><field name="m06_tax"/><field name="m06_afp"/>
+                                        </group>
+                                        <group>
+                                            <field name="m07_base"/><field name="m07_tax"/><field name="m07_afp"/>
+                                            <field name="m08_base"/><field name="m08_tax"/><field name="m08_afp"/>
+                                            <field name="m09_base"/><field name="m09_tax"/><field name="m09_afp"/>
+                                            <field name="m10_base"/><field name="m10_tax"/><field name="m10_afp"/>
+                                            <field name="m11_base"/><field name="m11_tax"/><field name="m11_afp"/>
+                                            <field name="m12_base"/><field name="m12_tax"/><field name="m12_afp"/>
+                                        </group>
+                                    </group>
+                                    <field name="record_ids" widget="many2many_tags"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Validación" name="validation">
+                            <field name="validation_log" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_f910" model="ir.actions.act_window">
+        <field name="name">Informe anual F-910</field>
+        <field name="res_model">sv.retention.f910</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Prepare el informe anual</p>
+            <p>El F-910 se arma con las retenciones ya incluidas en los períodos (F-14) del ejercicio.</p>
+        </field>
+    </record>
+</odoo>

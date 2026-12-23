@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tablero financiero: quitar el pie de marca del proveedor -->
+    <record id="view_eh_account_dashboard_form_sin_marca" model="ir.ui.view">
+        <field name="name">eh.account.dashboard.form.sin.marca</field>
+        <field name="model">eh.account.dashboard</field>
+        <field name="inherit_id" ref="sv_panel_eh.view_eh_account_dashboard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('eh_dashboard_brand_footer')]" position="replace"/>
+        </field>
+    </record>
+
+    <!-- PDF: quitar la línea "ERP Heritage Accounting Suite" del encabezado -->
+    <template id="eh_report_header_sin_marca" inherit_id="sv_base_eh.eh_report_header">
+        <xpath expr="//div[hasclass('eh_pdf_header_brand')]" position="replace"/>
+    </template>
+</odoo>

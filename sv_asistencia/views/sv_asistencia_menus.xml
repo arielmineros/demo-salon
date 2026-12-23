@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Control de asistencia: cierres, llegadas tarde, faltas, horas extra y permisos -->
+    <menuitem id="menu_sv_attendance_control" name="Control de asistencia"
+              parent="hr_attendance.menu_hr_attendance_root" sequence="7"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_sv_attendance_by_employee" name="Por empleado" parent="menu_sv_attendance_control"
+              action="sv_attendance_close_line_action" sequence="1"/>
+    <menuitem id="menu_sv_attendance_close" name="Cierres de quincena" parent="menu_sv_attendance_control"
+              action="sv_attendance_close_action" sequence="2"/>
+    <menuitem id="menu_sv_leaves" name="Permisos" parent="menu_sv_attendance_control"
+              action="hr_holidays.hr_leave_action_action_approve_department" sequence="4"/>
+    <menuitem id="menu_sv_other_deductions" name="Otros descuentos" parent="menu_sv_attendance_control"
+              action="sv_other_deduction_action" sequence="3"/>
+    <menuitem id="menu_sv_other_deduction_types" name="Tipos de descuento"
+              parent="hr_attendance.menu_hr_attendance_settings" action="sv_other_deduction_type_action"
+              sequence="20" groups="hr_attendance.group_hr_attendance_manager"/>
+
+    <menuitem id="menu_sv_schedules" name="Horarios" parent="hr_attendance.menu_hr_attendance_root"
+              sequence="8" groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_sv_employee_schedule" name="Programación" parent="menu_sv_schedules"
+              action="sv_employee_schedule_action" sequence="1"/>
+    <menuitem id="menu_sv_schedule_wizard" name="Programar horarios" parent="menu_sv_schedules"
+              action="sv_schedule_wizard_action" sequence="2"/>
+    <menuitem id="menu_sv_shifts" name="Turnos" parent="menu_sv_schedules"
+              action="resource.action_resource_calendar_form" sequence="3"/>
+
+    <!-- Ausencias queda instalado (lo usan la nómina y los permisos que justifican), pero RR. HH.
+         trabaja desde Asistencias como en el sistema anterior: la aplicación solo la ve el administrador -->
+    <record id="hr_holidays.menu_hr_holidays_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+</odoo>

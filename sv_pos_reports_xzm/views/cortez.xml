@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vista de Formulario Moderna -->
+    <record id="cortez_form_view" model="ir.ui.view">
+        <field name="name">cortez.form</field>
+        <field name="model">corte.z</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Corte Z">
+                <header>
+                    <button name="action_confirm" string="Confirmar" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" string="Finalizar" type="object" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_reset" string="Resetear" type="object" class="btn-secondary" invisible="state not in ['confirmed', 'done']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <!-- Encabezado -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_print_report" type="object" class="oe_stat_button" icon="fa-print" invisible="state not in ['confirmed', 'done']">
+                            <field name="fecha_impresion" widget="statinfo" string="Impreso"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <div class="o_row">
+                            <div class="o_row">
+                                <label for="fecha" class="oe_edit_only"/>
+                                <field name="fecha" readonly="1" class="o_text_overflow"/>
+                            </div>
+                            <div class="o_row">
+                                <label for="company_id" class="oe_edit_only"/>
+                                <field name="company_id" readonly="1" class="o_text_overflow"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestañas principales -->
+                    <notebook>
+                        <!-- Pestaña de Facturas -->
+                        <page string="Facturas" name="facturas">
+                            <group>
+                                <group string="Rango de Numeración">
+                                    <field name="fact_total_num_desde"/>
+                                    <field name="fact_total_num_hasta"/>
+                                </group>
+                                <group string="Totales">
+                                    <field name="fact_total"/>
+                                    <field name="fac_nogravado"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Ventas Gravadas">
+                                    <field name="fact_vent_grav"/>
+                                </group>
+                                <group string="Ventas Exentas">
+                                    <field name="fact_vent_exen"/>
+                                </group>
+
+                            </group>
+                            <group>
+                                <group string="Totales por Tipo de Impuesto">
+                                    <field name="total_gravado"/>
+                                    <field name="total_exento"/>
+                                    <field name="total_no_sujeto"/>
+                                    <field name="fac_nogravado" string="FAC No Gravado"/>
+
+
+
+
+                                </group>
+                                <group string="Totales por Forma de Pago">
+                                    <field name="total_efectivo" string="Total en Efectivo"/>
+                                    <field name="total_tarjeta" string="Total con Tarjeta"/>
+                                    <field name="total_contado" string="Total al Contado"/>
+                                    <field name="total_credito" string="Total Crédito"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Total General">
+                                    <field name="total_general" class="o_bold"/>
+                                </group>
+
+                            </group>
+                        </page>
+
+                        <!-- Pestaña de Créditos Fiscales -->
+                        <page string="Créditos Fiscales" name="ccf">
+                            <group>
+                                <group string="Rango de Numeración">
+                                    <field name="ccf_total_num_desde"/>
+                                    <field name="ccf_total_num_hasta"/>
+                                </group>
+                                <group string="Totales">
+                                    <field name="ccf_total"/>
+                                    <field name="ccf_nogravado"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Ventas Gravadas">
+                                    <field name="ccf_vent_grav"/>
+                                </group>
+                                <group string="Ventas Exentas">
+                                    <field name="ccf_vent_exen"/>
+                                </group>
+                                <group string="Ventas No Sujetas">
+                                    <field name="ccf_vent_nosj"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Pestaña de Notas de Débito -->
+                        <page string="Notas de Débito" name="ndc">
+                            <group>
+                                <group string="Rango de Numeración">
+                                    <field name="ndc_total_num_desde"/>
+                                    <field name="ndc_total_num_hasta"/>
+                                </group>
+                                <group string="Total">
+                                    <field name="ndc_total"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Ventas Gravadas">
+                                    <field name="ndc_vent_grav"/>
+                                </group>
+                                <group string="Ventas Exentas">
+                                    <field name="ndc_vent_exen"/>
+                                </group>
+                                <group string="Ventas No Sujetas">
+                                    <field name="ndc_vent_nosj"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Pestaña de Resumen -->
+                        <page string="Resumen General" name="resumen">
+                            <group>
+                                <group string="Totales por Tipo de Impuesto">
+                                    <field name="total_gravado"/>
+                                    <field name="total_exento"/>
+                                    <field name="total_no_sujeto"/>
+                                </group>
+                                <group string="Totales por Forma de Pago">
+                                    <field name="total_efectivo" string="Total en Efectivo"/>
+                                    <field name="total_tarjeta" string="Total con Tarjeta"/>
+                                    <field name="total_contado" string="Total al Contado"/>
+                                    <field name="total_credito" string="Total Crédito"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Total General">
+                                    <field name="total_general" class="o_bold"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Pestaña de Cortes X Relacionados -->
+                        <page string="Cortes X" name="cortex" invisible="not cortex_ids">
+                            <field name="cortex_ids" readonly="1">
+                                <list >
+                                    <field name="name"/>
+                                    <field name="fecha"/>
+                                    <field name="fact_total"/>
+                                    <field name="ccf_total"/>
+                                    <field name="ndc_total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de Lista Mejorada -->
+    <record id="cortez_list_view" model="ir.ui.view">
+        <field name="name">cortez.list</field>
+        <field name="model">corte.z</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="Cortes Z" default_order="fecha desc">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'confirmed'" decoration-info="state == 'draft'"/>
+                <field name="total_general" sum="Total General"/>
+                <field name="total_contado"/>
+                <field name="total_credito"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="fecha_impresion"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de Búsqueda -->
+    <record id="cortez_search_view" model="ir.ui.view">
+        <field name="name">cortez.search</field>
+        <field name="model">corte.z</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Cortes Z">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+
+                <separator/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmado" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Finalizado" name="done" domain="[('state', '=', 'done')]"/>
+
+                <separator/>
+                <filter string="Hoy" name="today" domain="[('fecha', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Esta Semana" name="this_week" domain="[('fecha', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')), ('fecha', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <filter string="Este Mes" name="this_month" domain="[('fecha', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d')), ('fecha', '&lt;=', (context_today().replace(day=calendar.monthrange(context_today().year, context_today().month)[1])).strftime('%Y-%m-%d'))]"/>
+
+                <separator/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Fecha" name="group_fecha" context="{'group_by': 'fecha'}"/>
+                    <filter string="Compañía" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record model="ir.actions.act_window" id="action_cortez">
+        <field name="name">Cortes Z</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">corte.z</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crear un nuevo Corte Z
+            </p>
+            <p>
+                Los Cortes Z consolidan todos los Cortes X de un día específico.
+            </p>
+        </field>
+    </record>
+
+    <!-- Vistas de la acción -->
+    <record id="action_cortez_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="cortez_form_view"/>
+        <field name="act_window_id" ref="action_cortez"/>
+    </record>
+    <record id="action_cortez_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="cortez_list_view"/>
+        <field name="act_window_id" ref="action_cortez"/>
+    </record>
+
+
+    <!-- Menú -->
+    <menuitem id="menu_cortez" parent="point_of_sale.menu_point_rep" name="Cortes Z" action="action_cortez" sequence="10" groups="point_of_sale.group_pos_manager,point_of_sale.group_pos_user"/>
+
+</odoo>

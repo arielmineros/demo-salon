@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+        <record id="fe_iconterms_form" model="ir.ui.view">
+            <field name="model">account.incoterms</field>
+            <field name="inherit_id" ref="account.account_incoterms_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='code']" position="after">
+                    <field name="fe_incoterm_id" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

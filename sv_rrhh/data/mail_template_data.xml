@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Correo del recibo de pago (botón "Enviar recibos por correo" del lote). Adjunta el recibo de Biggest sin la firma de recibido.
+         Va al correo de trabajo del empleado o, si no tiene, al personal. Se puede editar en
+         Ajustes > Técnico > Plantillas de correo: no se sobrescribe al actualizar el módulo. -->
+    <data noupdate="1">
+        <record id="mail_template_payslip_receipt" model="mail.template">
+            <field name="name">Nómina: recibo de pago</field>
+            <field name="model_id" ref="om_hr_payroll.model_hr_payslip"/>
+            <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.private_email }}</field>
+            <field name="subject">Recibo de pago {{ object.payslip_run_id.name or object.name }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Estimado(a) <t t-out="object.employee_id.name or ''"/>:</p>
+    <p>Adjuntamos su recibo de pago del período
+        <t t-out="format_date(object.date_from) or ''"/> al <t t-out="format_date(object.date_to) or ''"/>.</p>
+    <p>Si tiene alguna consulta, comuníquese con el departamento de Recursos Humanos.</p>
+    <p>Atentamente,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+            </field>
+            <field name="report_template_ids" eval="[(4, ref('sv_rrhh.action_report_payslip_receipt_email'))]"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

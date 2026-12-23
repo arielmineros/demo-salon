@@ -1,0 +1,650 @@
+// Panel contable SV: diseño visual (modo oscuro y claro).
+// Solo estilos: no cambia la estructura de datos ni la lógica del Panel.
+// Los colores salen de los tokens --eh-* (tema_sv.scss) más unos propios --sv-*.
+
+// =============================================================== tokens
+.eh_dashboard_root {
+    --sv-ok: #5BD1A0;
+    --sv-ok-soft: rgba(91, 209, 160, 0.14);
+    --sv-teal: #5EC4B6;
+    --sv-radius: 18px;
+    --sv-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+    --sv-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px rgba(0, 0, 0, 0.42);
+    --sv-hero-bg:
+        radial-gradient(600px 260px at 100% 0%, rgba(141, 180, 226, 0.28), transparent 65%),
+        radial-gradient(420px 220px at 0% 110%, rgba(91, 209, 160, 0.12), transparent 70%),
+        linear-gradient(135deg, #17283F 0%, #1B3352 48%, #122036 100%);
+    --sv-hero-border: rgba(141, 180, 226, 0.22);
+    --sv-hero-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.eh_dashboard_root[data-eh-theme="light"] {
+    --sv-ok: #0E7A55;
+    --sv-ok-soft: #E3F4EC;
+    --sv-teal: #0F766E;
+    --sv-card-shadow: 0 1px 2px rgba(20, 32, 51, 0.04), 0 6px 18px rgba(20, 32, 51, 0.06);
+    --sv-card-shadow-hover: 0 4px 10px rgba(20, 32, 51, 0.06), 0 20px 40px rgba(20, 32, 51, 0.12);
+    --sv-hero-bg:
+        radial-gradient(620px 280px at 100% 0%, rgba(141, 180, 226, 0.45), transparent 65%),
+        radial-gradient(420px 220px at 0% 110%, rgba(91, 209, 160, 0.20), transparent 70%),
+        linear-gradient(135deg, #0F2342 0%, #1F3A5F 52%, #2B5B8A 100%);
+    --sv-hero-border: transparent;
+    --sv-hero-shadow: 0 18px 40px rgba(15, 35, 66, 0.28);
+}
+
+// Tono por estado de cada tarjeta.
+.eh_dashboard_root {
+    .eh_dash_kpi.eh_dash_status_ok      { --sv-tone: var(--sv-ok);   --sv-tone-soft: var(--sv-ok-soft); }
+    .eh_dash_kpi.eh_dash_status_warn    { --sv-tone: var(--eh-warn); --sv-tone-soft: var(--eh-warn-soft); }
+    .eh_dash_kpi.eh_dash_status_danger  { --sv-tone: var(--eh-down); --sv-tone-soft: var(--eh-down-soft); }
+    .eh_dash_kpi.eh_dash_status_info    { --sv-tone: var(--eh-info); --sv-tone-soft: var(--eh-info-soft); }
+    .eh_dash_kpi.eh_dash_status_neutral { --sv-tone: var(--eh-text-muted); --sv-tone-soft: var(--eh-flat-soft); }
+}
+
+// ======================================================= encabezado (hero)
+.eh_dashboard_root .eh_dashboard_topbar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px 32px;
+    border-radius: 22px;
+    border: 1px solid var(--sv-hero-border);
+    background: var(--sv-hero-bg);
+    box-shadow: var(--sv-hero-shadow);
+    margin-bottom: var(--eh-8);
+
+    // Dentro del encabezado los controles usan una variante "vidrio" sobre azul.
+    --eh-text: #FFFFFF;
+    --eh-text-dim: rgba(255, 255, 255, 0.78);
+    --eh-text-muted: rgba(255, 255, 255, 0.6);
+    --eh-surface: rgba(255, 255, 255, 0.08);
+    --eh-surface-2: rgba(255, 255, 255, 0.10);
+    --eh-border: rgba(255, 255, 255, 0.18);
+    --eh-border-strong: rgba(255, 255, 255, 0.36);
+    --eh-accent: #FFFFFF;
+    --eh-accent-soft: rgba(255, 255, 255, 0.16);
+    --eh-accent-contrast: #0F2342;
+    --eh-accent-glow: rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+
+    // Trama de puntos que se desvanece hacia la izquierda.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px);
+        background-size: 18px 18px;
+        -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+        mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+        pointer-events: none;
+    }
+    // Anillo decorativo.
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 320px;
+        height: 320px;
+        right: -90px;
+        top: -170px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.03), 0 0 0 80px rgba(255, 255, 255, 0.02);
+        pointer-events: none;
+    }
+
+    .eh_dashboard_title {
+        gap: 6px;
+        .eh_dashboard_eyebrow {
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            opacity: 1;
+            font-size: 10.5px;
+            letter-spacing: 0.24em;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+        }
+        .eh_dashboard_company { color: rgba(255, 255, 255, 0.78); }
+    }
+
+    .eh_dashboard_select,
+    .eh_dashboard_toggle,
+    .eh_dashboard_btn,
+    .sv_dash_tema,
+    .eh_dashboard_custom_period {
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+    .eh_dashboard_select option {
+        background: #FFFFFF;
+        color: #142033;
+    }
+    .eh_dashboard_btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
+    .eh_dashboard_toggle {
+        .eh_dashboard_toggle_track::after { background: rgba(255, 255, 255, 0.85); }
+        input:checked + .eh_dashboard_toggle_track {
+            background: var(--sv-ok);
+            &::after { background: #FFFFFF; }
+        }
+    }
+
+    @media (max-width: 900px) {
+        padding: 22px 20px;
+        .eh_dashboard_title h1 { font-size: 26px; }
+    }
+}
+
+// ================================================== títulos de sección
+.eh_dashboard_root .eh_dashboard_section_header {
+    font-family: var(--eh-font);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--eh-text);
+    margin-bottom: var(--eh-4);
+    gap: 10px;
+
+    &::before {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        transform: rotate(45deg);
+        background: linear-gradient(135deg, var(--eh-accent), var(--sv-ok));
+        box-shadow: 0 0 0 4px var(--eh-accent-soft);
+    }
+    &::after {
+        background: linear-gradient(90deg, var(--eh-border-strong), transparent 80%);
+        opacity: 0.6;
+    }
+}
+
+// ============================================================= tarjetas KPI
+.eh_dashboard_root .eh_dash_kpi {
+    border-radius: var(--sv-radius);
+    padding: 20px 20px 14px;
+    min-height: 150px;
+    background:
+        radial-gradient(220px 140px at 100% 0%, color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 14%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 5%, var(--eh-surface)), var(--eh-surface) 70%);
+    box-shadow: var(--sv-card-shadow);
+    isolation: isolate;
+
+    // Barra superior en degradado con el color del estado.
+    &::before {
+        height: 3px;
+        background: linear-gradient(90deg, var(--sv-tone, var(--eh-accent)), color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 10%, transparent)) !important;
+    }
+    &:hover {
+        background:
+            radial-gradient(240px 160px at 100% 0%, color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 20%, transparent), transparent 70%),
+            linear-gradient(180deg, color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 7%, var(--eh-surface)), var(--eh-surface) 70%);
+        border-color: color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 40%, var(--eh-border));
+        box-shadow: var(--sv-card-shadow-hover);
+        transform: translateY(-3px);
+    }
+
+    .eh_dash_kpi_caption {
+        gap: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        margin-bottom: 14px;
+
+        i {
+            flex: none;
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            font-size: 14px;
+            opacity: 1;
+            color: var(--sv-tone, var(--eh-accent));
+            background: var(--sv-tone-soft, var(--eh-accent-soft));
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 22%, transparent);
+        }
+    }
+    .eh_dash_kpi_value {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+    }
+    .eh_dash_kpi_secondary {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed color-mix(in srgb, var(--eh-border) 80%, transparent);
+    }
+    .eh_dash_kpi_drill {
+        margin-top: auto;
+        padding: 5px 12px;
+        margin-left: -2px;
+        border-radius: 999px;
+        color: var(--sv-tone, var(--eh-accent));
+        font-weight: 600;
+        background: transparent;
+        transition: background-color 140ms ease, gap 140ms ease, color 140ms ease;
+
+        &:hover {
+            color: var(--sv-tone, var(--eh-accent));
+            background: var(--sv-tone-soft, var(--eh-accent-soft));
+        }
+    }
+    // Espacio para que el botón no quede pegado al texto.
+    .eh_dash_kpi_secondary + .eh_dash_kpi_drill { margin-top: 12px; }
+}
+
+// ======================================================= gráficas
+.eh_dashboard_root .eh_dashboard_panel {
+    border-radius: var(--sv-radius);
+    padding: 22px 22px 20px;
+    background:
+        radial-gradient(500px 220px at 0% 0%, color-mix(in srgb, var(--eh-accent) 8%, transparent), transparent 70%),
+        var(--eh-surface);
+    box-shadow: var(--sv-card-shadow);
+}
+
+.eh_dashboard_root .eh_dashboard_panel_head {
+    align-items: center;
+    .eh_dashboard_panel_title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+    }
+    .eh_dashboard_panel_sub {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--eh-surface-2);
+        border: 1px solid var(--eh-border);
+        font-size: 10.5px;
+    }
+}
+
+.eh_dashboard_root .eh_dashboard_chart_row {
+    margin-top: 20px;
+    > div {
+        padding: 16px;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--eh-surface-2) 70%, transparent);
+        border: 1px solid color-mix(in srgb, var(--eh-border) 70%, transparent);
+    }
+    .eh_dashboard_panel_head { margin-bottom: var(--eh-3); }
+    .eh_dashboard_panel_title { font-size: 13.5px; }
+}
+
+.eh_dashboard_root .eh_dash_spark_wrap {
+    .eh_dash_spark_line {
+        stroke-width: 2.5;
+        filter: drop-shadow(0 6px 8px var(--eh-accent-glow));
+    }
+    .eh_dash_spark_dot { stroke: var(--eh-surface); stroke-width: 2; }
+    .eh_dash_spark_legend {
+        gap: 10px;
+        .eh_dash_spark_label {
+            flex: 1 1 110px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: var(--eh-surface-2);
+            border: 1px solid color-mix(in srgb, var(--eh-border) 70%, transparent);
+            font-size: 10px;
+            strong { font-size: 14.5px; font-weight: 600; }
+        }
+    }
+}
+.eh_dashboard_root #ehSparkFillUp stop:first-child { stop-opacity: 0.42; }
+
+.eh_dashboard_root[data-eh-theme="light"] {
+    #ehSparkFillUp stop { stop-color: #2B5B8A; }
+    #ehSparkFillUp stop:first-child { stop-opacity: 0.30; }
+    #ehSparkFillFlat stop { stop-color: #7A8797; }
+    #ehSparkFillDown stop { stop-color: #C0362C; }
+}
+
+// ================================================== gráficas de barras
+.eh_dashboard_root .sv_bars {
+    --sv-bar: var(--eh-accent);
+    --sv-gutter: 46px;
+
+    &.sv_bars_tone_costos { --sv-bar: var(--eh-warn); }
+    &.sv_bars_tone_iva    { --sv-bar: var(--sv-teal); }
+
+    .sv_bars_plot {
+        position: relative;
+        margin: 10px 0 0 var(--sv-gutter);
+    }
+
+    // Líneas guía con su monto a la izquierda.
+    .sv_bars_grid {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 1px dashed color-mix(in srgb, var(--eh-border-strong) 45%, transparent);
+
+        &.is-zero { border-top: 1px solid color-mix(in srgb, var(--eh-border-strong) 80%, transparent); }
+
+        .sv_bars_grid_label {
+            position: absolute;
+            right: calc(100% + 8px);
+            top: 0;
+            transform: translateY(-50%);
+            font-family: var(--eh-mono);
+            font-size: 10px;
+            color: var(--eh-text-muted);
+            white-space: nowrap;
+        }
+    }
+
+    .sv_bars_cols {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        gap: 4px;
+    }
+
+    .sv_bars_col {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        border-radius: 8px;
+        cursor: default;
+        transition: background-color 160ms ease;
+
+        &:hover {
+            background: color-mix(in srgb, var(--sv-bar) 7%, transparent);
+            .sv_bars_bar { opacity: 1; filter: saturate(1.15); }
+            .sv_bars_tip { opacity: 1; transform: translate(-50%, 0); }
+        }
+        &:first-child .sv_bars_tip { left: 0; transform: translate(0, 4px); }
+        &:first-child:hover .sv_bars_tip { transform: none; }
+        &:last-child .sv_bars_tip { left: auto; right: 0; transform: translate(0, 4px); }
+        &:last-child:hover .sv_bars_tip { transform: none; }
+    }
+
+    .sv_bars_bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 62%;
+        max-width: 42px;
+        border-radius: 7px 7px 3px 3px;
+        background: linear-gradient(180deg, var(--sv-bar) 0%, color-mix(in srgb, var(--sv-bar) 62%, transparent) 100%);
+        opacity: 0.62;
+        transform-origin: bottom;
+        animation: sv_bar_grow 650ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        transition: opacity 160ms ease, filter 160ms ease;
+
+        &.is-neg {
+            border-radius: 3px 3px 7px 7px;
+            background: linear-gradient(0deg, var(--eh-down) 0%, color-mix(in srgb, var(--eh-down) 62%, transparent) 100%);
+            transform-origin: top;
+        }
+        &.is-empty {
+            height: 3px !important;
+            border-radius: 3px;
+            background: var(--eh-border-strong);
+            opacity: 0.45;
+        }
+    }
+
+    // Mes en curso: color pleno y brillo.
+    .sv_bars_col.is-current .sv_bars_bar:not(.is-empty) {
+        opacity: 1;
+        box-shadow: 0 8px 18px color-mix(in srgb, var(--sv-bar) 35%, transparent),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    // Valor al pasar el mouse.
+    .sv_bars_tip {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 50%;
+        z-index: 3;
+        transform: translate(-50%, 4px);
+        padding: 6px 10px;
+        border-radius: 9px;
+        background: var(--eh-text);
+        color: var(--eh-bg);
+        font-family: var(--eh-mono);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.25;
+        white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 140ms ease, transform 140ms ease;
+
+        small {
+            display: block;
+            font-family: var(--eh-font);
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+    }
+
+    .sv_bars_months {
+        display: flex;
+        gap: 4px;
+        margin: 8px 0 0 var(--sv-gutter);
+
+        span {
+            flex: 1 1 0;
+            min-width: 0;
+            text-align: center;
+            font-size: 10.5px;
+            color: var(--eh-text-muted);
+            letter-spacing: 0.02em;
+
+            &.is-current {
+                color: var(--sv-bar);
+                font-weight: 700;
+            }
+        }
+    }
+
+    .eh_dash_spark_legend { margin-top: 14px; }
+
+    @for $i from 1 through 12 {
+        .sv_bars_col:nth-child(#{$i}) .sv_bars_bar { animation-delay: #{($i - 1) * 35}ms; }
+    }
+}
+
+@keyframes sv_bar_grow {
+    from { transform: scaleY(0); }
+}
+
+// ===================================================== requiere atención
+.eh_dashboard_root .eh_dashboard_attention {
+    border-radius: var(--sv-radius);
+    padding: 20px;
+    gap: 10px;
+    box-shadow: var(--sv-card-shadow);
+    background:
+        radial-gradient(320px 180px at 100% 0%, color-mix(in srgb, var(--eh-warn) 10%, transparent), transparent 70%),
+        var(--eh-surface);
+
+    > .eh_dashboard_panel_head { margin-bottom: 6px; }
+}
+
+.eh_dashboard_root .eh_dash_attn_row {
+    --sv-tone: var(--eh-text-muted);
+    position: relative;
+    overflow: hidden;
+    padding: 12px 14px 12px 16px;
+    border-radius: 14px;
+    background: var(--eh-surface-2);
+    border: 1px solid color-mix(in srgb, var(--eh-border) 60%, transparent);
+
+    &:has(.tone-ok)     { --sv-tone: var(--eh-up); }
+    &:has(.tone-warn)   { --sv-tone: var(--eh-warn); }
+    &:has(.tone-danger) { --sv-tone: var(--eh-down); }
+    &:has(.tone-info)   { --sv-tone: var(--eh-info); }
+
+    // Franja de color a la izquierda.
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        bottom: 10px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--sv-tone, var(--eh-accent));
+        opacity: 0.85;
+    }
+    &.is-clickable:hover {
+        background: color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 6%, var(--eh-surface));
+        border-color: color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 35%, var(--eh-border));
+        box-shadow: var(--sv-card-shadow);
+        transform: translateX(2px);
+    }
+
+    .eh_dash_attn_icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 14px;
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 22%, transparent);
+    }
+    .eh_dash_attn_body .eh_dash_attn_label { font-weight: 600; }
+    .eh_dash_attn_count {
+        min-width: 36px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--sv-tone, var(--eh-accent));
+        background: color-mix(in srgb, var(--sv-tone, var(--eh-accent)) 14%, transparent);
+
+        &.is-zero {
+            color: var(--eh-text-muted);
+            background: transparent;
+        }
+    }
+}
+
+// ========================================================== accesos a reportes
+.eh_dashboard_root .sv_dash_reportes {
+    gap: 10px;
+    margin-top: 4px;
+
+    .sv_dash_reporte {
+        padding: 9px 16px;
+        border-radius: 12px;
+        background: var(--eh-surface);
+        color: var(--eh-text);
+        font-weight: 500;
+        box-shadow: var(--sv-card-shadow);
+        transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+
+        i {
+            color: var(--eh-accent);
+            margin-right: 4px;
+        }
+        &:hover {
+            gap: var(--eh-1);
+            color: var(--eh-accent);
+            border-color: var(--eh-accent);
+            box-shadow: var(--sv-card-shadow-hover);
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// ==================================================== selector Claro / Oscuro
+.eh_dashboard_root .sv_dash_tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--eh-border);
+    border-radius: 9999px;
+    background: var(--eh-surface);
+
+    .sv_dash_tema_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+        padding: 3px 12px;
+        border: 0;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--eh-text-dim);
+        font-family: var(--eh-font);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+
+        i { font-size: 12px; }
+        &:hover { color: var(--eh-text); }
+        &.is-active {
+            background: var(--eh-accent);
+            color: var(--eh-accent-contrast, #FFFFFF);
+            font-weight: 600;
+            box-shadow: 0 2px 8px var(--eh-accent-glow);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--eh-accent);
+            outline-offset: 2px;
+        }
+    }
+}
+
+// =================================================== movimiento
+@keyframes sv_dash_rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.eh_dashboard_root {
+    transition: background-color 220ms ease, color 220ms ease;
+
+    .eh_dashboard_topbar { animation: sv_dash_rise 420ms ease-out backwards; }
+    .eh_dashboard_body > .eh_dashboard_section {
+        animation: sv_dash_rise 480ms ease-out backwards;
+        &:nth-child(2) { animation-delay: 70ms; }
+        &:nth-child(3) { animation-delay: 140ms; }
+        &:nth-child(4) { animation-delay: 210ms; }
+    }
+
+    .eh_dash_kpi,
+    .eh_dashboard_panel,
+    .eh_dashboard_attention,
+    .eh_dash_attn_row {
+        transition: background 220ms ease, border-color 220ms ease,
+                    box-shadow 220ms ease, transform 160ms ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eh_dashboard_root,
+    .eh_dashboard_root .eh_dashboard_topbar,
+    .eh_dashboard_root .eh_dashboard_body > .eh_dashboard_section,
+    .eh_dashboard_root .eh_dash_kpi,
+    .eh_dashboard_root .eh_dashboard_panel,
+    .eh_dashboard_root .eh_dashboard_attention,
+    .eh_dashboard_root .eh_dash_attn_row,
+    .eh_dashboard_root .sv_dash_reporte,
+    .eh_dashboard_root .sv_dash_tema_btn,
+    .eh_dashboard_root .sv_bars_bar,
+    .eh_dashboard_root .sv_bars_tip {
+        animation: none;
+        transition: none;
+    }
+}

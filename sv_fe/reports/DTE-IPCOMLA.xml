@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="dte_report_general_dte_ipcomla" model="ir.actions.report">
+            <field name="name">DTE ipcomla </field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_fe.dte_report_dte_general_ipcomla</field>
+            <field name="report_file">sv_fe.dte_report_dte_general_ipcomla</field>
+            <field name="paperformat_id" ref="paperformat_json"/>
+            <field name="print_report_name"> (object.control)</field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
+        <template id="dte_report_dte_general_ipcomla">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sv_fe.dte_report_ipcomla" t-lang="doc.company_id.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+
+
+        <template id ='dte_report_ipcomla'>
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang" />
+                    <t t-if="not company">
+                        <t t-if="company_id">
+                            <t t-set="company" t-value="company_id" />
+                        </t>
+                        <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                            <t t-set="company" t-value="o.company_id.sudo()" />
+                        </t>
+                        <t t-else="">
+                            <t t-set="company" t-value="res_company" />
+                        </t>
+                    </t>
+                    <t t-set="json" t-value="o.get_json_pdf()"/>
+                    <!-- Emisor y logo: compañía principal (si la factura es de una sucursal, se usa su compañía raíz) -->
+                    <t t-set="emisor_company" t-value="o.company_id.sudo().root_id or o.company_id.sudo()"/>
+                    <t t-set="emisor_partner" t-value="emisor_company.partner_id"/>
+                    <t t-set="logo" t-value="o.caja_id.fe_logo or emisor_company.logo"/>
+
+                    <div>
+                        <span t-if="o.reversion_sello or (not o.sello and o.dte_test_estado == 'INVALIDADO')" style="position: absolute; top: 50%; left: 3%;
+                 font-size: 170px; font-weight: bold; color: rgba(255, 0, 0, 0.2); opacity: 0.3;
+                 width: 100%; text-align: center; z-index: -1; pointer-events: none;">
+                 
+                             INVALIDADO
+                        </span>
+                    </div>
+                    <style>
+                        .row-white {
+                            background-color: white;
+                            color: black;
+                        }
+                        .row-blue {
+                            background-color: #dae8f1;
+                            color: black;
+                        }
+                    </style>
+
+
+
+                    <div style="margin-left:800px;margin-top:20px;">
+                        <img t-if="logo" style="max-width: 200px; max-height: 100px;" t-att-src="image_data_uri(logo)"/>
+                    </div>
+
+
+                    <div style="text-align: center; margin-top: -45px;">
+                        <span>DOCUMENTO TRIBUTARIO ELECTRÓNICO</span>
+                        <br/>
+                        <span t-field="o.tipo_documento_id.fe_tipo_doc_id.name" style="color: #0d4691; font-weight: bold; font-size: 16px;" />
+
+                        <div style="margin-left:470px;width: 25%; vertical-align: top; text-align: center;items-aling:center; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 15px;">
+                            <t t-set="url" t-value="o.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+                            <img t-att-src="url+'/report/barcode/QR/%s' % o.dte_qr" t-attf-style="height:120px; width:130px;margin-right:80px;top:-10;#{'' if o.dte_qr or not o.dte_test_estado else 'visibility:hidden;'}" alt="QR Code"/>
+                        </div>
+
+                    </div>
+
+                    <div style="width: 50%; vertical-align: top; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 13px;margin-left:680px;margin-top:-70px;">
+                        <strong style="color: #0d4691;">Módelo de Facturación:  </strong>
+                        <span t-field="o.company_id.fe_modelo_facturacion_id.name"/>
+                        <br/>
+                        <strong style="color: #0d4691;">Módelo de Transmisión:  </strong>
+                        <span t-if="o.fe_transmision_id" t-field="o.fe_transmision_id.name"/>
+                        <span t-if="not o.fe_transmision_id" t-field="o.company_id.fe_transmision_id.name"/>
+                        <br/>
+                        <strong style="color: #0d4691;">Fecha y Hora de Generación:  </strong>
+                        <span t-esc="json['identificacion']['fecEmi']"/>
+                        <span t-esc="'  '"/>
+                        <span t-esc="json['identificacion']['horEmi']"/>
+                    </div>
+
+
+                    <div style="width: 50%; vertical-align: top; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 13px;margin-left:10px;margin-top:-70px;">
+                        <strong style="color: #0d4691;">Código de Generación:  </strong>
+                        <span t-field="o.uuid"/>
+                        <br/>
+                        <strong style="color: #0d4691;">Número de Control:  </strong>
+                        <span t-field="o.control"/>
+                        <br/>
+                        <strong style="color: #0d4691;">Sello de recepción:  </strong>
+                        <span t-field="o.sello"/>
+                        <span t-if="not o.sello" t-field="o.dte_test_sello"/>
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <table style="font-size:11px;width:100%;margin-left:0px;margin-right:0px; margin-top:10px;">
+
+
+
+
+                        <tr style="line-height:170%;">
+
+
+
+
+                        </tr>
+                        <tr style="line-height:200%;" t-if="not o.sello and o.dte_test_estado">
+                            <td colspan="3">
+                                <strong>DOCUMENTO DE PRUEBA - ESTADO SIMULADO: <span t-field="o.dte_test_estado"/></strong>
+                                <br/>
+                                <strong>NO FUE TRANSMITIDO A HACIENDA, NO PRODUCE EFECTOS FISCALES NI CONTABLES</strong>
+                            </td>
+                        </tr>
+                        <tr style="line-height:200%;" t-if="o.sello==False and not o.dte_test_estado">
+                            <td colspan="3">
+                                <strong>ESTE DOCUMENTO ES UNA PROFORMA, NO PRODUCE EFECTOS FISCALES NI CONTABLES</strong>
+                                <br/>
+                                <strong>CONFIRMAR SI LOS DATOS SON CORRECTOS PARA PROCEDER A LA TRANSMISION DEL DTE</strong>
+
+                            </td>
+                        </tr>
+
+
+
+
+                        <tr>
+                            <td colspan="2" style="width:50%;">
+                                <t t-if="'emisor' in json">
+                                    <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                        <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    <t t-if="(json.get('identificacion') or {}).get('tipoDte') == '07'">AGENTE DE RETENCIÓN</t><t t-else="">EMISOR</t>
+                                        </div>
+
+
+                                        <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                        <span t-esc="emisor_partner.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">NIT:  </strong>
+                                        <span t-esc="(emisor_partner.nit or '').replace('-', '')"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">NRC:  </strong>
+                                        <span t-esc="(emisor_partner.nrc or '').replace('-', '')"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Actividad Económica:  </strong>
+                                        <span t-esc="emisor_partner.fe_actividad_id.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Dirección:  </strong>
+                                        <span t-esc="emisor_partner.street"/>
+      ,                                        <span t-if="emisor_partner.fe_municipio_id" t-esc="emisor_partner.fe_municipio_id.name.title()"/>
+      ,                                        <span t-esc="emisor_partner.state_id.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                        <span t-esc="emisor_partner.phone"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                        <span t-esc="emisor_partner.email"/>
+                                    </div>
+                                </t>
+                                <t t-if="'donatario' in json">
+                                    <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                        <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    EMISOR
+                                        </div>
+>
+                                        <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                        <span t-esc="json['donatario']['nombre']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">NIT:  </strong>
+                                        <span t-esc="json['donatario']['nit']"/>
+                                        <br/>
+                                        <strong>NRC:  </strong>
+                                        <span t-esc="json['donatario']['nrc']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Actividad Económica:  </strong>
+                                        <span t-esc="json['donatario']['descActividad']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Dirección:  </strong>
+                                        <span t-esc="json['donatario']['direccion']['complemento']"/>
+      ,                                        <span t-esc="emisor_partner.fe_municipio_id.name.title()"/>
+      ,                                        <span t-field="emisor_partner.state_id.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                        <span t-esc="json['donatario']['telefono']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                        <span t-esc="json['donatario']['correo']"/>
+                                    </div>
+                                </t>
+                            </td>
+
+
+
+                            <td style="width:50%;">
+                                <t t-if="'receptor' in json">
+
+                                    <t t-if="o.tipo_documento_id.fe_tipo_doc_id.codigo!='11'">
+                                        <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                            <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    <t t-if="(json.get('identificacion') or {}).get('tipoDte') == '07'">SUJETO DE RETENCIÓN</t><t t-else="">RECEPTOR</t>
+                                            </div>
+
+                                            <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                            <span t-if="'nombre' in json['receptor']" t-esc="json['receptor']['nombre']"/>
+                                            <br/>
+                                            <strong t-if="o.partner_id.nit" style="color:#0d4691">NIT:  </strong>
+                                            <span t-if="o.partner_id.nit" t-esc="o.partner_id.nit"/>
+                                            <br/>
+                                            <!--<strong t-if="o.partner_id.dui">DUI:  </strong><span t-if="o.partner_id.dui" t-esc="o.partner_id.dui"/><br/>-->
+                                            <strong t-if="o.partner_id.nrc" style="color:#0d4691">NRC:  </strong>
+                                            <span t-if="o.partner_id.nrc" t-esc="o.partner_id.nrc"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Actividad Económica:  </strong>
+                                            <span t-if="'nombre' in json['receptor']" t-esc="json['receptor']['descActividad']"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Dirección:  </strong>
+                                            <span t-if="'direccion' in json['receptor'] and json['receptor']['direccion'] and 'complemento' in json['receptor']['direccion']" t-esc="json['receptor']['direccion']['complemento']"/>
+      ,                                            <span t-if="o.partner_id.fe_municipio_id" t-esc="o.partner_id.fe_municipio_id.name.title()"/>
+      ,                                            <span t-field="o.partner_id.state_id.name"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                            <span t-if="'telefono' in json['receptor']" t-esc="json['receptor']['telefono']"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                            <span t-if="'correo' in json['receptor']" t-esc="json['receptor']['correo']"/>
+                                        </div>
+                                    </t>
+                                    <t t-if="o.tipo_documento_id.fe_tipo_doc_id.codigo=='11'">
+                                        <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                            <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    RECEPTOR
+                                            </div>
+                                            <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                            <span t-if="'nombre' in json['receptor']" t-esc="json['receptor']['nombre']"/>
+                                            <br/>
+                                            <strong >
+                                                <span t-if="o.partner_id.documento_pais_id" t-esc="o.partner_id.documento_pais_id.name"/>
+                                                <span t-if="o.partner_id.documento_pais_id==false" t-esc="'DOC ID'"/>
+      :</strong>
+                                            <span t-esc="o.partner_id.vat"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Dirección:  </strong>
+                                            <span t-esc="json['receptor']['complemento']"/>
+      ,                                            <span t-field="o.partner_id.country_id.name"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                            <span t-if="'telefono' in json['receptor']" t-esc="json['receptor']['telefono']"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                            <span t-if="'correo' in json['receptor']" t-esc="json['receptor']['correo']"/>
+                                            <br/>
+                                            <strong style="color:#0d4691">Incoterm:  </strong>
+                                            <span t-if="o.invoice_incoterm_id.fe_incoterm_id" t-esc="o.invoice_incoterm_id.fe_incoterm_id.name"/>
+                                        </div>
+                                    </t>
+                                </t>
+                                <t t-if="'sujetoExcluido' in json">
+                                    <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                        <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    RECEPTOR
+                                        </div>
+                                        <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                        <span t-if="'nombre' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['nombre']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">NIT:  </strong>
+                                        <span t-if="'numDocumento' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['numDocumento']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Actividad Económica:  </strong>
+                                        <span t-if="'nombre' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['descActividad']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Dirección:  </strong>
+                                        <span t-if="'direccion' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['direccion']['complemento']"/>
+      ,                                        <span t-if="o.partner_id.fe_municipio_id" t-esc="o.partner_id.fe_municipio_id.name.title()"/>
+      ,                                        <span t-field="o.partner_id.state_id.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                        <span t-if="'telefono' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['telefono']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                        <span t-if="'correo' in json['sujetoExcluido']" t-esc="json['sujetoExcluido']['correo']"/>
+                                    </div>
+                                </t>
+                                <t t-if="'donante' in json">
+                                    <div style="border:2px solid #0d4691;line-height:15px;line-height:200%;height:220px;border-radius: 20px;padding:15px;" class="container">
+                                        <div style="background-color:#0d4691; color:white; border-radius: 20px; padding:8px 15px; display: block; font-weight: bold; margin: 0 auto 10px auto; width: 70%; text-align: center;">
+    RECEPTOR
+                                        </div>
+                                        <strong style="color:#0d4691">Nombre o razón social:  </strong>
+                                        <span t-if="'nombre' in json['donante']" t-esc="json['donante']['nombre']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">NIT:  </strong>
+                                        <span t-if="'numDocumento' in json['donante']" t-esc="json['donante']['numDocumento']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Actividad Económica:  </strong>
+                                        <span t-if="'nombre' in json['donante']" t-esc="json['sujetoExcluido']['descActividad']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Dirección:  </strong>
+                                        <span t-if="'direccion' in json['donante']" t-esc="json['donante']['direccion']['complemento']"/>
+      ,                                        <span t-if="o.partner_id.fe_municipio_id" t-esc="o.partner_id.fe_municipio_id.name.title()"/>
+      ,                                        <span t-field="o.partner_id.state_id.name"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Número Teléfono:  </strong>
+                                        <span t-if="'telefono' in json['donante']" t-esc="json['donante']['telefono']"/>
+                                        <br/>
+                                        <strong style="color:#0d4691">Correo Electrónico:  </strong>
+                                        <span t-if="'correo' in json['donante']" t-esc="json['donante']['correo']"/>
+                                    </div>
+                                </t>
+                            </td>
+                        </tr>
+
+                    </table>
+
+
+                    <div t-if="o.doc_relacionado" style="
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px 25px;
+    border: 2px solid #0d4691;
+    border-radius: 20px;
+    color: #0d4691;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+    box-sizing: border-box;
+    text-align: center;
+        margin-bottom: 20px;
+
+">
+                        <div style="font-weight: bold; margin-bottom: 15px;">
+        Documento aplicado sobre el siguiente documento:
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; color: #0d4691; margin: 0 auto; text-align: center;">
+                            <tr>
+                                <td style="width: 50%; padding: 5px 10px; vertical-align: top;">
+                                    <strong>Código de generación:</strong>
+                                    <br/>
+                                    <t t-esc="o.doc_relacionado.uuid"/>
+                                </td>
+                                <td style="width: 50%; padding: 5px 10px; vertical-align: top;">
+                                    <strong>Control:</strong>
+                                    <br/>
+                                    <t t-esc="o.doc_relacionado.control"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+
+                    <!-- Comprobante de retención (07): detalle propio en reports/dte_retencion.xml -->
+                    <t t-set="es_cr" t-value="(json.get('identificacion') or {}).get('tipoDte') == '07'"/>
+                    <t t-if="es_cr" t-call="sv_fe.dte_cr_cuerpo"/>
+                    <div t-if="not es_cr" style="width: 100%; height: 67%; border: 3px solid #0d4691; color: #0d4691; font-weight: bold; padding: 20px; box-sizing: border-box; border-radius: 20px;">
+                        <!--Variables para totalizar-->
+                        <t t-set="sumas" t-value="0"/>
+                        <t t-set="ns" t-value="0"/>
+                        <t t-set="exento" t-value="0"/>
+                        <t t-set="retenido" t-value="0"/>
+                        <t t-set="percibido" t-value="0"/>
+                        <t t-set="iva" t-value="0"/>
+                        <t t-set="subtotal" t-value="0"/>
+                        <t t-set="total_op" t-value="0"/>
+                        <t t-set="val" t-value="0"/>
+                        <t t-set="isr" t-value="0"/>
+                        <!--Lineas de factura-->
+
+                        <div style="text-align:center; font-size:15px; width:100%;">
+                            <div class="col-12">
+                                <table style="width: 101%; font-size: 15px; border-collapse: separate; border-spacing: 0;">
+                                    <thead>
+                                        <tr style="background-color: #fff; text-align: center; color: #0d4691;">
+                                            <th style="padding: 5px; border: 2px solid #0d4691; border-top-left-radius: 20px; border-bottom-left-radius: 20px;">No.</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">CÓDIGO</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">CANTIDAD</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">UNIDAD</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">DESCRIPCIÓN</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">PRECIO UNITARIO</th>
+                                            <th style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">DESCUENTO</th>
+                                            <th t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">VENTAS NO SUJETAS</th>
+                                            <th t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="padding: 8px; border-top: 2px solid #0d4691; border-bottom: 2px solid #0d4691;">VENTAS EXENTAS</th>
+                                            <th t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="padding: 8px; border: 2px solid #0d4691; border-top-right-radius: 20px; border-bottom-right-radius: 20px;">VENTAS GRAVADAS</th>
+                                            <th t-if="o.move_type=='in_invoice'" style="padding: 8px; border: 2px solid #0d4691; border-top-right-radius: 20px; border-bottom-right-radius: 20px;">COMPRAS</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <t t-set="i" t-value="0"/>
+                                        <t t-foreach="json['cuerpoDocumento']" t-as="l">
+                                            <tr t-att-class="i % 2 == 0 and 'row-white' or 'row-blue'">
+                                                <td style="text-align: center;">
+                                                    <span t-esc="i + 1"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span t-esc="l['codigo']"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span t-esc="int(l['cantidad'])"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span t-esc="o.env['sv_fe.unidad'].search([('codigo','=',l['uniMedida'])],limit=1).name"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span t-esc="l['descripcion']"/>
+                                                </td>
+                                                <td style="text-align: center;">$                                                    <span t-esc="'%.2f'%l['precioUni']"/>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span t-esc="l['montoDescu']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="text-align: center;">
+                                                    <span t-if="'ventaNoSuj' in l" t-esc="l['ventaNoSuj']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="text-align: center;">
+                                                    <span t-if="'ventaExenta' in l" t-esc="l['ventaExenta']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'" style="text-align: center;">
+                                                    <span t-if="'ventaGravada' in l" t-esc="l['ventaGravada']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td t-if="o.move_type=='in_invoice'" style="text-align: center;">
+                                                    <span t-if="'compra' in l" t-esc="l['compra']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="i" t-value="i + 1"/>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+                        <!--Totales-->
+                        <br/>
+
+                        <table style="font-size:15px; width:100%;">
+                            <tr>
+                                <!-- Columna izquierda: Información general -->
+
+                                <td style="width:60%; vertical-align: top; font-size:15px;">
+                                    <br/>
+                                    <br/>
+
+                                    <strong>Valor en letras:  </strong>
+                                    <span t-esc="json['resumen']['totalLetras']"/>
+                                    <br/>
+                                    <t t-if="o.tipo_documento_id.fe_tipo_doc_id.codigo!='04'">
+                                        <strong>Condición de la operación:  </strong>
+                                        <span t-if="o.invoice_payment_term_id.id==1">Contado</span>
+                                        <span t-if="o.invoice_payment_term_id.id!=1">Crédito</span>
+                                        <br/>
+                                    </t>
+                                    <strong>Observaciones:  </strong>
+                                    <t t-if="'extension' in json and json['extension']">
+                                        <span t-if="'observaciones' in json['extension']" t-esc="json['extension']['observaciones']"/>
+                                        <br/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.tipo_documento_id.fe_tipo_doc_id.codigo=='11'">
+                                        <strong>TRANSPORTE:  </strong>
+                                        <span t-if="o.sv_fe_transporte_id" t-esc="o.sv_fe_transporte_id.name"/>
+                                        <br/>
+                                    </t>
+                                </td>
+
+                                <!-- Columna derecha: Resumen para ventas -->
+                                <td style="width:40%; padding:10px;" t-if="o.move_type=='out_invoice' or o.move_type=='out_refund'">
+                                    <table style="font-size:15px; width:100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td colspan="2" style="text-align: center; font-weight: bold; color:#0d4691;">Resumen</td>
+                                        </tr>
+
+                                        <!-- Resumen de ventas en orden fijo; todos los renglones se muestran (0.00 si no hay valor).
+                                             Factura (01): el IVA va incluido en las gravadas (totalIva), así que el SubTotal = Suma.
+                                             CCF y demás: el IVA va en tributos (código 20) y SubTotal = Suma + IVA.
+                                             ivaPerci/ivaRete (Normativa 2.0) o ivaPerci1/ivaRete1 (anterior). -->
+                                        <t t-set="res" t-value="json.get('resumen') or {}"/>
+                                        <t t-set="iva_tributos" t-value="sum((t.get('valor') or 0.0) for t in (res.get('tributos') or []) if isinstance(t, dict) and t.get('codigo') == '20')"/>
+                                        <t t-set="iva_incluido" t-value="not iva_tributos and bool(res.get('totalIva'))"/>
+                                        <t t-set="r_iva" t-value="iva_tributos or res.get('totalIva') or 0.0"/>
+                                        <t t-set="r_suma" t-value="(res.get('totalGravada') or 0.0) - (res.get('descuGravada') or 0.0)"/>
+                                        <t t-set="r_subtotal" t-value="r_suma if iva_incluido else r_suma + r_iva"/>
+                                        <t t-set="r_nosuj" t-value="(res.get('totalNoSuj') or 0.0) - (res.get('descuNoSuj') or 0.0)"/>
+                                        <t t-set="r_exenta" t-value="(res.get('totalExenta') or 0.0) - (res.get('descuExenta') or 0.0)"/>
+                                        <t t-set="r_monto" t-value="res.get('montoTotalOperacion') if res.get('montoTotalOperacion') is not None else r_subtotal + r_nosuj + r_exenta"/>
+                                        <t t-set="filas_resumen" t-value="[
+                                            ('Suma Total de Operaciones', r_suma),
+                                            ('IVA', r_iva),
+                                            ('SubTotal', r_subtotal),
+                                            ('IVA Percibido', res.get('ivaPerci1') or res.get('ivaPerci') or 0.0),
+                                            ('IVA Retenido', res.get('ivaRete1') or res.get('ivaRete') or 0.0),
+                                            ('ISR', res.get('reteRenta') or 0.0),
+                                            ('Ventas No Sujetas', r_nosuj),
+                                            ('Ventas Exentas', r_exenta),
+                                            ('Monto Total de la Operación', r_monto or 0.0),
+                                            ('Total de Otros Montos No Afectos', res.get('totalNoGravado') or 0.0),
+                                            ('Total a Pagar', res.get('totalPagar') or 0.0),
+                                        ]"/>
+                                        <tr t-foreach="filas_resumen" t-as="fila">
+                                            <td><span t-esc="fila[0]"/></td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="abs(fila[1]) if round(fila[1], 2) == 0 else fila[1]" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+
+                                <td style="width:40%; padding:10px;" t-if="o.move_type=='in_invoice'">
+                                    <table style="font-size:15px; width:100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td colspan="2" style="text-align: center; font-weight: bold; color:#0d4691;">Resumen</td>
+                                        </tr>
+
+                                        <tr t-if="'totalCompra' in json['resumen']">
+                                            <td>Total Compras</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['totalCompra']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'descu' in json['resumen']">
+                                            <td>Descuento</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['descu']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'totalDescu' in json['resumen']">
+                                            <td>Total Descuento</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['totalDescu']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'subTotal' in json['resumen']">
+                                            <td>Sub-Total</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['subTotal']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'ivaRete1' in json['resumen']">
+                                            <td>IVA Retenido</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['ivaRete1']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'reteRenta' in json['resumen']">
+                                            <td>Retención Renta</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['reteRenta']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr t-if="'totalPagar' in json['resumen']">
+                                            <td>Total a pagar</td>
+                                            <td style="text-align: right;">
+                                                <span t-esc="json['resumen']['totalPagar']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+
+
+                            </tr>
+                        </table>
+
+
+                        <div class="row">
+                            <div class="col-12 container" style="line-height: 200%; height: 100px; border-radius: 10px; padding: 15px;">
+                                <table style="width: 100%; font-size: 12px;">
+                                    <tr>
+                                        <td style="width: 70%;">
+                                            <strong>Responsable por parte del emisor: </strong>
+                                            <span t-if="'motivo' in json" t-esc="json['motivo']['nombreResponsable']"/>
+                                            <br/>
+                                            <strong>Responsable por parte del receptor: </strong>
+                                            <span t-if="'motivo' in json" t-esc="json['motivo']['nombreSolicita']"/>
+                                        </td>
+                                        <td style="width: 30%;">
+                                            <strong>No. Documento: </strong>
+                                            <span t-if="'motivo' in json" t-esc="json['motivo']['numDocResponsable']"/>
+                                            <br/>
+                                            <strong>No. Documento: </strong>
+                                            <span t-if="'motivo' in json" t-esc="json['motivo']['numDocSolicita']"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h5>Comentarios</h5>
+                            <span t-field="o.narration" options="{'widget': 'html'}"/>
+                        </div>
+
+
+                    </div>
+
+
+                    <footer>
+                        <div style="text-align:center; margin-top:5px;">
+                            <t t-set="url" t-value="res_company.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+                            <img t-att-src="url+'/sv_fe/static/src/img/footer.jpg'" style="height:50px;" alt="Logo Pie"/>
+                        </div>
+                    </footer>
+                </t>
+            </t>
+
+        </template>
+
+    </data>
+
+</odoo>

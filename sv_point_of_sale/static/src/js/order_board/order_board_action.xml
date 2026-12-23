@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sv_point_of_sale.OrderBoardAction">
+        <div class="sv-board">
+            <header class="sv-board-header">
+                <div class="sv-board-brand">
+                    <span class="sv-board-brand-icon"><t t-esc="brandInitials"/></span>
+                    <h1><t t-esc="boardTitle"/></h1>
+                </div>
+                <div class="sv-board-header-right">
+                    <span class="sv-board-clock"><t t-esc="clockLabel"/></span>
+                </div>
+            </header>
+
+            <div class="sv-board-body">
+                <section class="sv-board-column sv-board-column--preparing">
+                    <h2><t t-esc="preparingTitle"/></h2>
+                    <div t-if="!state.loading and preparingOrders.length === 0" class="sv-board-empty">
+                        No hay pedidos en preparación
+                    </div>
+                    <div class="sv-board-tickets">
+                        <t t-foreach="preparingOrders" t-as="order" t-key="order.order_ref">
+                            <div class="sv-board-ticket sv-board-ticket--preparing">
+                                <span class="sv-board-ticket-num">#<t t-esc="shortRef(order.order_ref)"/></span>
+                                <span t-if="settings.show_full_ref" class="sv-board-ticket-ref"><t t-esc="order.order_ref"/></span>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <section class="sv-board-column sv-board-column--ready">
+                    <h2><t t-esc="readyTitle"/></h2>
+                    <div t-if="!state.loading and readyOrders.length === 0" class="sv-board-empty">
+                        Todavía no hay pedidos listos
+                    </div>
+                    <div class="sv-board-tickets">
+                        <t t-foreach="readyOrders" t-as="order" t-key="order.order_ref">
+                            <div class="sv-board-ticket sv-board-ticket--ready">
+                                <span class="sv-board-ticket-num">#<t t-esc="shortRef(order.order_ref)"/></span>
+                                <span t-if="settings.show_full_ref" class="sv-board-ticket-ref"><t t-esc="order.order_ref"/></span>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

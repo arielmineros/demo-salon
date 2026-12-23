@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//div[@class='d-flex gap-1']/button[contains(@class, 'print') and contains(., 'Print Full Receipt')]" position="after">
+            <button class="button btn btn-info btn-lg w-100 py-3 d-flex align-items-center justify-content-center print-dte-button" t-on-click="onClickPrintDte">
+                <span>DTE Ticket</span>
+            </button>
+            <!-- <button class="button btn btn-info btn-lg w-100 py-3 d-flex align-items-center justify-content-center print-dte-button" t-on-click="downloadFactura">           
+                <span>Descargar DTE</span>
+            </button> -->
+            <!-- Añade esto en tu archivo XML donde defines los botones del POS -->
+            
+        </xpath>
+    </t>
+</templates>

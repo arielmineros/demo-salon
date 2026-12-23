@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         WIZARD — Formulario de parámetros
+    ═══════════════════════════════════════════════════════════════════════ -->
+    <record id="view_sv_valorizacion_form" model="ir.ui.view">
+      <field name="name">sv.valorizacion.form</field>
+      <field name="model">sv.valorizacion</field>
+      <field name="arch" type="xml">
+        <form string="Valorización de Inventario por Bodega">
+          <sheet>
+            <div class="oe_title">
+              <h2>Valorización de Inventario</h2>
+            </div>
+
+            <group>
+              <group string="Parámetros">
+                <field name="company_id"/>
+                <field name="fecha"/>
+              </group>
+              <group string="Filtros">
+                <field name="todas_ubicaciones" widget="boolean_toggle"/>
+                <field name="location_ids" widget="many2many_tags"
+                       invisible="todas_ubicaciones"
+                       options="{'no_create': True}"/>
+                <field name="solo_con_stock" widget="boolean_toggle"/>
+              </group>
+            </group>
+          </sheet>
+          <footer>
+            <button name="action_print_pdf" type="object"
+                    string="Descargar PDF" class="oe_highlight"/>
+            <button name="action_export_excel" type="object"
+                    string="Descargar Excel" class="oe_highlight"/>
+            <button string="Cancelar" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+    <!-- Acción para abrir el wizard -->
+    <record id="action_sv_valorizacion_wizard" model="ir.actions.act_window">
+      <field name="name">Valorización por Bodega</field>
+      <field name="res_model">sv.valorizacion</field>
+      <field name="view_mode">form</field>
+      <field name="target">new</field>
+    </record>
+
+    <!-- Ítem de menú (dentro de Inventario > Reportes) -->
+    <menuitem id="menu_sv_valorizacion"
+              name="Valorización por Bodega"
+              parent="stock.menu_warehouse_report"
+              action="action_sv_valorizacion_wizard"
+              sequence="91"/>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         REPORTE PDF QWeb
+    ═══════════════════════════════════════════════════════════════════════ -->
+    <record id="action_report_valorizacion" model="ir.actions.report">
+      <field name="name">Valorización de Inventario</field>
+      <field name="model">sv.valorizacion</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">sv_kardex.report_valorizacion_main</field>
+      <field name="report_file">sv_kardex.report_valorizacion_main</field>
+    </record>
+
+    <template id="report_valorizacion_main">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <t t-set="_gdata"    t-value="o.get_valorizacion_grouped()"/>
+          <t t-set="groups"    t-value="_gdata[0]"/>
+          <t t-set="gt"        t-value="_gdata[1]"/>
+          <div class="article" style="font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9px;">
+
+            <!-- ── Encabezado ── -->
+            <div style="margin-bottom: 14px;">
+              <div class="row">
+                <div class="col-3">
+                  <img t-if="o.company_id.logo"
+                       t-att-src="image_data_uri(o.company_id.logo)"
+                       style="max-height: 55px;"/>
+                </div>
+                <div class="col-6 text-center" style="color: #3e8762;">
+                  <div style="font-size: 14px; font-weight: bold;">
+                    <span t-esc="o.company_id.name"/>
+                  </div>
+                  <div style="font-size: 11px; font-weight: bold; margin-top: 4px;">
+                    VALORIZACIÓN DE INVENTARIO POR BODEGA
+                  </div>
+                  <div style="font-size: 8px; color: #555; margin-top: 2px;">
+                    Al cierre de:
+                    <strong><span t-esc="o.fecha" t-options='{"widget": "date"}'/></strong>
+                  </div>
+                </div>
+                <div class="col-3 text-right" style="font-size: 8px; color: #3e8762;">
+                  <strong>NIT:</strong>
+                  <span t-esc="o.company_id.partner_id.nit or ''"/><br/>
+                  <strong>NRC:</strong>
+                  <span t-esc="o.company_id.partner_id.nrc or ''"/><br/>
+                  <t t-if="not o.todas_ubicaciones and o.location_ids">
+                    <strong>Bodegas:</strong><br/>
+                    <span style="color: #555;"
+                          t-esc="', '.join(o.location_ids.mapped('name'))"/>
+                  </t>
+                  <t t-else="">
+                    <span style="color: #555;">Todas las bodegas</span>
+                  </t>
+                </div>
+              </div>
+              <div style="border-bottom: 2px solid #3e8762; margin-top: 8px;"/>
+            </div>
+
+            <!-- ── Tabla por bodega ── -->
+            <t t-foreach="groups" t-as="grp">
+
+              <!-- Título de bodega -->
+              <div style="background-color: #2d6347; color: #fff; font-weight: bold;
+                          font-size: 10px; padding: 6px 8px; margin-top: 14px;
+                          border-left: 5px solid #1a3d2b; letter-spacing: 0.5px;
+                          text-transform: uppercase;">
+                &#x25A0; <span t-esc="grp['bodega']"/>
+              </div>
+
+              <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; margin-bottom: 2px;">
+                <thead>
+                  <tr style="background-color: #d0e8da; color: #1a3d2b;
+                              font-weight: bold; border-bottom: 2px solid #2d6347;">
+                    <th style="padding: 3px 5px; text-align: left;  width: 8%;">Ref.</th>
+                    <th style="padding: 3px 5px; text-align: left;  width: 38%;">Producto</th>
+                    <th style="padding: 3px 5px; text-align: left;  width: 6%;">U.M.</th>
+                    <th style="padding: 3px 5px; text-align: right; width: 12%;">Cantidad</th>
+                    <th style="padding: 3px 5px; text-align: right; width: 14%;">Costo Unit.</th>
+                    <th style="padding: 3px 5px; text-align: right; width: 16%;">Valor Total ($)</th>
+                    <th style="padding: 3px 5px; text-align: right; width: 6%;">% Bodega</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="grp['rows']" t-as="row">
+                    <tr t-attf-style="border-bottom: 1px solid #e0e0e0;
+                        background-color: {{ '#f0f7f3' if row_odd else '#fff' }};">
+                      <td style="padding: 3px 5px;">
+                        <span t-esc="row['ref']"/>
+                      </td>
+                      <td style="padding: 3px 5px;">
+                        <span t-esc="row['product_name']"/>
+                      </td>
+                      <td style="padding: 3px 5px;">
+                        <span t-esc="row['uom_name']"/>
+                      </td>
+                      <td style="padding: 3px 5px; text-align: right;">
+                        <span t-esc="'%.4f' % row['qty']"/>
+                      </td>
+                      <td style="padding: 3px 5px; text-align: right;">
+                        <span t-esc="'$%.4f' % row['unit_cost']"/>
+                      </td>
+                      <td style="padding: 3px 5px; text-align: right; font-weight: bold;">
+                        <span t-esc="'$%.2f' % row['total_val']"/>
+                      </td>
+                      <td style="padding: 3px 5px; text-align: right; color: #555;">
+                        <t t-if="grp['subtotal_val'] != 0">
+                          <span t-esc="'%.1f' % (row['total_val'] / grp['subtotal_val'] * 100) + '%'"/>
+                        </t>
+                      </td>
+                    </tr>
+                  </t>
+                  <!-- Subtotal bodega -->
+                  <tr style="background-color: #5a9e7a; color: #fff; font-weight: bold;
+                              border-top: 2px solid #2d6347; font-size: 8.5px;">
+                    <td colspan="3" style="padding: 4px 5px;">
+                      SUBTOTAL — <span t-esc="grp['bodega']"/>
+                    </td>
+                    <td style="padding: 4px 5px; text-align: right;">
+                      <span t-esc="'%.4f' % grp['subtotal_qty']"/>
+                    </td>
+                    <td style="padding: 4px 5px;"/>
+                    <td style="padding: 4px 5px; text-align: right;">
+                      <span t-esc="'$%.2f' % grp['subtotal_val']"/>
+                    </td>
+                    <td style="padding: 4px 5px; text-align: right;">
+                      <t t-if="grp['subtotal_val'] > 0">
+                        <span t-esc="'%.1f' % (grp['subtotal_val'] / gt['val_base'] * 100) + '%'"/>
+                      </t>
+                      <t t-else="">
+                        <span style="color:#aaa;">—</span>
+                      </t>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </t>
+
+            <!-- ── TOTAL GENERAL ── -->
+            <div style="margin-top: 20px; border-top: 3px solid #1a3d2b; padding-top: 0;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                <tr style="background-color: #1a3d2b; color: #fff; font-weight: bold;">
+                  <td style="padding: 7px 8px; width: 52%;">&#x25CF; TOTAL GENERAL DE INVENTARIO</td>
+                  <td style="padding: 7px 8px; text-align: right; width: 12%;">
+                    <span t-esc="'%.4f' % gt['qty']"/>
+                  </td>
+                  <td style="padding: 7px 8px; width: 14%;"/>
+                  <td style="padding: 7px 8px; text-align: right; width: 16%; font-size: 11px;">
+                    <span t-esc="'$%.2f' % gt['val']"/>
+                  </td>
+                  <td style="padding: 7px 8px; text-align: right; width: 6%;">100%</td>
+                </tr>
+              </table>
+            </div>
+
+          </div>
+        </t>
+      </t>
+    </template>
+
+  </data>
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- Reporte: vacaciones, permisos e incapacidades -->
+    <record id="sv_ausencias_reporte_list" model="ir.ui.view">
+        <field name="name">hr.leave.reporte.list</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Vacaciones, permisos e incapacidades" create="0" edit="0" delete="0">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="sv_categoria"/>
+                <field name="holiday_status_id"/>
+                <field name="request_date_from" string="Desde"/>
+                <field name="request_date_to" string="Hasta"/>
+                <field name="number_of_days" string="Días" sum="Total días"/>
+                <field name="state" widget="badge" decoration-success="state == 'validate'" decoration-warning="state in ('confirm', 'validate1')" decoration-danger="state == 'refuse'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_ausencias_reporte_pivot" model="ir.ui.view">
+        <field name="name">hr.leave.reporte.pivot</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <pivot string="Vacaciones, permisos e incapacidades" sample="1">
+                <field name="employee_id" type="row"/>
+                <field name="sv_categoria" type="col"/>
+                <field name="number_of_days" type="measure" string="Días"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sv_ausencias_reporte_graph" model="ir.ui.view">
+        <field name="name">hr.leave.reporte.graph</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <graph string="Vacaciones, permisos e incapacidades" type="bar" stacked="1" sample="1">
+                <field name="employee_id"/>
+                <field name="sv_categoria"/>
+                <field name="number_of_days" type="measure" string="Días"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sv_ausencias_reporte_search" model="ir.ui.view">
+        <field name="name">hr.leave.reporte.search</field>
+        <field name="model">hr.leave</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Vacaciones, permisos e incapacidades">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="holiday_status_id"/>
+                <filter name="faltas" string="Faltas" domain="[('sv_categoria', '=', 'falta')]"/>
+                <filter name="vacaciones" string="Vacaciones" domain="[('sv_categoria', '=', 'vacacion')]"/>
+                <filter name="permisos" string="Permisos" domain="[('sv_categoria', '=', 'permiso')]"/>
+                <filter name="incapacidades" string="Incapacidades" domain="[('sv_categoria', '=', 'incapacidad')]"/>
+                <separator/>
+                <filter name="aprobadas" string="Aprobadas" domain="[('state', '=', 'validate')]"/>
+                <filter name="pendientes" string="Pendientes de aprobar" domain="[('state', 'in', ('confirm', 'validate1'))]"/>
+                <separator/>
+                <filter name="periodo" string="Periodo" date="request_date_from"/>
+                <group>
+                    <filter name="group_empleado" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_categoria" string="Categoría" context="{'group_by': 'sv_categoria'}"/>
+                    <filter name="group_tipo" string="Tipo de ausencia" context="{'group_by': 'holiday_status_id'}"/>
+                    <filter name="group_mes" string="Mes" context="{'group_by': 'request_date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_ausencias_reporte_action" model="ir.actions.act_window">
+        <field name="name">Vacaciones, permisos e incapacidades</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="sv_ausencias_reporte_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('sv_ausencias_reporte_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('sv_ausencias_reporte_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('sv_ausencias_reporte_graph')})]"/>
+        <field name="context">{'search_default_aprobadas': 1, 'search_default_group_empleado': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay ausencias con esos filtros.</p>
+        </field>
+    </record>
+
+    <menuitem id="sv_menu_ausencias_reporte" name="Vacaciones, permisos e incapacidades"
+              parent="hr_holidays.menu_hr_holidays_report" action="sv_ausencias_reporte_action" sequence="1"/>
+
+    <!-- PDF: seleccionar ausencias en la lista → Imprimir -->
+    <record id="sv_action_report_ausencias_empleado" model="ir.actions.report">
+        <field name="name">Reporte de ausencias por empleado</field>
+        <field name="model">hr.leave</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_ausencias_empleado</field>
+        <field name="report_file">sv_rrhh.report_ausencias_empleado</field>
+        <field name="binding_model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_ausencias_empleado">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h3>Vacaciones, permisos e incapacidades</h3>
+                    <p t-if="nominas">Nóminas: <t t-esc="', '.join(nominas)"/></p>
+                    <p t-if="desde">
+                        Periodo: <span t-esc="desde" t-options="{'widget': 'date'}"/> al <span t-esc="hasta" t-options="{'widget': 'date'}"/>
+                    </p>
+                    <t t-foreach="empleados" t-as="bloque">
+                        <h5 class="mt-4"><t t-esc="bloque['empleado'].name"/>
+                            <small class="text-muted" t-if="bloque['empleado'].department_id"> · <t t-esc="bloque['empleado'].department_id.name"/></small>
+                        </h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Tipo</th>
+                                    <th>Desde</th>
+                                    <th>Hasta</th>
+                                    <th class="text-end">Días</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="bloque['ausencias']" t-as="a">
+                                    <td><t t-esc="etiquetas.get(a.sv_categoria, 'Otras')"/></td>
+                                    <td><t t-esc="a.holiday_status_id.name"/></td>
+                                    <td><span t-field="a.request_date_from"/></td>
+                                    <td><span t-field="a.request_date_to"/></td>
+                                    <td class="text-end"><t t-esc="'%g' % a.number_of_days"/></td>
+                                    <td><span t-field="a.state"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr t-foreach="bloque['totales']" t-as="total">
+                                    <td colspan="4" class="text-end"><strong>Total <t t-esc="total[0]"/></strong></td>
+                                    <td class="text-end"><strong><t t-esc="'%g' % total[1]"/></strong></td>
+                                    <td/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Punto 5: empleados sin aprobador de ausencias -->
+    <record id="sv_employee_filter_sin_aprobador" model="ir.ui.view">
+        <field name="name">hr.employee.search.sin.aprobador</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="sin_aprobador_ausencias" string="Sin aprobador de ausencias" domain="[('leave_manager_id', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

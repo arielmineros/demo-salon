@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="svfe_validacion_1" model="sv_fe.validacion">
+            <field name="name">Error en la Información del Documento Tributario Electrónico a invalidar.</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_validacion_2" model="sv_fe.validacion">
+            <field name="name">Rescindir de la operación realizada.</field>
+            <field name="codigo">2</field>
+        </record>
+        <record id="svfe_validacion_3" model="sv_fe.validacion">
+            <field name="name">Otro</field>
+            <field name="codigo">3</field>
+        </record>
+    </data>
+</odoo>

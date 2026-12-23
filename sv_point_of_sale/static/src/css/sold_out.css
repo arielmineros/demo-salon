@@ -1,0 +1,38 @@
+/* Tarjeta de producto agotado: velo blanco con etiqueta roja. */
+.sv-sold-out-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sv-sold-out-label {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transform: rotate(-8deg);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Opción del popup por pasos que no se puede preparar. */
+.sv-drink-option--sold-out {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sv-drink-option-soldout {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_generacion_1" model="sv_fe.generacion">
+            <field name="name">Físico</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_generacion_2" model="sv_fe.generacion">
+            <field name="name">Electrónico</field>
+            <field name="codigo">2</field>
+        </record>
+    </data>
+</odoo>

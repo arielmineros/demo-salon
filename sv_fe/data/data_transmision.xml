@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_transmision_1" model="sv_fe.transmision">
+            <field name="name">Transmisión normal</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_transmision_2" model="sv_fe.transmision">
+            <field name="name">Transmisión por contingencia</field>
+            <field name="codigo">2</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="docfiscal_move_form_fields" model="ir.ui.view">
+        <field name="name">docfiscal_remplazar_documento_id_1</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='poliza']" position="after">
+                <!-- <field name="tipo_ingresodte"
+                    modifiers="{
+                       'invisible': [['move_type', 'not in', ['out_invoice']]],
+                       'required': [['move_type', 'in', ['in_invoice']]]
+                   }" /> -->
+            <field name="tipo_operaciondte_compras"
+                invisible="move_type != 'in_invoice'"
+                required="move_type == 'in_invoice'"/>
+            <field name="tipo_ingresodte" 
+                invisible="move_type not in ('out_invoice', 'out_refund')" 
+                required="move_type in ('out_invoice', 'out_refund')"/>
+
+            <field name="tipo_operaciondte" 
+                invisible="move_type not in ('out_invoice', 'out_refund')" 
+                required="move_type in ('out_invoice', 'out_refund')"/>
+
+            <field name="clasificacion"
+                invisible="move_type != 'in_invoice'"
+                required="move_type == 'in_invoice'"/>
+
+            <field name="tipo_costo_gasto"
+                invisible="move_type != 'in_invoice'"
+                required="move_type == 'in_invoice'"/>
+
+            <field name="sector"
+                invisible="move_type != 'in_invoice'"
+                required="move_type == 'in_invoice'"/>
+            </xpath>
+        </field>
+
+    </record>
+
+    <record id="retencion_move_form" model="ir.ui.view">
+        <field name="name">retencion_move_form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='facturar_empresa']" position="after">
+                <field name="incluye_retencion" widget="boolean_toggle"/>
+                <field name="es_factura_devolucion" widget="boolean_toggle" />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Comprobante de retencion" invisible="incluye_retencion == False">
+                    <group>
+                        <field name="fecha_retencion" />
+                        <field name="sello_retencion" />
+                        <field name="generacion_retencion"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Factura de proveedor: oculta 'Facturar a nombre de la empresa' y 'Documento único' (son de
+         ventas) y pasa 'Comercial' a la columna de la derecha. Las facturas de venta no cambian.
+         Asiento contable (entry): oculta los campos de facturación (tipo de documento, facturar a
+         nombre de la empresa, retención, devolución, documento único y comercial). -->
+    <record id="docfiscal_move_form_compras_campos" model="ir.ui.view">
+        <field name="name">account.move.form.compras.campos</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tipo_documento_id']" position="attributes">
+                <attribute name="invisible">move_type == 'entry'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='facturar_empresa']" position="attributes">
+                <attribute name="invisible">move_type in ('in_invoice', 'in_refund', 'entry')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='incluye_retencion']" position="attributes">
+                <attribute name="invisible">move_type == 'entry'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='es_factura_devolucion']" position="attributes">
+                <attribute name="invisible">move_type == 'entry'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='documento_unico']" position="attributes">
+                <attribute name="invisible">move_type in ('in_invoice', 'in_refund', 'entry')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_documento_id']/../field[@name='invoice_user_id']" position="attributes">
+                <attribute name="invisible">move_type in ('in_invoice', 'in_refund', 'entry')</attribute>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="invoice_user_id" widget="many2one_avatar_user"
+                       invisible="move_type not in ('in_invoice', 'in_refund')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

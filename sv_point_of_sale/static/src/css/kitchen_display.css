@@ -1,0 +1,1023 @@
+.sv-kitchen-display {
+    display: flex;
+    flex-direction: column;
+    /* Alto fijo a la ventana (no min-height): la accion corre en modo
+       fullscreen, donde Odoo le pone overflow:hidden a <body>, asi que no
+       hay scroll de pagina. El scroll tiene que vivir DENTRO de cada zona
+       (ver .sv-kitchen-zone) para que los pedidos que no caben se puedan
+       bajar a ver en vez de quedar cortados sin forma de llegar a ellos. */
+    height: 100vh;
+    overflow: hidden;
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+    color: var(--sv-kd-text, #23303c);
+    font-family: var(--sv-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sv-icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+/* ---------- Header ---------- */
+.sv-kitchen-header {
+    position: sticky;
+    top: 0;
+    /* por encima de los títulos de zona (z-index 10) para que el panel
+       "Recuperar", que cuelga del encabezado, no quede tapado */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 32px;
+    background: var(--sv-kd-header-bg, #1c2b38);
+    color: var(--sv-kd-header-text, #f3f6f9);
+    box-shadow: 0 2px 0 var(--sv-kd-brand, #e0872f), 0 8px 20px rgba(10, 14, 18, 0.18);
+}
+
+.sv-kitchen-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sv-kitchen-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    background: rgba(224, 135, 47, 0.16);
+    border: 1.5px solid var(--sv-kd-brand, #e0872f);
+    color: var(--sv-kd-brand, #e0872f);
+}
+
+.sv-kitchen-brand-text h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    color: var(--sv-kd-header-text, #f3f6f9);
+}
+
+.sv-kitchen-brand-text h1 .sv-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--sv-kd-brand, #e0872f);
+}
+
+.sv-kitchen-subtitle {
+    font-size: 14px;
+    color: var(--sv-kd-header-text-dim, #b9c4cf);
+}
+
+.sv-kitchen-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sv-kitchen-count {
+    padding: 7px 16px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    background: rgba(224, 135, 47, 0.16);
+    color: var(--sv-kd-brand, #e0872f);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.sv-kitchen-count[data-empty="true"] {
+    background: rgba(31, 157, 86, 0.18);
+    color: #6fd39a;
+}
+
+.sv-kitchen-select {
+    padding: 8px 12px;
+    min-height: 38px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--sv-kd-header-text, #f3f6f9);
+    font-size: 14px;
+    touch-action: manipulation;
+}
+
+.sv-kitchen-clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sv-kd-header-text, #f3f6f9);
+    min-width: 54px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.sv-kitchen-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--sv-kd-header-text-dim, #b9c4cf);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sv-kitchen-status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4fbf80;
+    flex-shrink: 0;
+}
+
+.sv-kitchen-status.is-live .sv-kitchen-status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid #4fbf80;
+    animation: sv-status-ring 2.8s ease-out infinite;
+}
+
+.sv-kitchen-status.is-down .sv-kitchen-status-dot {
+    background: var(--sv-kd-red, #c1352f);
+    animation: sv-status-blink 0.9s ease-in-out infinite;
+}
+
+@keyframes sv-status-ring {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes sv-status-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ---------- Body: dos zonas lado a lado (pendientes/listos) ---------- */
+.sv-kitchen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    /* Necesario para que un hijo con overflow-y:auto pueda scrollear en vez
+       de estirar este contenedor mas alla de la pantalla (bug clasico de
+       flexbox: sin esto min-height es "auto" y el hijo nunca se achica). */
+    min-height: 0;
+}
+
+.sv-kitchen-body--split {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: stretch;
+    min-height: 0;
+}
+
+.sv-kitchen-zone {
+    display: flex;
+    flex-direction: column;
+    /* flex:1 solo importa en la Pantalla de Estacion (una sola zona dentro
+       de .sv-kitchen-body en flex-column); en la Pantalla de Despacho
+       (grid de dos columnas) esta propiedad simplemente se ignora. */
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 0 40px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 24, 28, 0.25) transparent;
+}
+
+.sv-kitchen-zone::-webkit-scrollbar {
+    width: 10px;
+}
+
+.sv-kitchen-zone::-webkit-scrollbar-thumb {
+    background-color: rgba(20, 24, 28, 0.25);
+    border-radius: 6px;
+}
+
+.sv-kitchen-zone--pending {
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+}
+
+.sv-kitchen-zone--ready {
+    background: var(--sv-kd-ready-zone-bg, #d9f3e2);
+}
+
+.sv-kitchen-zone-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    margin: 0 0 24px;
+    /* Fijo arriba de su columna: abarca toda la franja completa de lado a lado
+       para que al hacer scroll los pedidos se deslicen limpiamente por debajo. */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 20px 32px;
+    font-size: 23px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    text-align: center;
+    border-bottom: 1px solid rgba(20, 24, 28, 0.08);
+    box-shadow: 0 4px 12px rgba(10, 14, 18, 0.05);
+}
+
+/* Filete fino a cada lado del titulo en vez de un caracter decorativo
+   (asterisco/estrella), que se ve mas cuidado y menos "clipart". */
+.sv-kitchen-zone-title::before,
+.sv-kitchen-zone-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.25;
+}
+
+.sv-kitchen-zone--pending .sv-kitchen-zone-title {
+    color: var(--sv-kd-pending-heading, #1c2b38);
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+}
+
+.sv-kitchen-zone--ready .sv-kitchen-zone-title {
+    color: var(--sv-kd-ready-heading, #157a44);
+    background: var(--sv-kd-ready-zone-bg, #d9f3e2);
+}
+
+.sv-kitchen-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--sv-kd-text-dim, #6b7684);
+    padding: 32px;
+}
+
+.sv-kitchen-empty-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sv-kd-green-soft, rgba(31, 157, 86, 0.12));
+    color: var(--sv-kd-green, #1f9d56);
+    margin-bottom: 16px;
+}
+
+.sv-kitchen-empty-icon .sv-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.sv-kitchen-empty-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--sv-kd-text, #23303c);
+    margin-bottom: 6px;
+}
+
+.sv-kitchen-empty-sub {
+    font-size: 15px;
+}
+
+.sv-kitchen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+    justify-content: center;
+    align-content: start;
+    gap: 22px;
+    padding: 0 32px;
+}
+
+/* ---------- Card: "comanda" de cocina ---------- */
+.sv-kitchen-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--sv-kd-card-bg-ok, #eaf7ef);
+    border: 1px solid var(--sv-kd-card-border, #e3e6ea);
+    border-left: 5px solid var(--sv-kd-green, #1f9d56);
+    border-radius: var(--sv-kd-radius, 10px);
+    overflow: hidden;
+    box-shadow: var(--sv-kd-shadow, 0 1px 2px rgba(20, 24, 28, 0.04), 0 12px 24px -8px rgba(20, 24, 28, 0.16));
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    animation: sv-kitchen-card-in 0.2s ease-out;
+}
+
+.sv-kitchen-card:hover {
+    box-shadow: var(--sv-kd-shadow-hover, 0 1px 2px rgba(20, 24, 28, 0.05), 0 18px 32px -10px rgba(20, 24, 28, 0.22));
+    transform: translateY(-2px);
+}
+
+/* Semaforo de tiempo de espera: verde primeros 5 min, amarillo de 5 a 9,
+   rojo de 10 en adelante (ver WARN_AFTER_MIN/LATE_AFTER_MIN en
+   kitchen_display_action.js). Colorea la tarjeta completa (no solo el
+   filo) para que se distinga de un vistazo, con textos oscuros bien
+   legibles sobre el tono pastel. */
+.sv-kitchen-card--warn {
+    background: var(--sv-kd-card-bg-warn, #fdf1de);
+    border-left-color: var(--sv-kd-amber, #b9761f);
+}
+
+.sv-kitchen-card--late {
+    background: var(--sv-kd-card-bg-late, #fbe9e8);
+    border-left-color: var(--sv-kd-red, #c1352f);
+}
+
+@keyframes sv-kitchen-card-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sv-kitchen-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--sv-kd-card-border, #e3e6ea);
+}
+
+.sv-kitchen-card--warn .sv-kitchen-time {
+    color: var(--sv-kd-amber, #b9761f);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.sv-kitchen-card--late .sv-kitchen-time {
+    color: var(--sv-kd-red, #c1352f);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.sv-kitchen-card-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.sv-kitchen-order-ref {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: var(--sv-kd-text, #23303c);
+    font-variant-numeric: tabular-nums;
+}
+
+.sv-kitchen-order-fullref {
+    font-size: 12px;
+    color: var(--sv-kd-text-faint, #97a1ac);
+    letter-spacing: 0.2px;
+}
+
+.sv-kitchen-customer {
+    font-size: 14px;
+    color: var(--sv-kd-text-dim, #6b7684);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.sv-kitchen-card-header-meta {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.sv-kitchen-time {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sv-kd-green-dark, #167a42);
+    background: rgba(255, 255, 255, 0.6);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sv-kitchen-order-status {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sv-kd-text-dim, #6b7684);
+}
+
+.sv-kitchen-zone--ready .sv-kitchen-order-status {
+    color: var(--sv-kd-green-dark, #167a42);
+    font-weight: 700;
+}
+
+.sv-kitchen-checklist-label {
+    padding: 12px 20px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sv-kd-text-dim, #6b7684);
+}
+
+/* ---------- Items ---------- */
+.sv-kitchen-items {
+    list-style: none;
+    margin: 0;
+    padding: 8px 12px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sv-kitchen-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 8px;
+    min-height: 44px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.sv-kitchen-item--child {
+    margin-left: 34px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    min-height: 36px;
+}
+
+.sv-kitchen-item--child .sv-kitchen-product {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sv-kitchen-item:hover {
+    background: rgba(28, 43, 56, 0.04);
+}
+
+.sv-kitchen-item:active {
+    background: var(--sv-kd-green-soft, rgba(31, 157, 86, 0.12));
+}
+
+.sv-kitchen-item-check {
+    flex: none;
+    width: 23px;
+    height: 23px;
+    margin-top: 2px;
+    border-radius: 50%;
+    border: 1.5px solid #c7ccd2;
+    background: transparent;
+    position: relative;
+    transition: all 0.15s ease;
+}
+
+.sv-kitchen-qty {
+    flex: none;
+    min-width: 26px;
+    font-weight: 700;
+    color: var(--sv-kd-text, #23303c);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sv-kitchen-item-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+.sv-kitchen-product {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--sv-kd-text, #23303c);
+}
+
+.sv-kitchen-combo-details {
+    list-style: none;
+    margin: 4px 0 2px 0;
+    padding: 0 0 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sv-kitchen-combo-details li {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sv-kd-text-dim, #4b5563);
+    line-height: 1.3;
+}
+
+.sv-kitchen-note {
+    font-size: 13px;
+    color: var(--sv-kd-text-faint, #97a1ac);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* Item ya listo: se queda en la lista con el círculo relleno de verde y
+   una marca de check, en vez de desaparecer. */
+.sv-kitchen-item--ready {
+    cursor: default;
+}
+
+.sv-kitchen-item--ready:hover {
+    background: transparent;
+}
+
+.sv-kitchen-item--ready .sv-kitchen-item-check {
+    border-color: var(--sv-kd-green, #1f9d56);
+    background: var(--sv-kd-green, #1f9d56);
+}
+
+.sv-kitchen-item--ready .sv-kitchen-item-check::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.sv-kitchen-item--ready .sv-kitchen-product,
+.sv-kitchen-item--ready .sv-kitchen-qty {
+    color: var(--sv-kd-text-dim, #6b7684);
+}
+
+/* ---------- Footer button ---------- */
+.sv-kitchen-done-btn {
+    width: calc(100% - 24px);
+    margin: 6px 12px 14px;
+    min-height: 46px;
+    border: none;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    padding: 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pedido ya listo: botón verde sólido y prominente, como en la ficha de
+   pase. Pedido aún pendiente: el mismo botón sigue disponible (permite
+   despachar de todos modos), pero en un estilo secundario/discreto para
+   no competir visualmente con la columna de "Listos". */
+.sv-kitchen-done-btn--ready {
+    color: #fff;
+    background: var(--sv-kd-green, #1f9d56);
+}
+
+.sv-kitchen-done-btn--ready:hover {
+    background: var(--sv-kd-green-dark, #167a42);
+}
+
+.sv-kitchen-done-btn--muted {
+    color: var(--sv-kd-text-dim, #6b7684);
+    background: transparent;
+    border: 1.5px solid var(--sv-kd-card-border, #e3e6ea);
+}
+
+.sv-kitchen-done-btn--muted:hover {
+    border-color: var(--sv-kd-text-dim, #6b7684);
+    color: var(--sv-kd-text, #23303c);
+}
+
+.sv-kitchen-done-btn:active {
+    transform: scale(0.99);
+}
+
+/* ---------- Bump bar: tarjeta seleccionada ---------- */
+
+/*
+ * Cuando el cocinero navega con el teclado numérico (bump bar),
+ * la orden activa se resalta con un borde azul brillante y un leve
+ * resplandor, para que sea visible incluso desde lejos.
+ */
+.sv-kitchen-card--selected {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 6px rgba(59, 130, 246, 0.18),
+        0 4px 24px rgba(59, 130, 246, 0.14);
+}
+
+.sv-kitchen-card--selected .sv-kitchen-card-header {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* Indicador de flecha en la esquina superior derecha de la tarjeta activa */
+.sv-kitchen-card--selected::before {
+    content: "▶";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 11px;
+    color: #3b82f6;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* La tarjeta necesita position relative para el pseudo-elemento */
+.sv-kitchen-card {
+    position: relative;
+}
+
+
+/* ---------- Bump bar: item seleccionado (modo item) ---------- */
+.sv-kitchen-item--bump-active {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    outline: 2px solid #f59e0b;
+    outline-offset: -1px;
+    animation: sv-bump-item-pulse 1.2s ease-in-out infinite;
+}
+.sv-kitchen-item--bump-active .sv-kitchen-item-check { border-color: #f59e0b; }
+.sv-kitchen-item--bump-active .sv-kitchen-product,
+.sv-kitchen-item--bump-active .sv-kitchen-qty { color: #92400e; font-weight: 700; }
+@keyframes sv-bump-item-pulse {
+    0%, 100% { background: rgba(245, 158, 11, 0.10); }
+    50%       { background: rgba(245, 158, 11, 0.24); }
+}
+/* Badge MODO ITEM parpadeante */
+.sv-bump-item-mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    animation: sv-badge-blink 1s step-start infinite;
+}
+@keyframes sv-badge-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+/* ---------- Bump bar: leyenda de teclas en el header ---------- */
+
+/*
+ * Muestra los atajos de teclado del bump bar en el encabezado.
+ * Discreta pero visible; ayuda a los nuevos usuarios a recordar las teclas.
+ */
+.sv-bump-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(243, 246, 249, 0.55);
+    letter-spacing: 0.2px;
+}
+
+.sv-bump-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(243, 246, 249, 0.25);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: monospace;
+    color: rgba(243, 246, 249, 0.75);
+}
+
+/* Ocultar leyenda en pantallas pequeñas para no saturar el header */
+@media (max-width: 900px) {
+    .sv-bump-legend {
+        display: none;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .sv-kitchen-body--split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sv-kitchen-header {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+    .sv-kitchen-zone {
+        padding: 0 0 24px;
+    }
+    .sv-kitchen-zone-title {
+        padding: 14px 18px;
+        font-size: 19px;
+    }
+    .sv-kitchen-grid {
+        grid-template-columns: 1fr;
+        padding: 0 18px;
+    }
+}
+
+
+/* Aviso de ingredientes agotados o por agotarse */
+.sv-stock-alert-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #fff7ed;
+    border-bottom: 1px solid #fed7aa;
+}
+
+.sv-stock-alert-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9a3412;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.sv-stock-alert-chip {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sv-stock-alert-chip--zero {
+    background: #dc2626;
+    color: #fff;
+}
+
+.sv-stock-alert-chip--low {
+    background: #f59e0b;
+    color: #1f2937;
+}
+
+
+/* Pedidos atrasados (contador en el encabezado) */
+.sv-kitchen-late-badge {
+    white-space: nowrap;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    animation: sv-kitchen-late-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sv-kitchen-late-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+}
+
+/* Recuperar pedidos marcados por error */
+.sv-kitchen-recover {
+    position: relative;
+}
+
+.sv-kitchen-recover-btn {
+    padding: 6px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #23303c;
+    cursor: pointer;
+}
+
+.sv-kitchen-recover-btn:hover {
+    background: #f1f5f9;
+}
+
+/* fixed y no absolute: el contenedor del encabezado recorta con overflow:hidden */
+.sv-kitchen-recover-panel {
+    position: fixed;
+    top: 96px;
+    right: 24px;
+    z-index: 50;
+    width: 360px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid #e3e6ea;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.sv-kitchen-recover-title {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.sv-kitchen-recover-empty {
+    padding: 12px 4px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.sv-kitchen-recover-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px;
+    border-top: 1px solid #eef0f3;
+}
+
+.sv-kitchen-recover-ref {
+    font-size: 16px;
+    font-weight: 700;
+    color: #23303c;
+}
+
+.sv-kitchen-recover-ago {
+    margin-left: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.sv-kitchen-recover-items {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.3;
+}
+
+.sv-kitchen-recover-restore {
+    flex: none;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #1f9d56;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sv-kitchen-recover-restore:active {
+    background: #17804a;
+}
+
+
+/* Tipo de pedido en la tarjeta de cocina: junto al número, bien visible */
+.sv-kitchen-order-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sv-kitchen-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.sv-kitchen-type--dine_in {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sv-kitchen-type--takeout {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.sv-kitchen-type--delivery {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* Caja de la que vino el pedido (cuando la pantalla muestra varias cajas) */
+.sv-kitchen-config {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sv-kd-text-dim, #6b7684);
+    margin-top: 2px;
+}
+
+.sv-kitchen-config .fa {
+    margin-right: 4px;
+    opacity: 0.7;
+}
+
+/* Lo que pidió el cliente "sin" o "de más", en lista debajo del producto. */
+.sv-kitchen-mods {
+    list-style: none;
+    margin: 4px 0 2px 0;
+    padding: 0 0 0 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sv-kitchen-mod {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.sv-kitchen-mod::before {
+    font-weight: 800;
+    width: 12px;
+    text-align: center;
+    flex: 0 0 12px;
+}
+
+.sv-kitchen-mod--sin { color: #b91c1c; }
+.sv-kitchen-mod--sin::before { content: "\2212"; }
+.sv-kitchen-mod--extra { color: #15803d; }
+.sv-kitchen-mod--extra::before { content: "+"; }
+.sv-kitchen-mod--portion { color: #b45309; font-weight: 800; }
+.sv-kitchen-mod--portion::before { content: "\2702  "; }
+.sv-kitchen-mod--ice { color: #0369a1; font-weight: 800; }
+.sv-kitchen-mod--ice::before { content: "\2744  "; }
+.sv-kitchen-mod--note { color: var(--sv-kd-text-faint, #6b7280); font-style: italic; font-weight: 500; }
+.sv-kitchen-mod--note::before { content: "*"; }
+.sv-kitchen-combo-details .sv-kitchen-mods { margin-left: 10px; }
+
+/* Lista desplegable de sucursales: el texto de las opciones heredaba el color
+   claro del encabezado y quedaba blanco sobre fondo blanco. */
+.sv-kitchen-select {
+    color-scheme: dark;
+}
+
+.sv-kitchen-select option {
+    background-color: #1f2a37;
+    color: #ffffff;
+}
+
+.sv-kitchen-select option:checked,
+.sv-kitchen-select option:hover {
+    background-color: #f59e0b;
+    color: #111827;
+}
+/* Botón "Borrar todo": quita de una vez todos los pedidos de la pantalla */
+.sv-kitchen-clear-btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #c0392b;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.sv-kitchen-clear-btn:hover:not(:disabled) {
+    background: #a93226;
+}
+
+.sv-kitchen-clear-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

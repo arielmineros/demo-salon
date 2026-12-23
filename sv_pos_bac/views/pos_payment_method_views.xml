@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form_bac_tm" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.bac_tm</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_payment_terminal']" position="after">
+                <field name="bac_tm_url" placeholder="http://localhost:2493"
+                       invisible="use_payment_terminal != 'bac_tm'" required="use_payment_terminal == 'bac_tm'"/>
+                <field name="bac_tm_terminal_id" placeholder="ESAEMV02"
+                       invisible="use_payment_terminal != 'bac_tm'" required="use_payment_terminal == 'bac_tm'"/>
+                <field name="bac_tm_cierre_al_cerrar_caja" invisible="use_payment_terminal != 'bac_tm'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

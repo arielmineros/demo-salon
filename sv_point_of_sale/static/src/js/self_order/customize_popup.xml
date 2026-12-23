@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sv_point_of_sale.KioskCustomizePopup">
+        <Dialog title="props.product.name" contentClass="'sv-kiosk-popup'">
+            <t t-if="props.ingredients.length">
+                <p class="sv-kiosk-hint">¿Sin algún ingrediente? Desmárcalo.</p>
+                <div class="sv-kiosk-list">
+                    <label t-foreach="props.ingredients" t-as="ing" t-key="ing.id"
+                        t-attf-class="sv-kiosk-item{{ state.excluded[ing.id] ? ' sv-kiosk-item--off' : '' }}">
+                        <input type="checkbox" class="sv-kiosk-check"
+                            t-att-checked="!state.excluded[ing.id]"
+                            t-on-change="() => this.toggleIngredient(ing.id)"/>
+                        <span class="sv-kiosk-name" t-esc="ing.name"/>
+                    </label>
+                </div>
+            </t>
+            <t t-if="props.extras.length">
+                <p class="sv-kiosk-hint sv-kiosk-hint--extras">¿Algún extra? Se cobra aparte.</p>
+                <div class="sv-kiosk-list">
+                    <label t-foreach="props.extras" t-as="extra" t-key="extra.id"
+                        t-attf-class="sv-kiosk-item sv-kiosk-extra{{ state.chosen[extra.id] ? ' sv-kiosk-extra--on' : '' }}">
+                        <input type="checkbox" class="sv-kiosk-check"
+                            t-att-checked="state.chosen[extra.id]"
+                            t-on-change="() => this.toggleExtra(extra.id)"/>
+                        <span class="sv-kiosk-name" t-esc="extra.name"/>
+                        <span class="sv-kiosk-price" t-esc="'+ ' + props.formatPrice(extra.price)"/>
+                    </label>
+                </div>
+            </t>
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 gap-2">
+                    <button class="btn btn-lg btn-primary flex-grow-1" t-on-click="confirm">
+                        Agregar al pedido
+                        <t t-if="extrasTotal"> (+ <t t-esc="props.formatPrice(extrasTotal)"/>)</t>
+                    </button>
+                    <button class="btn btn-lg btn-secondary" t-on-click="() => props.close()">
+                        Cancelar
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Lo que el cliente eligió (sin ingredientes, extras) bajo el nombre del producto en el carrito -->
+    <t t-name="sv_point_of_sale.CartPageLineNote"
+       t-inherit="pos_self_order.CartPage"
+       t-inherit-mode="extension">
+        <xpath expr="//strong[@t-esc='line.product_id.display_name']" position="after">
+            <div t-if="line.note" class="small text-muted" t-esc="line.note"/>
+        </xpath>
+    </t>
+</templates>

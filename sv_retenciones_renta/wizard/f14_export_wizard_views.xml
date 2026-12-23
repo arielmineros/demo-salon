@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_retention_f14_wizard_form" model="ir.ui.view">
+        <field name="name">sv.retention.f14.wizard.form</field>
+        <field name="model">sv.retention.f14.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Preparar F-14">
+                <p>Busca o crea el período del mes, incluye las retenciones confirmadas o contabilizadas y calcula las
+                    líneas del anexo de retenciones (estructura F-14 v16).</p>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="load_records"/>
+                </group>
+                <footer>
+                    <button name="action_prepare" type="object" string="Preparar" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_f14_wizard" model="ir.actions.act_window">
+        <field name="name">Preparar F-14</field>
+        <field name="res_model">sv.retention.f14.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista heredada para res.company -->
+        <record id="companysv_form" model="ir.ui.view">
+            <field name="name">companysv_form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='general_info']" position="after">
+                    <page string="Configuracion El Salvador">
+                        <group>
+                            <group>
+                                <button name="configurar" type="object" string="Configurar"/>
+                                <button name="configurar_productos" type="object" string="Configurar Productos"/>
+                            </group>
+                            <group>
+                                <button name="configurar_partners" type="object" string="Configurar Asociados"/>
+                                <button name="configure_db" type="object" string="Configurar DB"/>
+                            </group>
+                        </group>
+                        <group string="Cuentas">
+                            <field name="account_iva_consumidor_id"/>
+                            <field name="account_iva_contribuyente_id"/>
+                            <field name="account_iva_compras_id"/>
+                            <field name="account_retencion_id"/>
+                            <field name="account_perceccion_id"/>
+                            <field name="account_isr_id"/>
+                        </group>
+                        <group string="Impuestos">
+                            <field name="tax_iva_consumidor_id"/>
+                            <field name="tax_iva_contribuyente_id"/>
+                            <field name="tax_iva_compras_id"/>
+                            <field name="tax_retencion_id"/>
+                            <!--<field name="tax_percepcion_id"/>-->
+                            <field name="tax_isr_id"/>
+                            <field name="tax_exento_compra_id"/>
+                            <field name="tax_exento_venta_id"/>
+                            <field name="tax_nosujeto_compra_id"/>
+                            <field name="tax_nosujeto_venta_id"/>
+                            <field name="tax_base_tangible_compra"/>
+                            <field name="tax_base_tangible_venta"/>
+                            <field name="tax_base_servicio_compra"/>
+                            <field name="tax_base_servicio_venta"/>
+                        </group>
+                        <group string="Grupos de Impuestos">
+                            <field name="tax_group_iva_id"/>
+                            <field name="tax_group_retencion_id"/>
+                            <field name="tax_group_persecion_id"/>
+                            <field name="tax_group_isr_id"/>
+                            <field name="tax_group_exento_id"/>
+                            <field name="tax_group_nosujeto_id"/>
+                        </group>
+                        <group string="Posiciones Fiscales">
+                            <field name="fiscal_position_no_contribuyente_id"/>
+                            <field name="fiscal_position_pyme_natural_id"/>
+                            <field name="fiscal_position_pyme_juridico_id"/>
+                            <field name="fiscal_position_grande_natural_id"/>
+                            <field name="fiscal_position_grande_juridico_id"/>
+                            <field name="fiscal_position_exento_id"/>
+                            <field name="fiscal_position_extrangero_id"/>
+                        </group>
+                        <group string="Otros">
+                            <field name="contador"/>
+                            <field name="dividir_facturas"/>
+                            <field name="lineas_factura">
+                                <invisible>
+                                    <domain>[('dividir_facturas', '=', False)]</domain>
+                                </invisible>
+                                <required>
+                                    <domain>[('dividir_facturas', '=', True)]</domain>
+                                </required>
+                            </field>
+
+                        </group>
+                    </page>
+                    <page string="Cierre anual">
+                        <group>
+                            <field name="tipos_para_cierre"/>
+                            <field name="fecha_cierre_1"/>
+                            <field name="fecha_cierre_2"/>
+                            <field name="cuenta_utilidad"/>
+                            <field name="partida_cierre"/>
+                            <button name="crear_cierre_anual" type="object" string="Crear partida de cierre"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista heredada para res.partner (configuración fiscal) -->
+        <record id="parnertfiscal_form2" model="ir.ui.view">
+            <field name="name">parnertfiscal_form2</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='sales_purchases']" position="inside">
+                    <group string="Configuracion El Salvador">
+                        <field name="contribuyente"/>
+                        <field name="tipo_persona"/>
+                        <field name="tamanio_empresa"/>
+                        <field name="tipo_fiscal"/>
+                        <field name="tipo_localidad"/>
+                    </group>
+                </xpath>
+                <xpath expr="//field[@name='nit']" position="attributes">
+                    <attribute name="options">{ "required": [["tipo_localidad", "!=", "NoDomiciliado"]] }</attribute>
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <!-- Vista heredada para account.account -->
+        <record id="svaccount_form" model="ir.ui.view">
+            <field name="name">svaccount_form</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='group_id']" position="after">
+                    <field name="partner_requerido"/>
+                    <field name="analytic_requerido"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista heredada para product.template -->
+        <record id="productofiscal_form" model="ir.ui.view">
+            <field name="name">productofiscal_form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='general_information']" position="inside">
+                    <group string="Configuracion El Salvador">
+                        <field name="fiscal_type"/>
+                        <field name="bloquear_costo"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista heredada para account.move -->
+        <record id="docfiscal_move_form" model="ir.ui.view">
+            <field name="name">docfiscal_move_form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+             <xpath expr="//header" position="inside">
+                    <button name="%(sv_accounting.action_report_partida)d" string="Imprimir Partida" type="action" class="oe_highlight"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_vendor_bill_id']" position="after">
+                    <field name="numeracion_automatica" invisible="1"/>
+                    <field name="requiere_poliza" invisible="1"/>
+                    <field name="tipo_documento_id" domain="[('tipo_movimiento','=',move_type)]"/>
+                    <field name="doc_numero" readonly="numeracion_automatica == True" invisible="move_type in ('out_invoice','out_refund','out_receipt')" />
+                    <field name="nofiscal"/>
+                    <field name="razon_notacredito_id" invisible="move_type in ('in_invoice','out_invoice','entry')"/>
+                    <field name="poliza" invisible="1"/>
+                </xpath>
+                <!-- Asiento contable: Contacto arriba de la referencia; Cheque y No. Cheque después.
+                     (El ref de los asientos es el que no lleva nolabel; el otro es el de proveedores.) -->
+                <xpath expr="//field[@name='ref'][@default_focus='1'][not(@nolabel)]" position="before">
+                    <!-- En los asientos contables Odoo oculta el contacto; aquí se puede elegir -->
+                    <!-- default_focus: al crear el asiento el cursor empieza en Contacto, no en Referencia -->
+                    <field name="partner_id" string="Contacto" invisible="move_type != 'entry'"
+                           readonly="state != 'draft'" options="{'no_quick_create': True}" default_focus="1"/>
+                </xpath>
+                <xpath expr="//field[@name='ref'][@default_focus='1'][not(@nolabel)]" position="after">
+                    <field name="cheque" invisible="move_type != 'entry'"/>
+                    <field name="numero_cheque" invisible="not cheque"/>
+                </xpath>
+                <!-- Va después de los dos xpath anteriores, que ubican la referencia por su default_focus -->
+                <xpath expr="//field[@name='ref'][@default_focus='1'][not(@nolabel)]" position="attributes">
+                    <attribute name="default_focus"/>
+                </xpath>
+
+                <xpath expr="//field[@name='tipo_documento_id']" position="after">
+                    <field name="resolucion_fiscal" string="N° Resolución fiscal" readonly="1" invisible="1"/>
+                    <field name="serie_fiscal" string="N° Serie fiscal" readonly="1" invisible="1" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista heredada para search en account.move -->
+        <record id="docfiscal_move_search" model="ir.ui.view">
+            <field name="name">docfiscal_move_search</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date']" position="after">
+                    <field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                    <field name="tipo_documento_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Cuenta bancaria del contacto: tipo de cuenta (ahorro / corriente) -->
+        <record id="sv_accounting_partner_bank_form_tipo_cuenta" model="ir.ui.view">
+            <field name="name">sv_accounting.partner.bank.form.tipo_cuenta</field>
+            <field name="model">res.partner.bank</field>
+            <field name="inherit_id" ref="base.view_partner_bank_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='bank_id']" position="after">
+                    <field name="tipo_cuenta"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Búsqueda de asientos contables: filtro 'Cheque' -->
+        <record id="sv_accounting_move_search_cheque" model="ir.ui.view">
+            <field name="name">sv_accounting.move.search.cheque</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_move_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='to_check']" position="after">
+                    <separator/>
+                    <filter string="Cheque" name="cheque" domain="[('cheque', '=', True)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Lista de asientos contables: No. Cheque después de la referencia -->
+        <record id="sv_accounting_move_tree_numero_cheque" model="ir.ui.view">
+            <field name="name">sv_accounting.move.tree.numero_cheque</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='ref']" position="after">
+                    <field name="numero_cheque" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista heredada para account.payment.register -->
+        <record id="odoosv_account_journal_payment_ref_reg_form" model="ir.ui.view">
+            <field name="name">odoosv_account_journal_payment_ref_reg_form</field>
+            <field name="model">account.payment.register</field>
+            <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_method_line_id']" position="after">
+                    <field name="payment_reference"/>
+                    <field name="es_cheque" invisible="1"/>
+                    <field name="numero_cheque" invisible="not es_cheque"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- No. Cheque del pago (lo imprime el Voucher) -->
+        <record id="sv_accounting_payment_form_numero_cheque" model="ir.ui.view">
+            <field name="name">sv_accounting.payment.form.numero_cheque</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_archivo_agricola" type="object" string="Archivo Banco Agrícola"
+                            icon="fa-download" invisible="state == 'draft'"/>
+                </xpath>
+                <xpath expr="//field[@name='journal_id']" position="after">
+                    <field name="es_cheque" invisible="1"/>
+                    <field name="numero_cheque" invisible="not es_cheque"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Lista de pagos: Acción → Archivo Banco Agrícola (un solo .txt con todos los seleccionados) -->
+        <record id="action_pago_archivo_agricola" model="ir.actions.server">
+            <field name="name">Archivo Banco Agrícola</field>
+            <field name="model_id" ref="account.model_account_payment"/>
+            <field name="binding_model_id" ref="account.model_account_payment"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.action_archivo_agricola()</field>
+        </record>
+
+        <!-- Vista heredada para account.journal -->
+        <record id="odoosv_journal_form" model="ir.ui.view">
+            <field name="name">odoosv_journal_form</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='type']" position="after">
+                    <field name="sv_sequence_id"/>
+                    <field name="tipo_documento_id"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="docfiscal_move_form_comerical" model="ir.ui.view">
+            <field name="name">comercial</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+
+                <xpath expr="//field[@name='tipo_documento_id']" position="after">
+                  
+                    <field name="invoice_user_id" widget="many2one_avatar_user"/>
+
+                </xpath>
+            </field>
+        </record>
+        <record id="docfiscal_move_form_centro_costo" model="ir.ui.view">
+            <field name="name">docfiscal_move_form_centro_costo</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_aplicar_centro_costo" string="Aplicar centro de costo" type="object" invisible="state != 'draft' or not centro_costo_id"/>
+                </xpath>
+                <xpath expr="//field[@name='tipo_documento_id']" position="after">
+                    <field name="centro_costo_id" readonly="state != 'draft'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

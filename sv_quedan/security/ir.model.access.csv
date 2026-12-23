@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sv_quedan_all,sv_quedan_all,model_sv_quedan,base.group_user,1,0,0,0
+sv_quedan_user,sv_quedan_user,model_sv_quedan,account.group_account_invoice,1,1,1,0
+sv_quedan_adm,sv_quedan_adm,model_sv_quedan,account.group_account_manager,1,1,1,1
+sys_admin,sys_admin,model_sv_quedan,base.group_system,1,1,1,1

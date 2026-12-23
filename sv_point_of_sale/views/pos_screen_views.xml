@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_pos_screen_list" model="ir.ui.view">
+        <field name="name">sv.pos.screen.list</field>
+        <field name="model">sv.pos.screen</field>
+        <field name="arch" type="xml">
+            <list string="Pantallas de preparación">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="screen_type"/>
+                <field name="station"/>
+                <field name="config_ids" widget="many2many_tags"/>
+                <field name="category_ids" widget="many2many_tags"/>
+                <field name="auto_clear" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_pos_screen_form" model="ir.ui.view">
+        <field name="name">sv.pos.screen.form</field>
+        <field name="model">sv.pos.screen</field>
+        <field name="arch" type="xml">
+            <form string="Pantalla de preparación">
+                <sheet>
+                    <widget name="web_ribbon" title="Archivada" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="p. ej. Área Pizzas"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="config_ids" widget="many2many_tags" placeholder="Todos"
+                                   help="Puntos de venta que muestra la pantalla y cuyos pedidos recibe. Con uno solo, la pantalla queda fija en él."/>
+                            <field name="category_ids" widget="many2many_tags"
+                                   invisible="screen_type != 'station'"/>
+                        </group>
+                        <group>
+                            <field name="screen_type"/>
+                            <field name="station" invisible="screen_type != 'station'"
+                                   required="screen_type == 'station'" placeholder="p. ej. Hamburguesas"/>
+                            <field name="auto_clear" invisible="screen_type != 'dispatch'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Etapas" name="stages">
+                            <field name="stage_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="state"/>
+                                    <field name="label" placeholder="Título de siempre"/>
+                                    <field name="warn_minutes" invisible="state != 'pending'"
+                                           column_invisible="parent.screen_type == 'order_board'"/>
+                                    <field name="late_minutes" invisible="state != 'pending'"
+                                           column_invisible="parent.screen_type == 'order_board'"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Título en pantalla: el encabezado de la columna de esa etapa.
+                                Alertas en 0: se usan los tiempos del punto de venta.
+                            </div>
+                        </page>
+                        <page string="Visualización" name="display">
+                            <group>
+                                <group string="Textos">
+                                    <field name="display_title" placeholder="Título de siempre"/>
+                                    <field name="display_subtitle" placeholder="Subtítulo de siempre"
+                                           invisible="screen_type == 'order_board'"/>
+                                    <field name="done_button_label" placeholder="Texto de siempre"
+                                           invisible="screen_type == 'order_board'"/>
+                                </group>
+                                <group string="Qué se muestra">
+                                    <field name="show_customer" invisible="screen_type == 'order_board'"/>
+                                    <field name="show_order_type" invisible="screen_type == 'order_board'"/>
+                                    <field name="show_notes" invisible="screen_type == 'order_board'"/>
+                                    <field name="show_combo_details" invisible="screen_type == 'order_board'"/>
+                                    <field name="show_full_ref"/>
+                                    <field name="show_bump_legend" invisible="screen_type == 'order_board'"/>
+                                    <field name="show_stock_alerts" invisible="screen_type == 'order_board'"/>
+                                </group>
+                                <group string="Sonido y tiempos">
+                                    <field name="sound_new_order" invisible="screen_type == 'order_board'"/>
+                                    <field name="sound_late" invisible="screen_type == 'order_board'"/>
+                                    <field name="recover_window_minutes" invisible="screen_type == 'order_board'"/>
+                                    <field name="ready_keep_minutes" invisible="screen_type != 'order_board'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Teclas" name="keys" invisible="screen_type == 'order_board'">
+                            <div class="text-muted mb-3">
+                                Elija las teclas del teclado (o del bump bar) que usa esta pantalla. Pulse
+                                "+ Agregar tecla" y luego la tecla que quiere; con la "×" se quita. Cada acción
+                                admite hasta tres teclas y una tecla no puede repetirse en dos acciones.
+                            </div>
+                            <group>
+                                <group string="Moverse entre pedidos">
+                                    <field name="key_order_prev" widget="sv_key_capture"/>
+                                    <field name="key_order_next" widget="sv_key_capture"/>
+                                    <field name="key_order_first" widget="sv_key_capture"/>
+                                    <field name="key_order_last" widget="sv_key_capture"/>
+                                </group>
+                                <group string="Dentro de un pedido">
+                                    <field name="key_down" widget="sv_key_capture"/>
+                                    <field name="key_up" widget="sv_key_capture"/>
+                                    <field name="key_confirm" widget="sv_key_capture"/>
+                                    <field name="key_mark" widget="sv_key_capture"/>
+                                    <field name="key_unmark" widget="sv_key_capture"/>
+                                    <field name="key_unmark_all" widget="sv_key_capture"/>
+                                    <field name="key_exit" widget="sv_key_capture"/>
+                                </group>
+                                <group string="Toda la pantalla">
+                                    <field name="key_clear_all" widget="sv_key_capture"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_pos_screen_search" model="ir.ui.view">
+        <field name="name">sv.pos.screen.search</field>
+        <field name="model">sv.pos.screen</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="station"/>
+                <filter name="archived" string="Archivadas" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_pos_screen" model="ir.actions.act_window">
+        <field name="name">Pantalla de preparación</field>
+        <field name="res_model">sv.pos.screen</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Agregue una pantalla de cocina, despacho o pedidos</p>
+            <p>Cada pantalla aparece en el menú Punto de venta &gt; Pantallas.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_sv_pos_screen_config"
+        name="Pantallas"
+        parent="point_of_sale.menu_point_config_product"
+        action="action_sv_pos_screen"
+        groups="point_of_sale.group_pos_manager"
+        sequence="60"
+    />
+
+    <function model="sv.pos.screen" name="_bootstrap_existing_screens"/>
+    <function model="sv.pos.screen" name="_ensure_all_stages"/>
+</odoo>

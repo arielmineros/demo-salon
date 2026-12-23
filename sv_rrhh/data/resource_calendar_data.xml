@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Jornada ordinaria diurna de El Salvador: 44 horas semanales (Art. 161 CT) -->
+    <record id="resource_calendar_sv_44h" model="resource.calendar">
+        <field name="name">El Salvador: 44 horas semanales (L-V 8 h, S 4 h)</field>
+        <field name="company_id" eval="False"/>
+        <field name="tz">America/El_Salvador</field>
+        <field name="attendance_ids" eval="[
+            Command.clear(),
+            Command.create({'name': 'Lunes mañana', 'dayofweek': '0', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+            Command.create({'name': 'Lunes almuerzo', 'dayofweek': '0', 'hour_from': 12, 'hour_to': 13, 'day_period': 'lunch'}),
+            Command.create({'name': 'Lunes tarde', 'dayofweek': '0', 'hour_from': 13, 'hour_to': 17, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Martes mañana', 'dayofweek': '1', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+            Command.create({'name': 'Martes almuerzo', 'dayofweek': '1', 'hour_from': 12, 'hour_to': 13, 'day_period': 'lunch'}),
+            Command.create({'name': 'Martes tarde', 'dayofweek': '1', 'hour_from': 13, 'hour_to': 17, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Miércoles mañana', 'dayofweek': '2', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+            Command.create({'name': 'Miércoles almuerzo', 'dayofweek': '2', 'hour_from': 12, 'hour_to': 13, 'day_period': 'lunch'}),
+            Command.create({'name': 'Miércoles tarde', 'dayofweek': '2', 'hour_from': 13, 'hour_to': 17, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Jueves mañana', 'dayofweek': '3', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+            Command.create({'name': 'Jueves almuerzo', 'dayofweek': '3', 'hour_from': 12, 'hour_to': 13, 'day_period': 'lunch'}),
+            Command.create({'name': 'Jueves tarde', 'dayofweek': '3', 'hour_from': 13, 'hour_to': 17, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Viernes mañana', 'dayofweek': '4', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+            Command.create({'name': 'Viernes almuerzo', 'dayofweek': '4', 'hour_from': 12, 'hour_to': 13, 'day_period': 'lunch'}),
+            Command.create({'name': 'Viernes tarde', 'dayofweek': '4', 'hour_from': 13, 'hour_to': 17, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Sábado mañana', 'dayofweek': '5', 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning'}),
+        ]"/>
+    </record>
+
+    <!-- Turnos rotativos, mañana: lunes a viernes 8:30-15:30, sábado y domingo 7:00-15:30 (sin almuerzo) -->
+    <record id="resource_calendar_sv_rotativo_manana" model="resource.calendar">
+        <field name="name">Turno rotativo mañana: L-V 8:30 a 15:30, S-D 7:00 a 15:30</field>
+        <field name="company_id" eval="False"/>
+        <field name="tz">America/El_Salvador</field>
+        <field name="attendance_ids" eval="[
+            Command.clear(),
+            Command.create({'name': 'Lunes mañana', 'dayofweek': '0', 'hour_from': 8.5, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Martes mañana', 'dayofweek': '1', 'hour_from': 8.5, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Miércoles mañana', 'dayofweek': '2', 'hour_from': 8.5, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Jueves mañana', 'dayofweek': '3', 'hour_from': 8.5, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Viernes mañana', 'dayofweek': '4', 'hour_from': 8.5, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Sábado mañana', 'dayofweek': '5', 'hour_from': 7, 'hour_to': 15.5, 'day_period': 'morning'}),
+            Command.create({'name': 'Domingo mañana', 'dayofweek': '6', 'hour_from': 7, 'hour_to': 15.5, 'day_period': 'morning'}),
+        ]"/>
+    </record>
+
+    <!-- Turnos rotativos, tarde: lunes a jueves 15:30-22:30, viernes, sábado y domingo 15:30-23:30 (sin almuerzo) -->
+    <record id="resource_calendar_sv_rotativo_tarde" model="resource.calendar">
+        <field name="name">Turno rotativo tarde: L-J 15:30 a 22:30, V-D 15:30 a 23:30</field>
+        <field name="company_id" eval="False"/>
+        <field name="tz">America/El_Salvador</field>
+        <field name="attendance_ids" eval="[
+            Command.clear(),
+            Command.create({'name': 'Lunes tarde', 'dayofweek': '0', 'hour_from': 15.5, 'hour_to': 22.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Martes tarde', 'dayofweek': '1', 'hour_from': 15.5, 'hour_to': 22.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Miércoles tarde', 'dayofweek': '2', 'hour_from': 15.5, 'hour_to': 22.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Jueves tarde', 'dayofweek': '3', 'hour_from': 15.5, 'hour_to': 22.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Viernes tarde', 'dayofweek': '4', 'hour_from': 15.5, 'hour_to': 23.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Sábado tarde', 'dayofweek': '5', 'hour_from': 15.5, 'hour_to': 23.5, 'day_period': 'afternoon'}),
+            Command.create({'name': 'Domingo tarde', 'dayofweek': '6', 'hour_from': 15.5, 'hour_to': 23.5, 'day_period': 'afternoon'}),
+        ]"/>
+    </record>
+</odoo>

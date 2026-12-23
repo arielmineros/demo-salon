@@ -1,0 +1,11 @@
+.sv-product-price-badge {
+    padding: 0 8px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #2e8b57;
+    line-height: 1.2;
+}
+
+.product-content:has(+ .sv-product-price-badge) {
+    padding-bottom: 0 !important;
+}

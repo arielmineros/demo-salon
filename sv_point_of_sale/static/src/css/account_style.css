@@ -1,0 +1,5 @@
+@media screen and (max-width: 600px) {
+  .qr-field-xs {
+    display: none !important;
+  }
+}

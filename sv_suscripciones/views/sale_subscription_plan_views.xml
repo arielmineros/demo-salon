@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_subscription_plan_view_list" model="ir.ui.view">
+        <field name="name">sale.subscription.plan.list</field>
+        <field name="model">sale.subscription.plan</field>
+        <field name="arch" type="xml">
+            <list string="Planes de suscripción">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="billing_period_display"/>
+                <field name="auto_close_limit"/>
+                <field name="active_subs_count" string="Activas"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_subscription_plan_view_form" model="ir.ui.view">
+        <field name="name">sale.subscription.plan.form</field>
+        <field name="model">sale.subscription.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de suscripción">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_active_subs" type="object"
+                                class="oe_stat_button" icon="fa-refresh">
+                            <field name="active_subs_count" widget="statinfo"
+                                   string="Suscripciones"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej. Mensual"/></h1>
+                    </div>
+                    <group>
+                        <group string="Periodo de facturación">
+                            <label for="billing_period_value"/>
+                            <div class="o_row">
+                                <field name="billing_period_value" class="oe_inline"/>
+                                <field name="billing_period_unit" class="oe_inline"/>
+                            </div>
+                            <field name="billing_first_day"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Facturación">
+                            <field name="auto_close_limit"/>
+                            <field name="invoice_mail_template_id"/>
+                        </group>
+                    </group>
+                    <group string="Autoservicio del cliente (portal)">
+                        <group>
+                            <field name="user_closable"/>
+                            <field name="user_closable_options"
+                                   invisible="not user_closable"/>
+                        </group>
+                        <group>
+                            <field name="user_extend"/>
+                            <field name="user_quantity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_subscription_plan_action" model="ir.actions.act_window">
+        <field name="name">Planes de suscripción</field>
+        <field name="res_model">sale.subscription.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primer plan de suscripción</p>
+            <p>Un plan define cada cuánto se factura la suscripción (semanal, mensual,
+               anual) y qué puede hacer el cliente desde su portal.</p>
+        </field>
+    </record>
+</odoo>

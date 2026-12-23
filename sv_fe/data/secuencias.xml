@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record id="seq_mi_modelo_codigo" model="ir.sequence">
+            <field name="name">Secuencia Donacion </field>
+            <field name="code">Donaciones_secuencia</field>
+            <field name="prefix">DON-</field>
+            <field name="padding">10</field>
+            <field name="number_next">0</field>
+            <field name="number_increment">1</field>
+        </record>
+        <record id="seq_contingencia_sv_fe" model="ir.sequence">
+            <field name="name">Secuencia contingencia  </field>
+            <field name="code">contingencia_secuencia</field>
+            <field name="prefix">Contin/%(year)s/%(month)s/</field>
+            <field name="padding">10</field>
+            <field name="number_next">0</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

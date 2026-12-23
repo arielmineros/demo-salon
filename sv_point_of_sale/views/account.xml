@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="fe_fact_form" model="ir.ui.view">
+            <field name="name">qr se_fe</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='move_type']" position="after">
+
+                   
+                    <field name="qr" widget="image" class="oe_avatar" nolabel="1" readonly="1" style="display: block;right: 120px; position: absolute;   top: 14px;        "/>
+
+                    <div style="
+                        position: absolute; 
+                        top: 100px;       
+                        right: 90px;       
+                        background: #28a745;       
+                        color: white;      
+                        padding: 8px 40px; 
+                        clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%, 10% 50%);
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15); 
+                        font-weight: bold;  
+                        font-size: 13px; 
+                        text-transform: uppercase;
+                    " invisible="dte_estado != 'PROCESADO'">
+                        Procesada
+                    </div>
+
+                    <div style="
+                        position: absolute;         
+                        top: 100px;         
+                        right: 90px;         
+                        background: #dc3545;          
+                        color: white;         
+                        padding: 8px 40px;         
+                        clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%, 10% 50%);         
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);         
+                        font-weight: bold;         
+                        font-size: 13px;         
+                        text-transform: uppercase;     
+                    " invisible="dte_estado != 'RECHAZADO'">
+                        Rechazada
+                    </div>
+
+                    <div style="
+                        position: absolute;
+                        top: 100px;
+                        right: 90px;
+                        background: #ffc107; 
+                        color: black;
+                        padding: 8px 40px;
+                        clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%, 10% 50%);
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        font-weight: bold;
+                        font-size: 13px;
+                        text-transform: uppercase;
+                    " invisible="dte_estado != 'INVALIDADO'">
+                        Invalidado
+                    </div>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

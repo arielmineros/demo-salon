@@ -1,0 +1,21 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(32 32) scale(0.9) translate(-29.5 -31.5)">
+
+  <path d="M17 8H40L49 17V54Q49 58 45 58H17Q13 58 13 54V12Q13 8 17 8Z" fill="#FBDBD0"></path>
+  
+  <path d="M14 5H37L46 14V51Q46 55 42 55H14Q10 55 10 51V9Q10 5 14 5Z" fill="white"></path>
+  
+  <path d="M37 5L46 14H37V5Z" fill="#C1DBF6" stroke="#374874" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+  
+  <circle cx="27" cy="41" r="9" fill="#C1DBF6" stroke="#374874" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></circle>
+  
+  <path d="M14 5H37L46 14V51Q46 55 42 55H14Q10 55 10 51V9Q10 5 14 5Z" fill="none" stroke="#374874" stroke-width="1.5" stroke-linejoin="round"></path>
+  
+  <path d="M37 5V14H46" fill="none" stroke="#374874" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"></path>
+  
+  <line x1="15" y1="21" x2="40" y2="21" stroke="#374874" stroke-width="1.5" stroke-linecap="square"></line>
+  <line x1="15" y1="27" x2="28" y2="27" stroke="#374874" stroke-width="1.5" stroke-linecap="square"></line>
+  
+  <path d="M27 32A9 9 0 1 1 18 41L15 38M18 41L21 38" fill="none" stroke="#374874" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+</svg>

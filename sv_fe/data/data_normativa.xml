@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Versiones de esquema JSON de Hacienda por documento y normativa.
+     Una versión nueva de un documento = un registro más aquí (y su rama en el builder).
+     Una normativa nueva = un sv_fe.normativa más sus esquemas.
+     "implementado" indica que el módulo sabe construir ese esquema; los demás sirven para identificar históricos. -->
+<odoo>
+    <data>
+        <record id="svfe_normativa_1_0" model="sv_fe.normativa">
+            <field name="name">Normativa 1.0</field>
+            <field name="codigo">1.0</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="svfe_normativa_2_0" model="sv_fe.normativa">
+            <field name="name">Normativa 2.0</field>
+            <field name="codigo">2.0</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="svfe_esquema_01_v1" model="sv_fe.esquema_dte">
+            <field name="name">Factura</field>
+            <field name="codigo">01</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_01_v2" model="sv_fe.esquema_dte">
+            <field name="name">Factura</field>
+            <field name="codigo">01</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_03_v1" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de crédito fiscal</field>
+            <field name="codigo">03</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_03_v2" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de crédito fiscal</field>
+            <field name="codigo">03</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_03_v3" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de crédito fiscal</field>
+            <field name="codigo">03</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_03_v4" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de crédito fiscal</field>
+            <field name="codigo">03</field>
+            <field name="version">4</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_04_v1" model="sv_fe.esquema_dte">
+            <field name="name">Nota de remisión</field>
+            <field name="codigo">04</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_04_v2" model="sv_fe.esquema_dte">
+            <field name="name">Nota de remisión</field>
+            <field name="codigo">04</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_04_v3" model="sv_fe.esquema_dte">
+            <field name="name">Nota de remisión</field>
+            <field name="codigo">04</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_04_v4" model="sv_fe.esquema_dte">
+            <field name="name">Nota de remisión</field>
+            <field name="codigo">04</field>
+            <field name="version">4</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_05_v1" model="sv_fe.esquema_dte">
+            <field name="name">Nota de crédito</field>
+            <field name="codigo">05</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_05_v2" model="sv_fe.esquema_dte">
+            <field name="name">Nota de crédito</field>
+            <field name="codigo">05</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_05_v3" model="sv_fe.esquema_dte">
+            <field name="name">Nota de crédito</field>
+            <field name="codigo">05</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_05_v4" model="sv_fe.esquema_dte">
+            <field name="name">Nota de crédito</field>
+            <field name="codigo">05</field>
+            <field name="version">4</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_06_v1" model="sv_fe.esquema_dte">
+            <field name="name">Nota de débito</field>
+            <field name="codigo">06</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_06_v2" model="sv_fe.esquema_dte">
+            <field name="name">Nota de débito</field>
+            <field name="codigo">06</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_06_v3" model="sv_fe.esquema_dte">
+            <field name="name">Nota de débito</field>
+            <field name="codigo">06</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_06_v4" model="sv_fe.esquema_dte">
+            <field name="name">Nota de débito</field>
+            <field name="codigo">06</field>
+            <field name="version">4</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_07_v1" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de retención</field>
+            <field name="codigo">07</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_07_v2" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de retención</field>
+            <field name="codigo">07</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_08_v1" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de liquidación</field>
+            <field name="codigo">08</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_08_v2" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de liquidación</field>
+            <field name="codigo">08</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_09_v1" model="sv_fe.esquema_dte">
+            <field name="name">Documento contable de liquidación</field>
+            <field name="codigo">09</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_09_v2" model="sv_fe.esquema_dte">
+            <field name="name">Documento contable de liquidación</field>
+            <field name="codigo">09</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_11_v1" model="sv_fe.esquema_dte">
+            <field name="name">Factura de exportación</field>
+            <field name="codigo">11</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_11_v2" model="sv_fe.esquema_dte">
+            <field name="name">Factura de exportación</field>
+            <field name="codigo">11</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="False"/>
+        </record>
+        <record id="svfe_esquema_11_v3" model="sv_fe.esquema_dte">
+            <field name="name">Factura de exportación</field>
+            <field name="codigo">11</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_14_v1" model="sv_fe.esquema_dte">
+            <field name="name">Factura de sujeto excluido</field>
+            <field name="codigo">14</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_14_v2" model="sv_fe.esquema_dte">
+            <field name="name">Factura de sujeto excluido</field>
+            <field name="codigo">14</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_15_v1" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de donación</field>
+            <field name="codigo">15</field>
+            <field name="version">1</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_15_v2" model="sv_fe.esquema_dte">
+            <field name="name">Comprobante de donación</field>
+            <field name="codigo">15</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_invalidacion_v2" model="sv_fe.esquema_dte">
+            <field name="name">Evento de invalidación</field>
+            <field name="codigo">invalidacion</field>
+            <field name="version">2</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_invalidacion_v3" model="sv_fe.esquema_dte">
+            <field name="name">Evento de invalidación</field>
+            <field name="codigo">invalidacion</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+        </record>
+        <record id="svfe_esquema_contingencia_v3" model="sv_fe.esquema_dte">
+            <field name="name">Evento de contingencia</field>
+            <field name="codigo">contingencia</field>
+            <field name="version">3</field>
+            <field name="normativa_id" ref="svfe_normativa_1_0"/>
+            <field name="implementado" eval="True"/>
+            <field name="version_envio">2</field>
+        </record>
+        <record id="svfe_esquema_contingencia_v4" model="sv_fe.esquema_dte">
+            <field name="name">Evento de contingencia</field>
+            <field name="codigo">contingencia</field>
+            <field name="version">4</field>
+            <field name="normativa_id" ref="svfe_normativa_2_0"/>
+            <field name="implementado" eval="True"/>
+            <field name="version_envio">2</field>
+        </record>
+
+        <!-- Empresas existentes sin normativa: 1.0 si ya emitieron DTE, la más reciente si no. -->
+        <function model="res.company" name="_fe_inicializar_normativa"/>
+    </data>
+</odoo>

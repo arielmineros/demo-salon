@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Horas nocturnas del turno: automáticas, sin aprobación -->
+    <record id="sv_night_shift_view_list" model="ir.ui.view">
+        <field name="name">sv.night.shift.list</field>
+        <field name="model">sv.night.shift</field>
+        <field name="arch" type="xml">
+            <list create="False" delete="False">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="date"/>
+                <field name="resource_calendar_id" optional="show"/>
+                <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                <field name="check_out" widget="datetime" options="{'show_date': False}"/>
+                <field name="hours" widget="float_time" sum="Total"/>
+                <field name="close_id" optional="hide"/>
+                <field name="quincena" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_night_shift_view_search" model="ir.ui.view">
+        <field name="name">sv.night.shift.search</field>
+        <field name="model">sv.night.shift</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="quincena"/>
+                <field name="close_id"/>
+                <filter name="date" string="Fecha" date="date"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_quincena" string="Quincena" context="{'group_by': 'quincena'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_night_shift_action" model="ir.actions.act_window">
+        <field name="name">Horas nocturnas</field>
+        <field name="res_model">sv.night.shift</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'search_default_group_quincena': 1, 'search_default_group_employee': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay horas nocturnas</p>
+            <p>Lo marcado dentro del turno entre las 19:00 y las 06:00 de los empleados con "Aplicar horas
+                nocturnas". Se calculan solas y pasan a la planilla sin aprobación.</p>
+        </field>
+    </record>
+</odoo>

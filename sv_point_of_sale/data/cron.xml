@@ -1,0 +1,17 @@
+<odoo>
+    <data >
+
+        <record id="mi_cron_planificado" model="ir.cron">
+            <field name="name">Tramitar Facturas DTE</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">model.tramitarDtes()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="bus_channel_dte_errors" model="bus.bus">
+            <field name="channel">dte_errors_channel</field>
+        </record>
+    </data>
+</odoo>

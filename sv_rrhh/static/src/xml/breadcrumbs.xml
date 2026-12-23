@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Odoo 18 deja en inglés el tooltip de la ruta ("Back to …"): se usa el texto traducible del componente -->
+    <t t-inherit="web.Breadcrumbs" t-inherit-mode="extension">
+        <xpath expr="//a[@t-att-data-tooltip]" position="attributes">
+            <attribute name="t-att-data-tooltip">getBreadcrumbTooltip(breadcrumb)</attribute>
+        </xpath>
+    </t>
+</templates>

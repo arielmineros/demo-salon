@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_tipo_establecimiento_1" model="sv_fe.tipo_establecimiento">
+            <field name="name">Sucursal</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_tipo_establecimiento_2" model="sv_fe.tipo_establecimiento">
+            <field name="name">Casa Matriz</field>
+            <field name="codigo">02</field>
+        </record>
+        <record id="svfe_tipo_establecimiento_3" model="sv_fe.tipo_establecimiento">
+            <field name="name">Bodega</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_tipo_establecimiento_4" model="sv_fe.tipo_establecimiento">
+            <field name="name">Patio</field>
+            <field name="codigo">07</field>
+        </record>
+
+    </data>
+</odoo>

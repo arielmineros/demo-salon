@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Multi-company isolation for subscription plans -->
+    <record id="sale_subscription_plan_company_rule" model="ir.rule">
+        <field name="name">Plan de suscripción: multi-compañía</field>
+        <field name="model_id" ref="model_sale_subscription_plan"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="sale_order_log_company_rule" model="ir.rule">
+        <field name="name">Registro de MRR: multi-compañía</field>
+        <field name="model_id" ref="model_sale_order_log"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

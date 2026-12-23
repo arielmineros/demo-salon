@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="actions_cotizaciones_ipcomla" model="ir.actions.act_window">
+        <field name="name">Cotizaciones </field>
+        <field name="res_model">sv.cotizaciones</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_cotizaciones_list_views"/>
+    </record>
+
+    <menuitem id="menu_cotizaciones_ipcom" name="Cotizaciones" sequence="22" action="actions_cotizaciones_ipcomla" web_icon="sv_cotizaciones,static/src/img/img.png"/>
+
+</odoo> 

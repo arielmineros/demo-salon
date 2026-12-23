@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_attendance_close_view_list" model="ir.ui.view">
+        <field name="name">sv.attendance.close.list</field>
+        <field name="model">sv.attendance.close</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'approved'">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="pay_date_from" optional="hide"/>
+                <field name="pay_date_to" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_attendance_close_view_form" model="ir.ui.view">
+        <field name="name">sv.attendance.close.form</field>
+        <field name="model">sv.attendance.close</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Calcular"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Aprobar cierre" class="btn-primary"
+                            invisible="state != 'draft'"
+                            confirm="Al aprobar, las llegadas tarde, faltas y horas extra de estas fechas quedan fijas y pasan a la nómina. Las horas extra que sigan por revisar quedarán rechazadas. ¿Continuar?"/>
+                    <button name="action_draft" type="object" string="Volver a borrador"
+                            invisible="state != 'approved'"/>
+                    <button name="action_print_personnel_actions" type="object" string="Imprimir acciones de personal"
+                            icon="fa-print" invisible="not late_count and not absence_count"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_cards" type="object" class="oe_stat_button" icon="fa-th-large">
+                            <field name="employee_count" widget="statinfo" string="Por empleado"/>
+                        </button>
+                        <button name="action_view_late" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="late_count" widget="statinfo" string="Llegadas tarde"/>
+                        </button>
+                        <button name="action_view_absences" type="object" class="oe_stat_button" icon="fa-user-times">
+                            <field name="absence_count" widget="statinfo" string="Faltas"/>
+                        </button>
+                        <button name="action_view_overtime" type="object" class="oe_stat_button" icon="fa-hourglass-half">
+                            <field name="overtime_pending_count" widget="statinfo" string="H. extra por revisar"/>
+                        </button>
+                        <button name="action_view_night_shift" type="object" class="oe_stat_button" icon="fa-moon-o">
+                            <field name="night_hours" widget="statinfo" string="Horas nocturnas"/>
+                        </button>
+                        <button name="action_view_other_deductions" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="other_deduction_count" widget="statinfo" string="Otros descuentos"/>
+                        </button>
+                        <button name="action_view_leaves" type="object" class="oe_stat_button" icon="fa-plane">
+                            <field name="leave_count" widget="statinfo" string="Permisos"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <div class="text-muted fs-5"><field name="attendance_period" readonly="1"/></div>
+                        <div class="text-warning" invisible="not carryover_text or state != 'draft'">
+                            <i class="fa fa-info-circle" title="Días después del corte"/> <field name="carryover_text" readonly="1" class="oe_inline"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Asistencia">
+                            <field name="date_to" readonly="state != 'draft'" class="fw-bold"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Planilla">
+                            <field name="pay_period"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="approved_by_id" invisible="state != 'approved'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                        Las llegadas tarde, faltas y horas extra hasta la <strong>fecha de corte</strong> se aplican en la
+                        planilla de esta quincena. Mueve la fecha de corte según el día de pago (el cierre se aprueba a partir
+                        del día siguiente al corte). Se calcula solo cada noche (<strong>Calcular</strong> lo actualiza al momento).
+                        <strong>1.</strong> Revisa por empleado o en los botones de arriba: justifica lo que no se debe descontar
+                        (queda como permiso en Ausencias) y aprueba las horas extra que se pagan.
+                        <strong>2.</strong> Imprime las acciones de personal para firma.
+                        <strong>3.</strong> <strong>Aprueba</strong> el cierre después de la fecha de corte: queda fijo, la nómina toma
+                        de aquí los minutos tarde, las faltas y las horas extra (las no aprobadas se rechazan) y se abre
+                        solo el cierre siguiente.
+                    </div>
+                    <notebook>
+                        <page string="Resumen" name="summary">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="department_id" optional="show"/>
+                                    <field name="late_days" optional="show" sum="Total"/>
+                                    <field name="late_minutes" sum="Total"/>
+                                    <field name="late_deducted_minutes" sum="Total"
+                                           decoration-danger="late_deducted_minutes > 0"/>
+                                    <field name="absence_days" sum="Total" decoration-danger="absence_days > 0"/>
+                                    <field name="overtime_day_hours" widget="float_time" sum="Total"/>
+                                    <field name="overtime_night_hours" widget="float_time" sum="Total"/>
+                                    <field name="overtime_hours" widget="float_time" sum="Total" optional="hide"/>
+                                    <field name="night_shift_hours" widget="float_time" sum="Total"/>
+                                    <field name="night_hours" widget="float_time" sum="Total"/>
+                                    <field name="holiday_hours" widget="float_time" sum="Total" optional="show"/>
+                                    <field name="overtime_pending_hours" widget="float_time" sum="Total"
+                                           decoration-warning="overtime_pending_hours > 0"/>
+                                    <field name="leave_days" string="Permisos (días)" sum="Total" optional="show"/>
+                                    <button name="action_print" type="object" icon="fa-print" title="Imprimir acción de personal"
+                                            invisible="not late_days and not absence_days"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Llegadas tarde" name="late">
+                            <field name="late_ids" readonly="1">
+                                <list decoration-muted="state == 'justified'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="date"/>
+                                    <field name="scheduled_start" string="Entrada" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="late_hours" widget="float_time" sum="Total"/>
+                                    <field name="minutes" optional="hide" sum="Total"/>
+                                    <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                                           decoration-success="state == 'justified'"/>
+                                    <field name="leave_type_id" optional="show"/>
+                                    <field name="justification" optional="show"/>
+                                    <button name="action_justify" type="object" string="Justificar" icon="fa-check"
+                                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                                    <button name="action_unjustify" type="object" string="Quitar" icon="fa-undo"
+                                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                                            confirm="Se rechazará el permiso en Ausencias y la llegada tarde volverá a contar. ¿Continuar?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Faltas" name="absences">
+                            <field name="absence_ids" readonly="1">
+                                <list decoration-muted="state == 'justified'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="date"/>
+                                    <field name="resource_calendar_id" optional="show"/>
+                                    <field name="scheduled_hours" widget="float_time"/>
+                                    <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                                           decoration-success="state == 'justified'"/>
+                                    <field name="leave_type_id" optional="show"/>
+                                    <field name="justification" optional="show"/>
+                                    <button name="action_justify" type="object" string="Justificar" icon="fa-check"
+                                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                                    <button name="action_unjustify" type="object" string="Quitar" icon="fa-undo"
+                                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                                            confirm="Se rechazará el permiso en Ausencias y la falta volverá a contar. ¿Continuar?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horas extra" name="overtime">
+                            <div class="d-flex justify-content-end mb-2" invisible="state != 'draft' or not overtime_pending_count">
+                                <button name="action_approve_all_overtime" type="object" icon="fa-check-square-o"
+                                        string="Aprobar todas las que están por revisar" class="btn-secondary"
+                                        confirm="Se aprobarán TODAS las horas extra por revisar de este cierre, con las horas marcadas después del turno. ¿Continuar?"/>
+                            </div>
+                            <field name="overtime_ids" readonly="1">
+                                <list decoration-muted="state == 'refused'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="date"/>
+                                    <field name="kind"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_out" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="proposed_day_hours" widget="float_time" sum="Total"/>
+                                    <field name="proposed_night_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_day_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_night_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_hours" widget="float_time" sum="Total" optional="hide"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'proposed'"
+                                           decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+                                    <field name="note" optional="show"/>
+                                    <button name="action_review_approve" type="object" string="Aprobar" icon="fa-check"
+                                            invisible="state != 'proposed' or locked"/>
+                                    <button name="action_review_refuse" type="object" string="Rechazar" icon="fa-times"
+                                            invisible="state != 'proposed' or locked"/>
+                                    <button name="action_reset" type="object" string="Revisar de nuevo" icon="fa-undo"
+                                            invisible="state == 'proposed' or locked"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horas nocturnas" name="night_shift">
+                            <field name="night_shift_ids" readonly="1">
+                                <list>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="date"/>
+                                    <field name="resource_calendar_id" optional="show"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_out" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="hours" widget="float_time" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Otros descuentos" name="other_deductions">
+                            <field name="other_deduction_amount" invisible="1"/>
+                            <field name="other_deduction_draft_count" invisible="1"/>
+                            <div class="d-flex justify-content-end mb-2"
+                                 invisible="state != 'draft' or not other_deduction_draft_count">
+                                <button name="action_approve_all_other_deductions" type="object" icon="fa-check-square-o"
+                                        string="Aprobar todos los que están en borrador" class="btn-secondary"
+                                        confirm="Se aprobarán TODOS los otros descuentos en borrador de este cierre. ¿Continuar?"/>
+                            </div>
+                            <field name="other_deduction_ids" readonly="state != 'draft'">
+                                <list decoration-muted="state == 'cancel'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="date"/>
+                                    <field name="type_id"/>
+                                    <field name="name"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                                           decoration-success="state == 'approved'" decoration-muted="state == 'cancel'"/>
+                                    <button name="action_approve" type="object" string="Aprobar" icon="fa-check"
+                                            invisible="state != 'draft' or locked"/>
+                                    <button name="action_cancel" type="object" string="Cancelar" icon="fa-times"
+                                            invisible="state == 'cancel' or locked"/>
+                                    <button name="action_draft" type="object" string="Volver a borrador" icon="fa-undo"
+                                            invisible="state == 'draft' or locked"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Permisos" name="leaves">
+                            <field name="leave_ids" readonly="1">
+                                <list>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="holiday_status_id"/>
+                                    <field name="request_date_from"/>
+                                    <field name="request_date_to"/>
+                                    <field name="number_of_days" sum="Total"/>
+                                    <field name="private_name" string="Motivo" optional="show"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'validate'"
+                                           decoration-warning="state in ('confirm', 'validate1')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_attendance_close_view_search" model="ir.ui.view">
+        <field name="name">sv.attendance.close.search</field>
+        <field name="model">sv.attendance.close</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="Aprobados" domain="[('state', '=', 'approved')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_attendance_close_action" model="ir.actions.act_window">
+        <field name="name">Cierres de quincena</field>
+        <field name="res_model">sv.attendance.close</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el cierre de la quincena</p>
+            <p>En el cierre se revisan las llegadas tarde, faltas, horas extra y permisos de la quincena. La
+                nómina solo toma lo que está en un cierre aprobado.</p>
+        </field>
+    </record>
+</odoo>

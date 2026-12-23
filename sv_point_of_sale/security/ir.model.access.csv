@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_partner_public,res.partner public,base.model_res_partner,base.group_public,1,0,0,0
+access_pos_kitchen_ticket_pos_user,pos.kitchen.ticket pos user,model_pos_kitchen_ticket,point_of_sale.group_pos_user,1,1,1,1
+access_pos_kitchen_ticket_pos_manager,pos.kitchen.ticket pos manager,model_pos_kitchen_ticket,point_of_sale.group_pos_manager,1,1,1,1
+access_pos_stock_alert_pos_user,pos.stock.alert pos user,model_pos_stock_alert,point_of_sale.group_pos_user,1,0,0,0
+access_pos_stock_alert_pos_manager,pos.stock.alert pos manager,model_pos_stock_alert,point_of_sale.group_pos_manager,1,1,1,1
+access_sv_product_extra_user,sv.product.extra user,model_sv_product_extra,base.group_user,1,0,0,0
+access_sv_product_extra_pos_manager,sv.product.extra pos manager,model_sv_product_extra,point_of_sale.group_pos_manager,1,1,1,1
+access_sv_product_extra_system,sv.product.extra system,model_sv_product_extra,base.group_system,1,1,1,1
+access_sv_pos_screen_pos_user,sv.pos.screen pos user,model_sv_pos_screen,point_of_sale.group_pos_user,1,0,0,0
+access_sv_pos_screen_pos_manager,sv.pos.screen pos manager,model_sv_pos_screen,point_of_sale.group_pos_manager,1,1,1,1
+access_sv_pos_screen_stage_pos_user,sv.pos.screen.stage pos user,model_sv_pos_screen_stage,point_of_sale.group_pos_user,1,0,0,0
+access_sv_pos_screen_stage_pos_manager,sv.pos.screen.stage pos manager,model_sv_pos_screen_stage,point_of_sale.group_pos_manager,1,1,1,1
+access_sv_extra_catalog_user,sv.extra.catalog user,model_sv_extra_catalog,base.group_user,1,0,0,0
+access_sv_extra_catalog_pos_manager,sv.extra.catalog pos manager,model_sv_extra_catalog,point_of_sale.group_pos_manager,1,1,1,1
+access_sv_extra_catalog_system,sv.extra.catalog system,model_sv_extra_catalog,base.group_system,1,1,1,1

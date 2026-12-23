@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_retention_record_list" model="ir.ui.view">
+        <field name="name">sv.retention.record.list</field>
+        <field name="model">sv.retention.record</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'"
+                  decoration-success="state in ('declared', 'paid')">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirmar"/>
+                    <button name="action_post" type="object" string="Contabilizar"/>
+                </header>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="beneficiary_name"/>
+                <field name="beneficiary_nit" optional="show"/>
+                <field name="beneficiary_dui" optional="hide"/>
+                <field name="retention_type_id" optional="show"/>
+                <field name="income_code_id" optional="show"/>
+                <field name="origin" optional="show"/>
+                <field name="invoice_id" optional="show"/>
+                <field name="payslip_ref" optional="hide"/>
+                <field name="period_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="base_amount" sum="Total base"/>
+                <field name="rate" optional="show"/>
+                <field name="amount" sum="Total retenido"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state in ('confirmed', 'included')"
+                       decoration-success="state in ('posted', 'declared', 'paid')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_record_form" model="ir.ui.view">
+        <field name="name">sv.retention.record.form</field>
+        <field name="model">sv.retention.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirmar" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_post" type="object" string="Contabilizar" class="oe_highlight"
+                            invisible="state != 'confirmed' or origin == 'invoice'"/>
+                    <button name="action_reverse" type="object" string="Revertir asiento"
+                            invisible="state != 'posted' or not move_generated"
+                            confirm="Se generará el asiento de reversión. ¿Continuar?"/>
+                    <button name="action_draft" type="object" string="Volver a borrador"
+                            invisible="state not in ('confirmed', 'cancel') or origin == 'invoice'"/>
+                    <button name="action_cancel" type="object" string="Cancelar"
+                            invisible="state in ('cancel', 'included', 'declared', 'paid') or origin == 'invoice'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,posted,included,declared,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="not move_id" string="Asiento"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Beneficiario">
+                            <field name="partner_id" readonly="state != 'draft' or origin != 'manual'"/>
+                            <field name="employee_id" readonly="1" invisible="not employee_id"/>
+                            <field name="beneficiary_name" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="beneficiary_nit" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="beneficiary_dui" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="domicile" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="country_code" readonly="state != 'draft' or origin == 'invoice'"/>
+                        </group>
+                        <group string="Retención">
+                            <field name="origin"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="date" readonly="state != 'draft' or origin != 'manual'"/>
+                            <field name="retention_type_id" readonly="state != 'draft' or origin == 'invoice'"
+                                   required="origin != 'payroll'"/>
+                            <field name="income_code_id" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="tax_classification" readonly="state != 'draft' or origin == 'invoice'"/>
+                            <field name="period_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="move_generated" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Montos" name="amounts">
+                            <group>
+                                <group>
+                                    <field name="base_amount" readonly="state != 'draft' or origin == 'invoice'"/>
+                                    <field name="rate" readonly="state != 'draft' or origin == 'invoice'"/>
+                                    <field name="amount" readonly="state != 'draft' or origin == 'invoice'"/>
+                                    <field name="bonus_amount" readonly="state != 'draft' or origin == 'invoice'"/>
+                                </group>
+                                <group string="Nómina" invisible="origin != 'payroll'">
+                                    <field name="aguinaldo_exempt" readonly="state != 'draft'"/>
+                                    <field name="aguinaldo_taxed" readonly="state != 'draft'"/>
+                                    <field name="afp_amount" readonly="state != 'draft'"/>
+                                    <field name="isss_amount" readonly="state != 'draft'"/>
+                                    <field name="ipsfa_amount" readonly="state != 'draft'"/>
+                                    <field name="inpep_amount" readonly="state != 'draft'"/>
+                                    <field name="cefafa_amount" readonly="state != 'draft'"/>
+                                    <field name="bienestar_amount" readonly="state != 'draft'"/>
+                                    <field name="isss_ivm_amount" readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Anexo F-14" name="f14">
+                            <group>
+                                <group string="Columnas S a V">
+                                    <field name="operation_type" readonly="state != 'draft' and origin != 'invoice'"/>
+                                    <field name="f14_classification" readonly="state != 'draft' and origin != 'invoice'"/>
+                                    <field name="sector" readonly="state != 'draft' and origin != 'invoice'"/>
+                                    <field name="cost_type" readonly="state != 'draft' and origin != 'invoice'"/>
+                                </group>
+                                <group string="Período">
+                                    <field name="period_code"/>
+                                    <field name="year"/>
+                                    <field name="month"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Documentos y contabilidad" name="documents">
+                            <group>
+                                <group string="Origen">
+                                    <field name="invoice_id" readonly="state != 'draft' or origin != 'manual'"/>
+                                    <field name="move_line_id" invisible="origin != 'invoice'"/>
+                                    <field name="payment_ids" widget="many2many_tags" invisible="not invoice_id"/>
+                                    <field name="payslip_id" invisible="origin != 'payroll'"
+                                           groups="om_hr_payroll.group_hr_payroll_user"/>
+                                    <field name="payslip_ref" invisible="origin != 'payroll'"/>
+                                </group>
+                                <group string="Asiento">
+                                    <field name="move_id"/>
+                                    <field name="reversal_move_id" invisible="not reversal_move_id"/>
+                                    <field name="liability_account_id" readonly="state != 'draft' or origin != 'manual'"/>
+                                    <field name="counterpart_account_id" invisible="origin != 'manual'"
+                                           readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Observaciones" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_record_search" model="ir.ui.view">
+        <field name="name">sv.retention.record.search</field>
+        <field name="model">sv.retention.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="beneficiary_name"/>
+                <field name="beneficiary_nit"/>
+                <field name="partner_id"/>
+                <field name="employee_id"/>
+                <field name="retention_type_id"/>
+                <field name="income_code_id"/>
+                <field name="invoice_id"/>
+                <field name="period_id"/>
+                <filter name="draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <filter name="pending" string="Sin declarar" domain="[('state', 'in', ('confirmed', 'posted'))]"/>
+                <filter name="declared" string="Declaradas" domain="[('state', 'in', ('declared', 'paid'))]"/>
+                <filter name="not_cancel" string="No canceladas" domain="[('state', '!=', 'cancel')]"/>
+                <separator/>
+                <filter name="from_invoice" string="Proveedores" domain="[('origin', '=', 'invoice')]"/>
+                <filter name="from_payroll" string="Nómina" domain="[('origin', '=', 'payroll')]"/>
+                <filter name="from_manual" string="Manuales" domain="[('origin', '=', 'manual')]"/>
+                <separator/>
+                <filter name="filter_date" string="Fecha" date="date"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_period" string="Período" context="{'group_by': 'period_code'}"/>
+                    <filter name="group_partner" string="Beneficiario" context="{'group_by': 'beneficiary_name'}"/>
+                    <filter name="group_type" string="Tipo de retención" context="{'group_by': 'retention_type_id'}"/>
+                    <filter name="group_code" string="Código de ingreso" context="{'group_by': 'income_code_id'}"/>
+                    <filter name="group_classification" string="Clasificación" context="{'group_by': 'tax_classification'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Compañía" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_record_pivot" model="ir.ui.view">
+        <field name="name">sv.retention.record.pivot</field>
+        <field name="model">sv.retention.record</field>
+        <field name="arch" type="xml">
+            <pivot string="Retenciones de renta">
+                <field name="period_code" type="col"/>
+                <field name="tax_classification" type="row"/>
+                <field name="amount" type="measure"/>
+                <field name="base_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_record" model="ir.actions.act_window">
+        <field name="name">Retenciones</field>
+        <field name="res_model">sv.retention.record</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_not_cancel': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay retenciones</p>
+            <p>Las de proveedores se registran al publicar la factura con el impuesto de ISR; las de nómina se generan
+                desde los recibos confirmados. También puede registrar una retención manual.</p>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_record_invoice" model="ir.actions.act_window">
+        <field name="name">Retenciones de proveedores</field>
+        <field name="res_model">sv.retention.record</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('origin', 'in', ('invoice', 'manual'))]</field>
+        <field name="context">{'search_default_not_cancel': 1, 'default_origin': 'manual'}</field>
+    </record>
+
+    <record id="action_sv_retention_record_payroll" model="ir.actions.act_window">
+        <field name="name">Retenciones de nómina</field>
+        <field name="res_model">sv.retention.record</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('origin', '=', 'payroll')]</field>
+        <field name="context">{'search_default_not_cancel': 1, 'create': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sv_point_of_sale.KeyCapture">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <t t-foreach="codes" t-as="code" t-key="code">
+                <span class="badge text-bg-secondary fs-6 d-inline-flex align-items-center gap-2">
+                    <t t-esc="label(code)"/>
+                    <a t-if="!props.readonly" href="#" class="text-white text-decoration-none" title="Quitar"
+                       t-on-click.prevent="() => this.remove(code)">×</a>
+                </span>
+            </t>
+            <span t-if="!codes.length and !state.capturing" class="text-muted">Sin tecla</span>
+            <button t-if="canAdd" type="button" class="btn btn-sm btn-outline-primary" t-on-click="start">
+                + Agregar tecla
+            </button>
+            <span t-if="state.capturing" class="badge text-bg-warning fs-6">Pulse la tecla…</span>
+            <button t-if="state.capturing" type="button" class="btn btn-sm btn-link" t-on-click="stop">Cancelar</button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="afp_confia" model="sv.afp">
+        <field name="name">AFP Confía</field>
+        <field name="code">COF</field>
+        <field name="regime">afp</field>
+    </record>
+    <record id="afp_crecer" model="sv.afp">
+        <field name="name">AFP Crecer</field>
+        <field name="code">MAX</field>
+        <field name="regime">afp</field>
+    </record>
+    <record id="afp_ipsfa" model="sv.afp">
+        <field name="name">IPSFA</field>
+        <field name="regime">ipsfa</field>
+    </record>
+</odoo>

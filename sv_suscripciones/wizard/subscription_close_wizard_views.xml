@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="subscription_close_wizard_form" model="ir.ui.view">
+        <field name="name">sv.subscription.close.wizard.form</field>
+        <field name="model">sv.subscription.close.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cerrar suscripción">
+                <p class="text-muted">
+                    Vas a cerrar esta suscripción. Indica la razón para llevar el
+                    control de cancelaciones (churn).
+                </p>
+                <group>
+                    <field name="order_id" invisible="1"/>
+                    <field name="close_reason_id"/>
+                    <field name="end_date"/>
+                </group>
+                <footer>
+                    <button name="action_close" string="Cerrar suscripción"
+                            type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" special="cancel"
+                            class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

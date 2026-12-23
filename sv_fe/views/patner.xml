@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+        <record id="fe_partner_form" model="ir.ui.view">
+            <field name="name">fe_partner_form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Factura Electronica">
+                        <group>
+                            <field name="fe_municipio_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="fe_departamento_mh_id" invisible="1"/>
+                            <field name="fe_distrito_id" options="{'no_create': True, 'no_open': True}"
+                                   readonly="not fe_municipio_id"/>
+                            <field name="fe_actividad_id" />
+                            <field name="fe_identificacion_id" />
+                            <field name="fe_tipo_persona_id" />
+                            <field name="fe_domicilio_id" />
+                        </group>
+                        <group>
+                            <group string="Anexos - Ventas">
+                                <field name="tipo_ingresodte" />
+                                <field name="tipo_operaciondte" />
+                            </group>
+                            <group string="Anexos - Compras">
+                                <field name="tipo_operaciondte_compras" />
+                                <field name="clasificacion" />
+                                <field name="tipo_costo_gasto" />
+                                <field name="sector" />
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='giro']" position="after">
+                        <separator string="Datos para Extranajeros" />
+                        <field name="otrodoc" />
+                        <field name="pasaporte" />
+                        <field name="carnet_residente" />
+
+                </xpath> 
+
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Definición del reporte QWeb -->
+    <record id="action_aging_report" model="ir.actions.report">
+        <field name="name">Estado de Cuentas Por Cobrar</field>
+        <field name="model">aging.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_reportes_pandas.aging_report_template</field>
+        <field name="report_file">sv_reportes_pandas.aging_report_template</field>
+        <field name="print_report_name">'Estado_Cuentas_Por_Cobrar_' +
+            (object.date_to.strftime('%Y%m%d') if object.date_to else '')</field>
+        <field name="binding_model_id" ref="model_aging_report_wizard" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Template del reporte -->
+    <template id="aging_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Encabezado del reporte -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="text-center">Estado de Cuentas Por Cobrar</h2>
+                            <h4 class="text-center text-muted">
+                                <t t-esc="company_name" />
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Información del reporte -->
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Período:</strong> 
+                            <t t-esc="date_from" /> - <t t-esc="date_to" />
+                        </div>
+                        <div class="col-6">
+                            <strong>Cliente:</strong>
+                            <t t-esc="partner_name" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-4">
+                            <strong>Agrupación:</strong> Períodos de <t t-esc="period_length" />
+                            días </div>
+                        <div class="col-4">
+                            <strong>Nivel de detalle:</strong>
+                            <t t-if="show_invoice_detail">
+                                <span class="text-info">Con detalle de facturas</span>
+                            </t>
+                            <t t-else="">
+                                <span class="text-muted">Solo resumen</span>
+                            </t>
+                        </div>
+                        <div class="col-4">
+                            <strong>Fecha del reporte:</strong>
+                            <t
+                                t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')" />
+                        </div>
+                    </div>
+
+                    <!-- Leyenda para el detalle de facturas -->
+                    <t t-if="show_invoice_detail">
+                        <div class="row mb-2">
+                            <div class="col-12">
+                                <small class="text-muted">
+                                    <i class="fa fa-info-circle mr-1" />
+                                    <span
+                                        class="bg-info text-white px-2 py-1 rounded">■</span>
+                                    Resumen por cliente <span class="ml-3">
+                                        <i class="fa fa-file-text-o mr-1" /> Detalle de facturas
+                                    individuales </span>
+                                </small>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Tabla principal -->
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center" style="width: 25%;">Cliente</th>
+                                <th class="text-center" style="width: 12%;">Total Pendiente</th>
+                                <t t-if="include_not_due">
+                                    <th class="text-center" style="width: 12%;">No Vencido</th>
+                                </t>
+                                <t t-foreach="period_headers" t-as="period">
+                                    <th class="text-center" style="width: 12%;">
+                                        <t
+                                            t-esc="totals.get('periods', {}).get(period, {}).get('days_range', '')" />
+                                        días </th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="partners_data" t-as="partner_data">
+                                <!-- Fila del cliente (resumen) -->
+                                <tr class="table-info">
+                                    <td>
+                                        <strong
+                                            t-esc="partner_data.get('partner', {}).get('name', '')" />
+                                        <br />
+                                        <small class="text-muted"> NIT: <t
+                                                t-esc="partner_data.get('partner', {}).get('vat', 'N/A')" />
+                                        </small>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>$<t
+                                                t-esc="'{:,.2f}'.format(partner_data.get('total_due', 0))" /></strong>
+                                    </td>
+                                    <t t-if="include_not_due">
+                                        <td class="text-right"> $<t
+                                                t-esc="'{:,.2f}'.format(partner_data.get('not_due', 0))" />
+                                        </td>
+                                    </t>
+                                    <t t-foreach="period_headers" t-as="period">
+                                        <td class="text-right">
+                                            <t t-set="amount"
+                                                t-value="partner_data.get('periods', {}).get(period, {}).get('amount', 0.0)" />
+                                            <span t-att-class="'text-danger' if amount > 0 else ''">
+                                                $<t t-esc="'{:,.2f}'.format(amount)" />
+                                            </span>
+                                        </td>
+                                    </t>
+                                </tr>
+
+                                <!-- Detalle de facturas si está habilitado -->
+                                <t t-if="show_invoice_detail">
+                                    <t t-foreach="partner_data.get('invoices', [])" t-as="invoice">
+                                        <tr class="small">
+                                            <td class="pl-4">
+                                                <i class="fa fa-file-text-o mr-2" />
+                                                <t t-esc="invoice.get('name', '')" />
+                                                <t t-if="invoice.get('control')">
+                                                    <br />
+                                                    <small class="text-primary">
+                                                        <strong>Control:</strong>
+                                                        <t t-esc="invoice.get('control', '')" />
+                                                    </small>
+                                                </t>
+                                                <br />
+                                                <small class="text-muted"> Fecha: <t
+                                                        t-esc="invoice.get('invoice_date', '')" />
+                                                    <t
+                                                        t-if="invoice.get('invoice_date_due')"> |
+                                                    Vence: <t
+                                                            t-esc="invoice.get('invoice_date_due', '')" />
+                                                    </t>
+                                                    <t
+                                                        t-if="invoice.get('days_overdue', 0) > 0"> | <span
+                                                            class="text-danger">Vencida hace <t
+                                                                t-esc="invoice.get('days_overdue', 0)" />
+                                                    días</span>
+                                                    </t>
+                                                </small>
+                                            </td>
+                                            <td class="text-right"> $<t
+                                                    t-esc="'{:,.2f}'.format(invoice.get('amount_residual', 0))" />
+                                            </td>
+                                            <t t-if="include_not_due">
+                                                <td class="text-right">
+                                                    <t
+                                                        t-if="invoice.get('period_classification') == 'not_due'">
+                                                        $<t
+                                                            t-esc="'{:,.2f}'.format(invoice.get('amount_residual', 0))" />
+                                                    </t>
+                                                </td>
+                                            </t>
+                                            <t t-foreach="period_headers" t-as="period">
+                                                <td class="text-right">
+                                                    <t
+                                                        t-if="invoice.get('period_classification') == period">
+                                                        <span class="text-danger"> $<t
+                                                                t-esc="'{:,.2f}'.format(invoice.get('amount_residual', 0))" />
+                                                        </span>
+                                                    </t>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </tbody>
+
+                        <!-- Fila de totales -->
+                        <tfoot class="table-secondary">
+                            <tr>
+                                <th>TOTALES</th>
+                                <th class="text-right">
+                                    <strong>$<t t-esc="'{:,.2f}'.format(totals.get('total_due', 0))" /></strong>
+                                </th>
+                                <t t-if="include_not_due">
+                                    <th class="text-right">
+                                        <strong>$<t
+                                                t-esc="'{:,.2f}'.format(totals.get('not_due', 0))" /></strong>
+                                    </th>
+                                </t>
+                                <t t-foreach="period_headers" t-as="period">
+                                    <th class="text-right">
+                                        <strong>$<t
+                                                t-esc="'{:,.2f}'.format(totals.get('periods', {}).get(period, {}).get('amount', 0))" /></strong>
+                                    </th>
+                                </t>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <!-- Resumen estadístico -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h5>Resumen por Antigüedad</h5>
+                            <div class="row">
+                                <t t-if="include_not_due">
+                                    <div class="col-3">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title text-success">No Vencido</h6>
+                                                <h4 class="text-success"> $<t
+                                                        t-esc="'{:,.2f}'.format(totals.get('not_due', 0))" />
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-foreach="period_headers" t-as="period">
+                                    <div class="col-3">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title text-warning">
+                                                    <t
+                                                        t-esc="totals.get('periods', {}).get(period, {}).get('days_range', '')" />
+                                                    días </h6>
+                                                <h4 class="text-danger"> $<t
+                                                        t-esc="'{:,.2f}'.format(totals.get('periods', {}).get(period, {}).get('amount', 0))" />
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie de página con información adicional -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <hr />
+                            <p class="text-muted small">
+                                <strong>Notas:</strong><br /> • Este reporte muestra únicamente
+                                facturas con saldo pendiente por cobrar.<br /> • Los períodos se
+                                calculan desde la fecha de vencimiento de cada factura.<br /> • Las
+                                facturas sin fecha de vencimiento utilizan la fecha de emisión.<br />
+                                • Generado el <t
+                                    t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y a las %H:%M')" />
+                                .
+                            </p>
+                        </div>
+                        <!-- Agregar después del div con la información del reporte -->
+                        <div class="row mb-3" t-if="estado_fecha">
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle mr-2" />
+            <strong>Estado Histórico:</strong>
+                                    Este reporte muestra el estado de cuenta a la fecha <t
+                                        t-esc="date_to" />, considerando únicamente los pagos
+                                    realizados hasta esa fecha. </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

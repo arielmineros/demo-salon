@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hoja de liquidación (nóminas con estructura de liquidación) -->
+    <template id="report_payslip_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="employee" t-value="o.employee_id"/>
+                    <t t-set="net" t-value="o._sv_settlement_total()"/>
+                    <div class="page" style="font-size: 13px;">
+                        <h4 class="text-center mb-4">HOJA DE LIQUIDACIÓN</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td class="w-50"><strong>Empleado:</strong> <span t-field="employee.name"/></td>
+                                <td><strong>DUI:</strong> <span t-out="employee._sv_dui_formateado()"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cargo:</strong> <span t-field="employee.job_id.name"/></td>
+                                <td><strong>Departamento:</strong> <span t-field="employee.department_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fecha de ingreso:</strong> <span t-esc="o._sv_format_date(o._sv_service_start_date())"/></td>
+                                <td><strong>Fecha de salida:</strong> <span t-esc="o._sv_format_date(o._sv_departure_date())"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Salario mensual:</strong> <span t-field="o.contract_id.wage"/></td>
+                                <td><strong>Motivo de salida:</strong> <span t-field="o.employee_id.departure_reason_id.name"/></td>
+                            </tr>
+                        </table>
+
+                        <t t-set="receipt_lines" t-value="o._sv_receipt_lines()"/>
+                        <table class="table table-sm table-bordered mt-3">
+                            <thead class="table-light">
+                                <tr><th>Concepto</th><th class="text-end">Días</th><th class="text-end">Monto</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="receipt_lines[0] | receipt_lines[1]" t-as="line">
+                                    <td><span t-field="line.name"/></td>
+                                    <td class="text-end"><span t-if="line.quantity != 1" t-field="line.quantity"/></td>
+                                    <td class="text-end"><span t-esc="line.total" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td colspan="2">TOTAL A RECIBIR</td>
+                                    <td class="text-end"><span t-esc="net" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <p class="mt-4" style="text-align: justify;">
+                            Recibí de <strong t-field="o.company_id.name"/> la cantidad de
+                            <strong t-esc="o._sv_amount_to_words(net)"/>
+                            (<span t-esc="net" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>),
+                            en concepto de liquidación de las prestaciones laborales detalladas, declarando que no
+                            tengo ningún reclamo pendiente contra la empresa por la relación de trabajo que nos unió.
+                        </p>
+                        <p><span t-esc="o.company_id.city or 'San Salvador'"/>, <span t-esc="o._sv_format_date(o.date_to)"/>.</p>
+
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-6">
+                                ______________________________<br/>
+                                <span t-field="employee.name"/><br/>
+                                Recibí conforme
+                            </div>
+                            <div class="col-6">
+                                ______________________________<br/>
+                                Recursos Humanos
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_payslip_settlement" model="ir.actions.report">
+        <field name="name">Hoja de liquidación</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_payslip_settlement</field>
+        <field name="report_file">sv_rrhh.report_payslip_settlement</field>
+        <field name="print_report_name">'Liquidación - %s' % (object.employee_id.name)</field>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

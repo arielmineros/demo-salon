@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <record id="dte_report_remision_dte" model="ir.actions.report">
+            <field name="name">DTE JSON </field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-text</field>
+            <field name="report_name">sv_fe.dte_report_stock_json</field>
+            <field name="report_file">sv_fe.dte_report_stock_json</field>
+            <field name="print_report_name"> (object.control)</field>
+            <field name="binding_model_id" ref="model_stock_picking"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_json"/>
+        </record>
+
+        <template id="dte_report_stock_json">
+            <t t-foreach="docs" t-as="doc">
+                <t t-raw="doc.get_json_completo()"/>
+            </t>
+        </template>
+
+    </data>
+</odoo>

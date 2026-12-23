@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reporte de cheques emitidos: Facturación / Informes / Administración -->
+    <record id="sv_accounting_reporte_cheques_form" model="ir.ui.view">
+        <field name="name">sv_accounting.reporte_cheques.form</field>
+        <field name="model">sv_accounting.reporte_cheques</field>
+        <field name="arch" type="xml">
+            <form string="Cheques emitidos">
+                <group>
+                    <group>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="fecha_desde"/>
+                        <field name="fecha_hasta"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_imprimir" type="object" string="Imprimir PDF" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_accounting_reporte_cheques" model="ir.actions.act_window">
+        <field name="name">Cheques emitidos</field>
+        <field name="res_model">sv_accounting.reporte_cheques</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_sv_accounting_reporte_cheques"
+              name="Cheques emitidos"
+              parent="account.account_reports_management_menu"
+              action="action_sv_accounting_reporte_cheques"
+              sequence="50"/>
+
+    <record id="action_report_cheques_emitidos" model="ir.actions.report">
+        <field name="name">Cheques emitidos</field>
+        <field name="model">sv_accounting.reporte_cheques</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_accounting.report_cheques_emitidos</field>
+        <field name="report_file">sv_accounting.report_cheques_emitidos</field>
+        <field name="print_report_name">'Cheques emitidos %s %s a %s' % (object.journal_id.name, object.fecha_desde, object.fecha_hasta)</field>
+    </record>
+
+    <!-- Formato corporativo: encabezado y pie de la compañía (external_layout), banda de título,
+         ficha del banco y período, tabla con encabezado oscuro y filas alternas, resumen y firmas.
+         Bordes: 'none' a todo y bordes explícitos en línea; los de Bootstrap (grosor 0) se ven distinto
+         en Chrome y en los lectores de PDF. -->
+    <template id="report_cheques_emitidos">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.journal_id.company_id or o.env.company"/>
+                <t t-call="web.external_layout">
+                    <t t-set="cheques" t-value="o._cheques()"/>
+                    <t t-set="moneda" t-value="o.journal_id.currency_id or company.currency_id"/>
+                    <t t-set="total_general" t-value="sum(c['total'] for c in cheques if not c['anulado'])"/>
+                    <t t-set="cantidad_anulados" t-value="len([c for c in cheques if c['anulado']])"/>
+                    <t t-set="azul" t-value="'#1f3864'"/>
+                    <style>
+                        .o_sv_cheques table, .o_sv_cheques thead, .o_sv_cheques tbody, .o_sv_cheques tfoot,
+                        .o_sv_cheques tr, .o_sv_cheques td, .o_sv_cheques th { border: none; }
+                        .o_sv_cheques .etiqueta { color: #6c757d; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; }
+                        .o_sv_cheques .valor { color: #1f3864; font-size: 12px; font-weight: bold; }
+                    </style>
+                    <div class="page o_sv_cheques" style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #212529;">
+
+                        <!-- Título -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
+                            <tr>
+                                <td t-attf-style="background-color: {{azul}}; color: #ffffff; padding: 10px 14px;">
+                                    <div style="font-size: 18px; font-weight: bold; letter-spacing: 1px;">REPORTE DE CHEQUES EMITIDOS</div>
+                                    <div style="font-size: 10px; opacity: 0.85;">Control de cheques por cuenta bancaria</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Ficha del banco y período -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; background-color: #f2f4f8;">
+                            <tr>
+                                <td t-attf-style="width: 34%; padding: 8px 12px; border-left: 4px solid {{azul}};">
+                                    <div class="etiqueta">Banco</div>
+                                    <div class="valor"><span t-out="o.journal_id.bank_id.name or o.journal_id.name"/></div>
+                                </td>
+                                <td style="width: 26%; padding: 8px 12px;">
+                                    <div class="etiqueta">Cuenta bancaria</div>
+                                    <div class="valor"><span t-out="o.journal_id.bank_acc_number or '-'"/></div>
+                                </td>
+                                <td style="width: 24%; padding: 8px 12px;">
+                                    <div class="etiqueta">Período</div>
+                                    <div class="valor"><span t-field="o.fecha_desde"/> al <span t-field="o.fecha_hasta"/></div>
+                                </td>
+                                <td style="width: 16%; padding: 8px 12px;">
+                                    <div class="etiqueta">Emitido</div>
+                                    <div class="valor"><span t-out="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Detalle -->
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="display: table-header-group;">
+                                <tr t-attf-style="background-color: {{azul}}; color: #ffffff;">
+                                    <th style="width: 11%; padding: 7px 8px; text-align: left; font-weight: bold;">FECHA</th>
+                                    <th style="width: 12%; padding: 7px 8px; text-align: left; font-weight: bold;">N° DE CHEQUE</th>
+                                    <th style="width: 28%; padding: 7px 8px; text-align: left; font-weight: bold;">PAGAR A</th>
+                                    <th style="width: 34%; padding: 7px 8px; text-align: left; font-weight: bold;">CONCEPTO</th>
+                                    <th style="width: 15%; padding: 7px 8px; text-align: right; font-weight: bold;">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="cheques" t-as="c"
+                                    t-attf-style="page-break-inside: avoid; background-color: {{ '#f7f9fc' if c_index % 2 else '#ffffff' }}; border-bottom: 1px solid #e3e7ee;">
+                                    <td style="padding: 6px 8px; vertical-align: top;"><span t-out="c['fecha']" t-options="{'widget': 'date'}"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top; font-weight: bold;">
+                                        <span t-out="c['numero'] or '-'"/>
+                                        <div t-if="c['anulado']" style="color: #c0392b; font-size: 9px;">ANULADO</div>
+                                    </td>
+                                    <td style="padding: 6px 8px; vertical-align: top;"><span t-out="c['pagar_a']"/></td>
+                                    <td style="padding: 6px 8px; vertical-align: top; color: #495057;"><span t-out="c['concepto']"/></td>
+                                    <td t-attf-style="padding: 6px 8px; vertical-align: top; text-align: right; white-space: nowrap; {{ 'text-decoration: line-through; color: #6c757d;' if c['anulado'] else '' }}">
+                                        <span t-out="c['total']" t-options="{'widget': 'monetary', 'display_currency': c['moneda']}"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="not cheques">
+                                    <td colspan="5" style="padding: 18px; text-align: center; color: #6c757d; font-style: italic;">
+                                        No se emitieron cheques en este banco durante el período seleccionado.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen -->
+                        <table t-if="cheques" style="width: 100%; border-collapse: collapse; margin-top: 12px; page-break-inside: avoid;">
+                            <tr>
+                                <td style="width: 55%;"/>
+                                <td style="width: 45%;">
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding: 5px 10px; color: #6c757d; border-bottom: 1px solid #e3e7ee;">Cantidad de cheques</td>
+                                            <td style="padding: 5px 10px; text-align: right; border-bottom: 1px solid #e3e7ee;"><span t-out="len(cheques)"/></td>
+                                        </tr>
+                                        <tr t-if="cantidad_anulados">
+                                            <td style="padding: 5px 10px; color: #c0392b; border-bottom: 1px solid #e3e7ee;">Cheques anulados (no suman al total)</td>
+                                            <td style="padding: 5px 10px; text-align: right; color: #c0392b; border-bottom: 1px solid #e3e7ee;"><span t-out="cantidad_anulados"/></td>
+                                        </tr>
+                                        <tr t-attf-style="background-color: {{azul}}; color: #ffffff;">
+                                            <td style="padding: 8px 10px; font-weight: bold; font-size: 12px;">TOTAL EMITIDO</td>
+                                            <td style="padding: 8px 10px; text-align: right; font-weight: bold; font-size: 12px; white-space: nowrap;">
+                                                <span t-out="total_general" t-options="{'widget': 'monetary', 'display_currency': moneda}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Firmas -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 70px; page-break-inside: avoid;">
+                            <tr>
+                                <td style="width: 10%;"/>
+                                <td style="width: 30%; border-top: 1px solid #495057; padding-top: 5px; text-align: center; font-size: 10px; color: #495057;">ELABORADO POR</td>
+                                <td style="width: 20%;"/>
+                                <td style="width: 30%; border-top: 1px solid #495057; padding-top: 5px; text-align: center; font-size: 10px; color: #495057;">REVISADO POR</td>
+                                <td style="width: 10%;"/>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

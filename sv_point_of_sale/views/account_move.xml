@@ -1,0 +1,14 @@
+<odoo>
+    <record id="fe_fact_tree_pos_propina" model="ir.ui.view">
+        <field name="name">propina en las facturas</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total_in_currency_signed']" position="after">
+                <field name="propinas" widget="monetary" sum="Total" readonly="1"/>
+                <field name="base_imponible_menos_propinas" widget="monetary" sum="Total" readonly="1"/>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

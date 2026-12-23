@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_departamento_1" model="res.country.state">
+            <field name="name">Ahuachapán</field>
+            <field name="code">01</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_2" model="res.country.state">
+            <field name="name">Santa Ana</field>
+            <field name="code">02</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_3" model="res.country.state">
+            <field name="name">Sonsonate</field>
+            <field name="code">03</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_4" model="res.country.state">
+            <field name="name">Chalatenango</field>
+            <field name="code">04</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_5" model="res.country.state">
+            <field name="name">La Libertad</field>
+            <field name="code">05</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_6" model="res.country.state">
+            <field name="name">San Salvador</field>
+            <field name="code">06</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_7" model="res.country.state">
+            <field name="name">Cuscatlán</field>
+            <field name="code">07</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_8" model="res.country.state">
+            <field name="name">La Paz</field>
+            <field name="code">08</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_9" model="res.country.state">
+            <field name="name">Cabañas</field>
+            <field name="code">09</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_10" model="res.country.state">
+            <field name="name">San Vicente</field>
+            <field name="code">10</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_11" model="res.country.state">
+            <field name="name">Usulután</field>
+            <field name="code">11</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_12" model="res.country.state">
+            <field name="name">San Miguel</field>
+            <field name="code">12</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_13" model="res.country.state">
+            <field name="name">Morazán</field>
+            <field name="code">13</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_14" model="res.country.state">
+            <field name="name">La Unión</field>
+            <field name="code">14</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+        <record id="svfe_departamento_0" model="res.country.state">
+            <field name="name">Otro (Para extranjeros)</field>
+            <field name="code">00</field>
+            <field name="country_id" ref="base.sv"/>
+        </record>
+    </data>
+</odoo>

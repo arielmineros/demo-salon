@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_salary_attachment_view_list" model="ir.ui.view">
+        <field name="name">sv.salary.attachment.view.list</field>
+        <field name="model">sv.salary.attachment</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state != 'open'">
+                <field name="employee_id"/>
+                <field name="input_type_id"/>
+                <field name="sv_institution_id" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="date_start"/>
+                <field name="date_end" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="monthly_amount" sum="Total"/>
+                <field name="amount_second_half" optional="show"/>
+                <field name="total_amount" optional="show"/>
+                <field name="paid_amount" optional="show"/>
+                <field name="remaining_amount" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-info="state == 'close'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_salary_attachment_view_form" model="ir.ui.view">
+        <field name="name">sv.salary.attachment.view.form</field>
+        <field name="model">sv.salary.attachment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_close" type="object" string="Marcar completada" invisible="state != 'open'"/>
+                    <button name="action_cancel" type="object" string="Cancelar" invisible="state != 'open'"/>
+                    <button name="action_open" type="object" string="Reabrir" invisible="state == 'open'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="input_type_id" options="{'no_create': True}"/>
+                            <field name="sv_institution_id" options="{'no_create': True}"/>
+                            <field name="name" placeholder="Texto en el recibo (opcional)"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="monthly_amount"/>
+                            <field name="amount_second_half"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="total_amount"/>
+                            <field name="paid_amount" invisible="not total_amount and not paid_amount"/>
+                            <field name="remaining_amount" invisible="not total_amount"/>
+                        </group>
+                    </group>
+                    <separator string="Descuentos en nómina"/>
+                    <field name="input_line_ids" readonly="1">
+                        <list>
+                            <field name="payslip_id"/>
+                            <field name="amount" sum="Total"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_salary_attachment_view_search" model="ir.ui.view">
+        <field name="name">sv.salary.attachment.view.search</field>
+        <field name="model">sv.salary.attachment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="input_type_id"/>
+                <field name="sv_institution_id"/>
+                <filter name="open" string="En curso" domain="[('state', '=', 'open')]"/>
+                <group>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_type" string="Tipo" context="{'group_by': 'input_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_salary_attachment_action" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">sv.salary.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registrar un préstamo</p>
+            <p>Los préstamos se capturan en la pestaña Préstamos del empleado y se descuentan solos en cada nómina ordinaria.</p>
+        </field>
+    </record>
+</odoo>

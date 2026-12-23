@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Visor de reportes: quitar el pie de marca del proveedor -->
+    <t t-inherit="sv_visor_eh.DynamicReportViewer" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'eh_dr_brand_footer')]" position="replace"/>
+    </t>
+</templates>

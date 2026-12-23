@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Carta vertical. El encabezado (compañía, período, título y columnas) va dentro de la tabla
+         (thead) para que se repita en cada página, como en el formato del sistema anterior. -->
+    <record id="paperformat_reporte_retencion" model="report.paperformat">
+        <field name="name">Reporte de Retención (carta vertical)</field>
+        <field name="default" eval="False"/>
+        <field name="format">Letter</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_reporte_retencion" model="ir.actions.report">
+        <field name="name">Reporte de Retención</field>
+        <field name="model">custom.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_reportes_pandas.reporte_retencion_template</field>
+        <field name="report_file">sv_reportes_pandas.reporte_retencion_template</field>
+        <field name="print_report_name">'Reporte_de_Retencion_%s_%s' % (object.date_from or '', object.date_to or '')</field>
+        <field name="paperformat_id" ref="paperformat_reporte_retencion"/>
+    </record>
+
+    <template id="reporte_retencion_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <style>
+                    .rr { font-family: Arial, Helvetica, sans-serif; color: #000; }
+                    .rr table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                    .rr thead { display: table-header-group; }
+                    .rr tr { page-break-inside: avoid; }
+                    .rr .enc td { border: none; padding: 0; }
+                    .rr .enc td.compania { font-size: 19px; padding-top: 4px; }
+                    .rr .enc td.direccion { font-size: 14px; border-bottom: 2px solid #000; padding-bottom: 2px; }
+                    .rr .enc td.periodo { font-size: 15px; padding: 18px 0 0 170px; }
+                    .rr .enc td.impreso { font-size: 15px; text-align: right; padding: 6px 60px 0 0; }
+                    .rr .enc td.titulo { font-size: 18px; padding: 10px 0 14px 0; }
+                    .rr .columnas th { border: 2px solid #000; font-size: 9px; font-weight: bold; text-align: center;
+                                       vertical-align: middle; padding: 2px 1px; height: 30px; }
+                    .rr .columnas th.chica { font-size: 6px; }
+                    .rr .fila td { border: 1px solid #000; border-bottom: 2px solid #000; font-size: 9px;
+                                   text-align: center; vertical-align: middle; height: 30px; padding: 1px;
+                                   word-wrap: break-word; }
+                    .rr .fila td.chica { font-size: 7px; }
+                    .rr .total td { border: none; font-size: 10px; padding-top: 6px; }
+                </style>
+                <div class="page rr">
+                    <table>
+                        <colgroup>
+                            <col style="width: 4.5%"/>
+                            <col style="width: 15%"/>
+                            <col style="width: 9.5%"/>
+                            <col style="width: 9.5%"/>
+                            <col style="width: 17.5%"/>
+                            <col style="width: 10%"/>
+                            <col style="width: 9.5%"/>
+                            <col style="width: 11.5%"/>
+                            <col style="width: 8.5%"/>
+                        </colgroup>
+                        <thead>
+                            <tr class="enc"><td colspan="9" class="compania" t-esc="compania"/></tr>
+                            <tr class="enc"><td colspan="9" class="direccion" t-esc="direccion"/></tr>
+                            <tr class="enc"><td colspan="9" class="periodo">
+                                Periodo: <t t-esc="desde"/> al <t t-esc="hasta"/></td></tr>
+                            <tr class="enc"><td colspan="9" class="impreso">Impreso : <t t-esc="impreso"/></td></tr>
+                            <tr class="enc"><td colspan="9" class="titulo">REPORTE DE RETENCION</td></tr>
+                            <tr class="columnas">
+                                <th>Nº</th>
+                                <th>NIT DEL SUJETO</th>
+                                <th>FECHA EMISION</th>
+                                <th>TIPO DOCUMENTO</th>
+                                <th class="chica">NUMERO DE RESOLUCION</th>
+                                <th class="chica">SERIE DE DOCUMENTO</th>
+                                <th class="chica">NUMERO DE DOCUMENTO RETENCION</th>
+                                <th>MONTO SUJETO</th>
+                                <th class="chica">MONTO DE LA RETENCION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fila" t-foreach="filas" t-as="fila">
+                                <td t-esc="fila['numero']"/>
+                                <td t-esc="fila['nit']"/>
+                                <td t-esc="fila['fecha']"/>
+                                <td t-esc="fila['tipo']"/>
+                                <td t-esc="fila['resolucion']"/>
+                                <td t-esc="fila['serie']"/>
+                                <td t-esc="fila['correlativo']"/>
+                                <td t-esc="'${:,.2f}'.format(fila['monto_sujeto'])"/>
+                                <td t-esc="'${:,.2f}'.format(fila['monto_retencion'])"/>
+                            </tr>
+                            <tr class="total" t-if="filas">
+                                <td colspan="7" style="text-align: right; padding-right: 10px;">Total Retencion</td>
+                                <td/>
+                                <td style="text-align: center;" t-esc="'${:,.2f}'.format(total_retencion)"/>
+                            </tr>
+                            <tr t-if="not filas">
+                                <td colspan="9" style="text-align: center; padding: 20px; font-size: 12px;">
+                                    No hay retenciones en este período.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

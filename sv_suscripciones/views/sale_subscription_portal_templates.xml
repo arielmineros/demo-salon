@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- ============ Portal home card ============ -->
+    <template id="portal_my_home_subscription" inherit_id="portal.portal_my_home"
+              name="Portal My Home: Subscriptions" priority="40">
+        <!-- Make sure the client documents row exists -->
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <!-- Add the card inside the same row as Orders/Invoices so it aligns
+             and spaces exactly like the native cards. -->
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/sv_suscripciones/static/description/subscription.svg'"/>
+                <t t-set="title">Suscripciones</t>
+                <t t-set="text">Consulta y administra tus suscripciones</t>
+                <t t-set="url" t-value="'/my/subscriptions'"/>
+                <t t-set="placeholder_count" t-value="'subscription_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <!-- ============ List ============ -->
+    <template id="portal_my_subscriptions" name="Mis suscripciones">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Suscripciones</t>
+            </t>
+            <t t-if="not subscriptions">
+                <div class="alert alert-info" role="alert">
+                    Aún no tienes suscripciones.
+                </div>
+            </t>
+            <t t-if="subscriptions" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Referencia</th>
+                        <th>Plan</th>
+                        <th class="text-end">MRR</th>
+                        <th>Próxima factura</th>
+                        <th class="text-center">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="subscriptions" t-as="sub">
+                        <td>
+                            <a t-attf-href="/my/subscriptions/#{sub.id}">
+                                <t t-out="sub.name"/>
+                            </a>
+                        </td>
+                        <td><t t-out="sub.plan_id.name"/></td>
+                        <td class="text-end"><span t-field="sub.recurring_monthly"/></td>
+                        <td><span t-field="sub.next_invoice_date"/></td>
+                        <td class="text-center">
+                            <span t-attf-class="badge rounded-pill #{'text-bg-success' if sub.subscription_state == '3_progress' else 'text-bg-warning' if sub.subscription_state == '4_paused' else 'text-bg-danger'}"
+                                  t-field="sub.subscription_state"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============ Detail ============ -->
+    <template id="portal_subscription_page" name="Suscripción">
+        <t t-call="portal.portal_layout">
+            <t t-set="message" t-value="request.params.get('message')"/>
+            <t t-if="message == 'closed'">
+                <div class="alert alert-success" role="alert">Tu suscripción fue cancelada.</div>
+            </t>
+            <t t-if="message == 'not_closable'">
+                <div class="alert alert-warning" role="alert">
+                    Esta suscripción no permite cancelación desde el portal. Contáctanos.
+                </div>
+            </t>
+
+            <div class="o_portal_my_doc_table">
+                <div class="row align-items-center mb-3">
+                    <div class="col">
+                        <h4 class="mb-0">
+                            Suscripción <span t-out="subscription.name"/>
+                            <span t-attf-class="badge rounded-pill ms-2 #{'text-bg-success' if subscription.subscription_state == '3_progress' else 'text-bg-warning' if subscription.subscription_state == '4_paused' else 'text-bg-danger'}"
+                                  t-field="subscription.subscription_state"/>
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-lg-6">
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Plan</span>
+                                <span t-out="subscription.plan_id.name"/>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Ingreso recurrente (MRR)</span>
+                                <span t-field="subscription.recurring_monthly"/>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Fecha de inicio</span>
+                                <span t-field="subscription.start_date"/>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Próxima factura</span>
+                                <span t-field="subscription.next_invoice_date"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recurring lines -->
+                <h5 class="mt-3">Productos</h5>
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Producto</th><th class="text-end">Cantidad</th><th class="text-end">Subtotal</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="subscription.order_line.filtered(lambda l: not l.display_type)" t-as="line">
+                            <td><t t-out="line.product_id.display_name"/></td>
+                            <td class="text-end"><t t-out="line.product_uom_qty"/></td>
+                            <td class="text-end"><span t-field="line.price_subtotal"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Invoices -->
+                <t t-set="invoices" t-value="subscription.invoice_ids.filtered(lambda m: m.state == 'posted')"/>
+                <t t-if="invoices">
+                    <h5 class="mt-3">Facturas</h5>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>Número</th><th>Fecha</th><th class="text-end">Total</th><th class="text-center">Pago</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="invoices" t-as="inv">
+                                <td><t t-out="inv.name"/></td>
+                                <td><span t-field="inv.invoice_date"/></td>
+                                <td class="text-end"><span t-field="inv.amount_total"/></td>
+                                <td class="text-center"><span t-field="inv.payment_state"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <!-- Close action -->
+                <t t-if="subscription.plan_id.user_closable and subscription.subscription_state in ('3_progress', '4_paused')">
+                    <button type="button" class="btn btn-outline-danger mt-3"
+                            data-bs-toggle="modal" data-bs-target="#subscription_close_modal">
+                        Cancelar suscripción
+                    </button>
+                    <div class="modal fade" id="subscription_close_modal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <form method="post" t-attf-action="/my/subscriptions/#{subscription.id}/close">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Cancelar suscripción</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"/>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Lamentamos que te vayas. ¿Nos dices el motivo?</p>
+                                        <select name="close_reason_id" class="form-select">
+                                            <option t-foreach="close_reasons" t-as="reason"
+                                                    t-att-value="reason.id" t-out="reason.name"/>
+                                        </select>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Volver</button>
+                                        <button type="submit" class="btn btn-danger">Cancelar suscripción</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

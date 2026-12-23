@@ -1,0 +1,77 @@
+/* Design tokens compartidos por las pantallas propias del addon (Cocina,
+   Despacho, Tablero de Pedidos, sidebar de apps, selectores de producto).
+   Un solo lugar para el color/tipografía/radios, así todas las pantallas se
+   ven como parte de un mismo sistema y no como piezas sueltas. */
+:root {
+    --sv-navy-950: #081726;
+    --sv-navy-900: #0d2439;
+    --sv-navy-800: #123a5c;
+    --sv-navy-700: #1b4c72;
+    --sv-navy-600: #2a6091;
+
+    --sv-surface: #102943;
+    --sv-surface-raised: #15304d;
+    --sv-border: rgba(255, 255, 255, 0.09);
+    --sv-border-strong: rgba(255, 255, 255, 0.18);
+
+    --sv-text: #eef3f8;
+    --sv-text-dim: #9fb3c8;
+    --sv-text-faint: #6d8399;
+
+    --sv-amber: #e0a53c;
+    --sv-amber-soft: rgba(224, 165, 60, 0.14);
+    --sv-green: #2fb27d;
+    --sv-green-soft: rgba(47, 178, 125, 0.14);
+    --sv-red: #de5b5b;
+    --sv-red-soft: rgba(222, 91, 91, 0.14);
+
+    --sv-radius-sm: 8px;
+    --sv-radius-md: 12px;
+    --sv-radius-lg: 18px;
+
+    --sv-shadow-card: 0 1px 2px rgba(4, 12, 20, 0.3), 0 10px 28px rgba(4, 12, 20, 0.32);
+    --sv-shadow-pop: 0 20px 50px rgba(4, 12, 20, 0.4);
+
+    --sv-font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* ---- Tema claro de Pantalla de Despacho / Estación / Tablero de
+       Pedidos (--sv-kd-*): pensado para verse bien impreso/en TV de cocina,
+       con dos zonas de color (pendientes/listos) como una comanda de papel
+       sobre la mesa de pase. No se reutilizan los tokens --sv-navy-*/
+       --sv-surface/etc. de arriba a propósito: esos siguen usándolos el
+       sidebar y los selectores de ingrediente/bebida, que no cambian. */
+    --sv-kd-header-bg: #1c2b38;
+    --sv-kd-header-text: #f3f6f9;
+    --sv-kd-header-text-dim: #b9c4cf;
+    --sv-kd-brand: #e0872f;
+
+    --sv-kd-pending-zone-bg: #e1e4e9;
+    --sv-kd-pending-heading: #1c2b38;
+
+    --sv-kd-ready-zone-bg: #d9f3e2;
+    --sv-kd-ready-heading: #157a44;
+
+    --sv-kd-card-bg: #ffffff;
+    --sv-kd-card-border: #e3e6ea;
+    --sv-kd-text: #23303c;
+    --sv-kd-text-dim: #6b7684;
+    --sv-kd-text-faint: #97a1ac;
+
+    --sv-kd-green: #1f9d56;
+    --sv-kd-green-dark: #167a42;
+    --sv-kd-green-soft: rgba(31, 157, 86, 0.12);
+    --sv-kd-amber: #b9761f;
+    --sv-kd-red: #c1352f;
+
+    /* Fondos pastel para colorear la tarjeta completa segun el semaforo de
+       tiempo de espera (no solo el filo), mas faciles de distinguir de
+       lejos para quien trabaja en cocina. */
+    --sv-kd-card-bg-ok: #eaf7ef;
+    --sv-kd-card-bg-warn: #fdf1de;
+    --sv-kd-card-bg-late: #fbe9e8;
+
+    --sv-kd-radius: 10px;
+    --sv-kd-radius-sm: 6px;
+    --sv-kd-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 12px 24px -8px rgba(20, 24, 28, 0.16);
+    --sv-kd-shadow-hover: 0 1px 2px rgba(20, 24, 28, 0.05), 0 18px 32px -10px rgba(20, 24, 28, 0.22);
+}

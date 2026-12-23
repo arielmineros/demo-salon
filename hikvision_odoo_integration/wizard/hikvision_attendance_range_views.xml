@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hikvision_attendance_download_view_form" model="ir.ui.view">
+        <field name="name">hikvision.attendance.download.view.form</field>
+        <field name="model">hikvision.attendance.download</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="device_id" readonly="1" force_save="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Descargar" name="action_confirm" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hikvision_attendance_clean_view_form" model="ir.ui.view">
+        <field name="name">hikvision.attendance.clean.view.form</field>
+        <field name="model">hikvision.attendance.clean</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning mb-3" role="alert">
+                    Se borrarán las asistencias de los empleados vinculados al
+                    Hikvision cuya entrada esté en el rango de fechas. Las
+                    asistencias con un ajuste aprobado no se borran. Después
+                    puedes volver a descargar ese rango.
+                </div>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="attendance_count"/>
+                    </group>
+                    <group>
+                        <field name="employee_ids" widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Todos los vinculados"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Borrar" name="action_confirm" type="object"
+                            class="btn-danger"
+                            confirm="¿Seguro que quieres borrar estas asistencias? No se puede deshacer."/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

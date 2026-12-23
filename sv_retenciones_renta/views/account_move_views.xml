@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_sv_retention" model="ir.ui.view">
+        <field name="name">account.move.form.sv.retention</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_sv_view_retentions" type="object" class="oe_stat_button" icon="fa-percent"
+                        invisible="move_type not in ('in_invoice', 'in_refund') or not sv_retention_count"
+                        groups="sv_retenciones_renta.group_sv_retention_user,account.group_account_invoice">
+                    <field name="sv_retention_count" widget="statinfo" string="Retenciones"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Retenciones de renta" name="sv_retentions"
+                      invisible="move_type not in ('in_invoice', 'in_refund')"
+                      groups="sv_retenciones_renta.group_sv_retention_user,account.group_account_invoice">
+                    <field name="sv_retention_ids" readonly="1" context="{'create': False}">
+                        <list>
+                            <field name="name"/>
+                            <field name="retention_type_id"/>
+                            <field name="beneficiary_name"/>
+                            <field name="date"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="base_amount"/>
+                            <field name="rate"/>
+                            <field name="amount"/>
+                            <field name="move_id"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">La retención se registra al publicar la factura a partir del impuesto de ISR de
+                        sus líneas; el asiento es el de la misma factura.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

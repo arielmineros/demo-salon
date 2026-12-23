@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sv_payroll_analysis_report_view_pivot" model="ir.ui.view">
+        <field name="name">sv.payroll.analysis.report.pivot</field>
+        <field name="model">sv.payroll.analysis.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de nóminas" sample="1">
+                <field name="employee_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sv_payroll_analysis_report_view_graph" model="ir.ui.view">
+        <field name="name">sv.payroll.analysis.report.graph</field>
+        <field name="model">sv.payroll.analysis.report</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis de nóminas" sample="1">
+                <field name="date_from" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sv_payroll_analysis_report_view_search" model="ir.ui.view">
+        <field name="name">sv.payroll.analysis.report.search</field>
+        <field name="model">sv.payroll.analysis.report</field>
+        <field name="arch" type="xml">
+            <search string="Análisis de nóminas">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="salary_rule_id"/>
+                <field name="category_id"/>
+                <field name="payslip_run_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="year" string="Periodo" date="date_from" default_period="year"/>
+                <separator/>
+                <filter name="done" string="Hecho" domain="[('state', '=', 'done')]"/>
+                <filter name="draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <group string="Agrupar por">
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_job" string="Puesto" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_rule" string="Regla" context="{'group_by': 'salary_rule_id'}"/>
+                    <filter name="group_category" string="Categoría" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_run" string="Lote" context="{'group_by': 'payslip_run_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Compañía" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_payroll_analysis_report_action" model="ir.actions.act_window">
+        <field name="name">Análisis de nóminas</field>
+        <field name="res_model">sv.payroll.analysis.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="sv_payroll_analysis_report_view_search"/>
+        <field name="context">{'search_default_year': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Todavía no hay nóminas calculadas</p>
+            <p>Analice las líneas de nómina por empleado, departamento, puesto, regla, categoría o lote.</p>
+        </field>
+    </record>
+
+</odoo>

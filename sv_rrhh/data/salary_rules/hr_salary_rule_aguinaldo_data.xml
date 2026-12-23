@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!--
+        Aguinaldo como en el Odoo 14 de Biggest: (salario + viáticos − bono renta) / 30 × días, más el
+        complemento que se ingrese, con renta del 10 % sobre lo que pase del monto exento.
+    -->
+    <record id="aguinaldo_rule_days" model="hr.salary.rule">
+        <field name="name">Días de aguinaldo</field>
+        <field name="code">SV_AGUINALDO_DAYS</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="category_computation"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_aguinaldo_days()</field>
+        </record>
+    <!-- Los días se recalculan aquí sin redondear (la línea de días guarda solo dos decimales) -->
+    <record id="aguinaldo_rule_basic" model="hr.salary.rule">
+        <field name="name">Aguinaldo</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="om_hr_payroll.BASIC"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_aguinaldo_amount(slip._sv_aguinaldo_days())</field>
+        </record>
+    <record id="aguinaldo_rule_bonus" model="hr.salary.rule">
+        <field name="name">Complemento aguinaldo</field>
+        <field name="code">SV_AGUINALDO_BONUS</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="om_hr_payroll.ALW"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = slip._sv_has_input('SV_AGUINALDO_BONUS')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = slip._sv_input_amount('SV_AGUINALDO_BONUS')</field>
+        </record>
+    <record id="aguinaldo_rule_gross" model="hr.salary.rule">
+        <field name="name">Total devengado</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="om_hr_payroll.GROSS"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+        </record>
+    <record id="aguinaldo_rule_income_tax" model="hr.salary.rule">
+        <field name="name">Renta aguinaldo</field>
+        <field name="code">SV_AGUINALDO_ISR</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="category_income_tax"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -slip._sv_aguinaldo_tax(categories.GROSS)</field>
+        </record>
+    <record id="aguinaldo_rule_net" model="hr.salary.rule">
+        <field name="name">Neto aguinaldo</field>
+        <field name="code">NET</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="om_hr_payroll.NET"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.GROSS + categories.DED</field>
+        </record>
+<record id="structure_aguinaldo" model="hr.payroll.structure"><field name="rule_ids" eval="[(6, 0, [ref('aguinaldo_rule_days'), ref('aguinaldo_rule_basic'), ref('aguinaldo_rule_bonus'), ref('aguinaldo_rule_gross'), ref('aguinaldo_rule_income_tax'), ref('aguinaldo_rule_net')])]"/></record>
+</odoo>

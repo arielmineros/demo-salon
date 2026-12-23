@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_doc_asociado_1" model="sv_fe.docasociado">
+            <field name="name">Emisor</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_doc_asociado_2" model="sv_fe.docasociado">
+            <field name="name">Receptor</field>
+            <field name="codigo">2</field>
+        </record>
+        <record id="svfe_doc_asociado_3" model="sv_fe.docasociado">
+            <field name="name">Médico (solo aplica para contribuyentes obligados a la presentación de F-958)</field>
+            <field name="codigo">3</field>
+        </record>
+        <record id="svfe_doc_asociado_4" model="sv_fe.docasociado">
+            <field name="name">Transporte (solo aplica para Factura de exportación)</field>
+            <field name="codigo">4</field>
+        </record>
+    </data>
+</odoo>

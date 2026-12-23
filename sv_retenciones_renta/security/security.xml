@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_sv_retention" model="ir.module.category">
+        <field name="name">Retenciones Renta</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="group_sv_retention_user" model="res.groups">
+        <field name="name">Usuario de retenciones</field>
+        <field name="category_id" ref="module_category_sv_retention"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Consulta y registra retenciones, consulta períodos y genera reportes.</field>
+    </record>
+
+    <record id="group_sv_retention_manager" model="res.groups">
+        <field name="name">Administrador de retenciones</field>
+        <field name="category_id" ref="module_category_sv_retention"/>
+        <field name="implied_ids" eval="[(4, ref('group_sv_retention_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Configura tipos, cuentas y reglas salariales; valida y reabre períodos; administra
+            las declaraciones F-14 y F-910.</field>
+    </record>
+
+    <!-- Multiempresa -->
+    <record id="rule_sv_retention_record_company" model="ir.rule">
+        <field name="name">Retenciones: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_record"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_period_company" model="ir.rule">
+        <field name="name">Períodos de retención: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_period"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_f14_company" model="ir.rule">
+        <field name="name">F-14: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_f14"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_f14_line_company" model="ir.rule">
+        <field name="name">Líneas F-14: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_f14_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_f910_company" model="ir.rule">
+        <field name="name">F-910: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_f910"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_f910_line_company" model="ir.rule">
+        <field name="name">Líneas F-910: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_f910_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_sv_retention_type_company" model="ir.rule">
+        <field name="name">Tipos de retención: compañías permitidas</field>
+        <field name="model_id" ref="model_sv_retention_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

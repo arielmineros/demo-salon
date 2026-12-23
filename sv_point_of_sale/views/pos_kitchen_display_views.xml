@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_pos_screens"
+        name="Pantallas"
+        parent="point_of_sale.menu_point_root"
+        sequence="15"
+    />
+
+    <!-- Pantallas iniciales. Se configuran desde Punto de venta > Configuración >
+         Pantallas (modelo sv.pos.screen): noupdate para que actualizar el modulo no
+         pise lo configurado, y forcecreate="0" para no revivir las que se borren. -->
+    <data noupdate="1">
+        <record id="action_pos_kitchen_display" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla de Despacho</field>
+            <field name="tag">sv_pos_kitchen_display</field>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="action_pos_kitchen_display_hamburguesas" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla Hamburguesas</field>
+            <field name="tag">sv_pos_kitchen_display</field>
+            <field name="params" eval="{'station': 'Hamburguesas'}"/>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="action_pos_kitchen_display_acompanamientos" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla Acompañamientos</field>
+            <field name="tag">sv_pos_kitchen_display</field>
+            <field name="params" eval="{'station': 'Acompañamientos'}"/>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="action_pos_kitchen_display_postres" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla Postres</field>
+            <field name="tag">sv_pos_kitchen_display</field>
+            <field name="params" eval="{'station': 'Postres'}"/>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="action_pos_kitchen_display_bebidas" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla Bebidas</field>
+            <field name="tag">sv_pos_kitchen_display</field>
+            <field name="params" eval="{'station': 'Bebidas'}"/>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="action_pos_order_board" model="ir.actions.client" forcecreate="0">
+            <field name="name">Pantalla de Pedidos (Clientes)</field>
+            <field name="tag">sv_pos_order_board</field>
+            <field name="target">fullscreen</field>
+        </record>
+
+        <record id="menu_pos_kitchen_display" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Despacho</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_kitchen_display"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="menu_pos_kitchen_display_hamburguesas" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Área Hamburguesas</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_kitchen_display_hamburguesas"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="menu_pos_kitchen_display_acompanamientos" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Área Acompañamientos</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_kitchen_display_acompanamientos"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="menu_pos_kitchen_display_postres" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Área Postres</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_kitchen_display_postres"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="menu_pos_kitchen_display_bebidas" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Área Bebidas</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_kitchen_display_bebidas"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="menu_pos_order_board" model="ir.ui.menu" forcecreate="0">
+            <field name="name">Pedidos (Pantalla Clientes)</field>
+            <field name="parent_id" ref="menu_pos_screens"/>
+            <field name="action" ref="action_pos_order_board"/>
+            <field name="groups_id" eval="[(6, 0, [ref('point_of_sale.group_pos_user'), ref('point_of_sale.group_pos_manager')])]"/>
+            <field name="sequence">60</field>
+        </record>
+    </data>
+</odoo>

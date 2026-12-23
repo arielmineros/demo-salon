@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sv_planilla_mensual_reporte_wizard_form" model="ir.ui.view">
+        <field name="name">sv.planilla.mensual.reporte.wizard.form</field>
+        <field name="model">sv.planilla.mensual.reporte.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reporte de la Planilla Mensual">
+                <group>
+                    <field name="planilla_id" readonly="1"/>
+                    <field name="reporte" readonly="1"/>
+                    <field name="formato" widget="radio" options="{'horizontal': true}"/>
+                </group>
+                <div class="text-muted" invisible="reporte != 'unica' or formato != 'csv'">
+                    El CSV es el archivo para cargar en el portal de la Planilla Única del ISSS/AFP: sin encabezado,
+                    solo empleados con planilla normal o IPSFA. Exige DUI, número de afiliación ISSS, primer nombre y
+                    primer apellido de cada empleado.
+                </div>
+                <footer>
+                    <button name="action_generar" string="Generar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

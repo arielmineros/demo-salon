@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.sv</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']/group" position="inside">
+                <group name="sv_legal_name" string="Nombre legal (El Salvador)">
+                    <field name="sv_first_name"/>
+                    <field name="sv_middle_name"/>
+                    <field name="sv_first_surname"/>
+                    <field name="sv_second_surname"/>
+                    <field name="sv_married_surname"/>
+                    <field name="sv_age" invisible="not birthday"/>
+                </group>
+                <group name="sv_identification" string="Identificación (El Salvador)">
+                    <field name="sv_employee_code"/>
+                    <field name="sv_dui" placeholder="Sin guion: 9 dígitos"/>
+                    <field name="sv_dui_place" invisible="not sv_dui"/>
+                    <field name="sv_dui_date" invisible="not sv_dui"/>
+                    <field name="sv_nit"/>
+                    <field name="sv_isss_number"/>
+                    <field name="sv_isss_workplace"/>
+                    <field name="sv_afp_id" options="{'no_create': True}"/>
+                    <field name="sv_isss_exempt"/>
+                    <field name="sv_apply_night_hours"/>
+                    <field name="sv_q25_full"/>
+                    <field name="sv_vacation_paid_in_advance"/>
+                    <field name="sv_nup"/>
+                    <field name="sv_profession"/>
+                </group>
+            </xpath>
+            <page name="personal_information" position="after">
+                <page name="sv_beneficiaries" string="Beneficiarios" groups="hr.group_hr_user">
+                    <field name="sv_beneficiary_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="relationship"/>
+                            <field name="birthday"/>
+                            <field name="percentage" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+                <!-- Como la lista "Prestamos" del empleado en el Odoo 14 -->
+                <page name="sv_loans" string="Préstamos" groups="om_hr_payroll.group_hr_payroll_user">
+                    <field name="sv_salary_attachment_ids" context="{'default_employee_id': id}">
+                        <list editable="bottom" decoration-muted="state != 'open'">
+                            <field name="sv_institution_id" required="1" options="{'no_create': True}"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="monthly_amount" sum="Total"/>
+                            <field name="amount_second_half" sum="Total"/>
+                            <field name="date_end"/>
+                            <field name="total_amount"/>
+                            <field name="remaining_amount" string="Saldo" invisible="not total_amount"/>
+                            <field name="paid_amount" optional="hide"/>
+                            <field name="date_start" optional="hide"/>
+                            <field name="name" optional="hide"/>
+                            <field name="input_type_id" optional="hide" readonly="1"/>
+                            <field name="state" optional="show" widget="badge"
+                                   decoration-success="state == 'open'" decoration-info="state == 'close'"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="hr_department_view_form" model="ir.ui.view">
+        <field name="name">hr.department.form.sv</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <field name="manager_id" position="after">
+                <field name="sv_unrounded_night_hours"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_retention_f14_list" model="ir.ui.view">
+        <field name="name">sv.retention.f14.list</field>
+        <field name="model">sv.retention.f14</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="version" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="total_acreditable" optional="show"/>
+                <field name="total_definitiva" optional="show"/>
+                <field name="total_no_domiciliado" optional="show"/>
+                <field name="total_amount"/>
+                <field name="presentation_date" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state in ('validated', 'generated')"
+                       decoration-success="state in ('presented', 'paid')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_f14_form" model="ir.ui.view">
+        <field name="name">sv.retention.f14.form</field>
+        <field name="model">sv.retention.f14</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute_lines" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Recalcular líneas"
+                            invisible="state != 'draft'"/>
+                    <button name="action_validate" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Validar" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_generate_file" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Generar archivo" class="oe_highlight"
+                            invisible="state != 'validated'"/>
+                    <button name="action_download_file" type="object" string="Descargar archivo"
+                            invisible="not file_data"/>
+                    <button name="action_present" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Marcar presentada" class="oe_highlight"
+                            invisible="state != 'generated'"
+                            confirm="Las retenciones quedarán declaradas y no se podrán modificar. ¿Continuar?"/>
+                    <button name="action_mark_paid" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Marcar pagada" class="oe_highlight"
+                            invisible="state != 'presented'"/>
+                    <button name="action_draft" type="object" groups="sv_retenciones_renta.group_sv_retention_manager" string="Volver a borrador"
+                            invisible="state not in ('validated', 'generated')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_records" type="object" class="oe_stat_button" icon="fa-list"
+                                string="Retenciones"/>
+                        <button name="action_view_lines_pivot" type="object" class="oe_stat_button" icon="fa-table"
+                                string="Resumen"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="period_id" readonly="state != 'draft' or line_ids"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="version" readonly="state != 'draft'"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name" invisible="not file_data"/>
+                        </group>
+                        <group string="Totales">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_base"/>
+                            <field name="total_acreditable"/>
+                            <field name="total_definitiva"/>
+                            <field name="total_no_domiciliado"/>
+                            <field name="total_financiera"/>
+                            <field name="total_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Líneas del anexo" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="domicile" optional="hide"/>
+                                    <field name="country_code" optional="hide"/>
+                                    <field name="beneficiary_name"/>
+                                    <field name="nit"/>
+                                    <field name="dui"/>
+                                    <field name="income_code"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="base_amount" sum="Total"/>
+                                    <field name="bonus_amount" optional="hide" sum="Total"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="aguinaldo_exempt" optional="hide" sum="Total"/>
+                                    <field name="aguinaldo_taxed" optional="hide" sum="Total"/>
+                                    <field name="afp_amount" optional="show" sum="Total"/>
+                                    <field name="isss_amount" optional="show" sum="Total"/>
+                                    <field name="inpep_amount" optional="hide"/>
+                                    <field name="ipsfa_amount" optional="hide"/>
+                                    <field name="cefafa_amount" optional="hide"/>
+                                    <field name="bienestar_amount" optional="hide"/>
+                                    <field name="isss_ivm_amount" optional="hide"/>
+                                    <field name="operation_type" optional="hide"/>
+                                    <field name="f14_classification" optional="hide"/>
+                                    <field name="sector" optional="hide"/>
+                                    <field name="cost_type" optional="hide"/>
+                                    <field name="period_code" optional="hide"/>
+                                    <field name="tax_classification" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Validación" name="validation">
+                            <field name="validation_log" nolabel="1"/>
+                        </page>
+                        <page string="Presentación y pago" name="presentation">
+                            <group>
+                                <group string="Presentación">
+                                    <field name="presentation_date" readonly="state in ('presented', 'paid')"/>
+                                    <field name="presentation_file_name" invisible="1"/>
+                                    <field name="presentation_file" filename="presentation_file_name"/>
+                                </group>
+                                <group string="Pago">
+                                    <field name="payment_date" readonly="state == 'paid'"/>
+                                    <field name="payment_file_name" invisible="1"/>
+                                    <field name="payment_file" filename="payment_file_name"/>
+                                </group>
+                            </group>
+                            <p class="text-muted">El archivo se carga a mano en el portal del Ministerio de Hacienda
+                                (Declaraciones e informes en línea): este módulo no se conecta con Hacienda.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_f14_line_pivot" model="ir.ui.view">
+        <field name="name">sv.retention.f14.line.pivot</field>
+        <field name="model">sv.retention.f14.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Resumen F-14">
+                <field name="tax_classification" type="row"/>
+                <field name="income_code" type="row"/>
+                <field name="base_amount" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_f14_line_list" model="ir.ui.view">
+        <field name="name">sv.retention.f14.line.list</field>
+        <field name="model">sv.retention.f14.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="beneficiary_name"/>
+                <field name="nit"/>
+                <field name="dui"/>
+                <field name="income_code"/>
+                <field name="tax_classification"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="base_amount" sum="Total"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_f14_line_search" model="ir.ui.view">
+        <field name="name">sv.retention.f14.line.search</field>
+        <field name="model">sv.retention.f14.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="beneficiary_name"/>
+                <field name="income_code"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_beneficiary" string="Beneficiario" context="{'group_by': 'beneficiary_name'}"/>
+                    <filter name="group_code" string="Código de ingreso" context="{'group_by': 'income_code'}"/>
+                    <filter name="group_classification" string="Clasificación" context="{'group_by': 'tax_classification'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_f14" model="ir.actions.act_window">
+        <field name="name">Declaración F-14</field>
+        <field name="res_model">sv.retention.f14</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Prepare la declaración del mes</p>
+            <p>Use "Preparar F-14": crea el período, carga las retenciones y calcula el anexo con la estructura del
+                manual F-14 v16.</p>
+        </field>
+    </record>
+</odoo>

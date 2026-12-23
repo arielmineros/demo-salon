@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_extra_catalog_view_list" model="ir.ui.view">
+        <field name="name">sv.extra.catalog.list</field>
+        <field name="model">sv.extra.catalog</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="ingredient_id"/>
+                <field name="qty" optional="show"/>
+                <field name="product_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_extra_catalog_view_form" model="ir.ui.view">
+        <field name="name">sv.extra.catalog.form</field>
+        <field name="model">sv.extra.catalog</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="Extra">
+                            <field name="name" placeholder="Ej. Extra queso"/>
+                            <field name="price"/>
+                        </group>
+                        <group string="Inventario">
+                            <field name="ingredient_id" options="{'no_create': True}"/>
+                            <field name="qty"/>
+                        </group>
+                    </group>
+                    <group string="Se ofrece en (solo productos con este ingrediente en su receta)">
+                        <field name="product_tmpl_ids" nolabel="1" widget="many2many_tags"
+                               options="{'no_create': True}"
+                               domain="product_domain"/>
+                        <field name="product_domain" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_extra_catalog_view_search" model="ir.ui.view">
+        <field name="name">sv.extra.catalog.search</field>
+        <field name="model">sv.extra.catalog</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ingredient_id"/>
+                <filter name="archived" string="Archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_extra_catalog_action" model="ir.actions.act_window">
+        <field name="name">Extras</field>
+        <field name="res_model">sv.extra.catalog</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primer extra</p>
+            <p>Configura aquí el precio y el ingrediente de cada extra (extra queso, tocino...).
+               Luego asígnalos a los productos que los ofrecen: el precio se cambia en un solo lugar.</p>
+        </field>
+    </record>
+
+    <record id="sv_extra_catalog_import_action" model="ir.actions.server">
+        <field name="name">Importar extras de los productos</field>
+        <field name="model_id" ref="model_sv_extra_catalog"/>
+        <field name="state">code</field>
+        <field name="code">action = model.import_from_products()</field>
+    </record>
+
+    <menuitem id="sv_extra_catalog_menu"
+              name="Extras"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="sv_extra_catalog_action"
+              sequence="30"/>
+    <menuitem id="sv_extra_catalog_import_menu"
+              name="Importar extras de los productos"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="sv_extra_catalog_import_action"
+              sequence="90"
+              groups="point_of_sale.group_pos_manager"/>
+</odoo>

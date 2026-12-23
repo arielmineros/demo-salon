@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sv_retention_period_list" model="ir.ui.view">
+        <field name="name">sv.retention.period.list</field>
+        <field name="model">sv.retention.period</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="record_count"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="total_base"/>
+                <field name="total_amount"/>
+                <field name="user_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'validated'" decoration-success="state == 'presented'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_period_form" model="ir.ui.view">
+        <field name="name">sv.retention.period.form</field>
+        <field name="model">sv.retention.period</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_records" type="object" string="Cargar retenciones" class="oe_highlight"
+                            invisible="state != 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_validate" type="object" string="Validar"
+                            invisible="state != 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"/>
+                    <button name="action_remove_records" type="object" string="Quitar retenciones"
+                            invisible="state != 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"
+                            confirm="Las retenciones salen del período y quedan pendientes de declarar. ¿Continuar?"/>
+                    <button name="action_print_monthly" type="object" string="Reporte mensual"/>
+                    <button name="action_reopen" type="object" string="Reabrir"
+                            invisible="state == 'draft'" groups="sv_retenciones_renta.group_sv_retention_manager"
+                            confirm="El período y su F-14 vuelven a borrador y las retenciones dejan de estar declaradas. ¿Continuar?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_records" type="object" class="oe_stat_button" icon="fa-list">
+                            <field name="record_count" widget="statinfo" string="Retenciones"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft' or record_ids"/>
+                            <field name="year" readonly="state != 'draft' or record_ids"/>
+                            <field name="month" readonly="state != 'draft' or record_ids"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_base"/>
+                            <field name="total_amount"/>
+                            <field name="user_id"/>
+                            <field name="validation_date"/>
+                            <field name="presentation_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Retenciones" name="records">
+                            <field name="record_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="beneficiary_name"/>
+                                    <field name="income_code_id"/>
+                                    <field name="retention_type_id"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="base_amount" sum="Total"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Validación" name="validation">
+                            <field name="validation_log" nolabel="1"/>
+                        </page>
+                        <page string="Declaración F-14" name="f14">
+                            <field name="f14_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="total_amount"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_period_search" model="ir.ui.view">
+        <field name="name">sv.retention.period.search</field>
+        <field name="model">sv.retention.period</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="year"/>
+                <filter name="open" string="Abiertos" domain="[('state', '=', 'draft')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_year" string="Año" context="{'group_by': 'year'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_period" model="ir.actions.act_window">
+        <field name="name">Períodos fiscales</field>
+        <field name="res_model">sv.retention.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

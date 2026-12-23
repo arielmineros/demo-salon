@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="sv_panel_eh.Dashboard" t-inherit-mode="extension">
+
+        <!-- Relleno de las gráficas en azul/gris (eh lo trae verde y fijo en el SVG) -->
+        <xpath expr="//*[local-name()='linearGradient'][@id='ehSparkFillUp']" position="replace">
+            <linearGradient id="ehSparkFillUp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8DB4E2" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#8DB4E2" stop-opacity="0"/>
+            </linearGradient>
+        </xpath>
+        <xpath expr="//*[local-name()='linearGradient'][@id='ehSparkFillFlat']" position="replace">
+            <linearGradient id="ehSparkFillFlat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#93A0AF" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#93A0AF" stop-opacity="0"/>
+            </linearGradient>
+        </xpath>
+
+        <!-- Apariencia: claro / oscuro (solo visual) -->
+        <xpath expr="//div[contains(@class, 'eh_dashboard_root')]" position="attributes">
+            <attribute name="t-att-data-eh-theme">svTema</attribute>
+        </xpath>
+        <xpath expr="//button[@data-testid='eh-dashboard-refresh']" position="after">
+            <div class="sv_dash_tema" role="group" aria-label="Apariencia del panel">
+                <button type="button"
+                        t-att-class="'sv_dash_tema_btn' + (svTema === 'light' ? ' is-active' : '')"
+                        t-att-aria-pressed="svTema === 'light' ? 'true' : 'false'"
+                        title="Modo claro"
+                        t-on-click="() => this.onSvTema('light')">
+                    <i class="fa fa-sun-o"/>
+                    <span>Claro</span>
+                </button>
+                <button type="button"
+                        t-att-class="'sv_dash_tema_btn' + (svTema === 'dark' ? ' is-active' : '')"
+                        t-att-aria-pressed="svTema === 'dark' ? 'true' : 'false'"
+                        title="Modo oscuro"
+                        t-on-click="() => this.onSvTema('dark')">
+                    <i class="fa fa-moon-o"/>
+                    <span>Oscuro</span>
+                </button>
+            </div>
+        </xpath>
+
+        <!-- Encabezado -->
+        <xpath expr="//span[contains(@class, 'eh_dashboard_eyebrow')]" position="replace">
+            <span class="eh_dashboard_eyebrow">El Salvador</span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'eh_dashboard_title')]/h1" position="replace">
+            <h1>Panel contable</h1>
+        </xpath>
+
+        <!-- Cuerpo: solo información contable de El Salvador -->
+        <xpath expr="//div[contains(@class, 'eh_dashboard_body')]" position="replace">
+            <div t-if="state.snapshot" class="eh_dashboard_body">
+
+                <!-- Impuestos del período -->
+                <section class="eh_dashboard_section" t-if="sv.impuestos and !sv.impuestos.error">
+                    <div class="eh_dashboard_section_header">Impuestos del período</div>
+                    <div class="eh_dashboard_grid eh_dashboard_grid_3">
+                        <KpiTile
+                            caption="svIvaCaption()"
+                            value="formatMoney(svIvaAbs())"
+                            secondary="svIvaSecondary()"
+                            statusClass="(sv.impuestos.iva_neto || 0) > 0 ? 'eh_dash_status_warn' : 'eh_dash_status_ok'"
+                            icon="'fa-percent'"/>
+                        <KpiTile
+                            caption="'Pago a cuenta (F14)'"
+                            value="formatMoney(sv.impuestos.pago_a_cuenta || 0)"
+                            secondary="svPagoCuentaSecondary()"
+                            statusClass="'eh_dash_status_info'"
+                            icon="'fa-calculator'"/>
+                        <KpiTile
+                            caption="'Retenciones y percepciones por enterar'"
+                            value="formatMoney(sv.impuestos.por_enterar || 0)"
+                            secondary="svPorEnterarSecondary()"
+                            statusClass="(sv.impuestos.por_enterar || 0) > 0 ? 'eh_dash_status_warn' : 'eh_dash_status_neutral'"
+                            icon="'fa-hand-paper-o'"/>
+                    </div>
+                </section>
+
+                <!-- Estados financieros y liquidez -->
+                <section class="eh_dashboard_section">
+                    <div class="eh_dashboard_section_header">Estados financieros y liquidez</div>
+                    <div class="eh_dashboard_grid eh_dashboard_grid_3">
+                        <KpiTile t-if="sv.cuadre and !sv.cuadre.error"
+                            caption="(sv.cuadre.excedente || 0) >= 0 ? 'Excedente del período' : 'Déficit del período'"
+                            value="formatMoney(sv.cuadre.excedente || 0)"
+                            secondary="svResultadoSecondary()"
+                            statusClass="(sv.cuadre.excedente || 0) >= 0 ? 'eh_dash_status_ok' : 'eh_dash_status_danger'"
+                            icon="'fa-line-chart'"
+                            drilldownLabel="'Estado de Resultados'"
+                            onDrilldown.bind="() => this.onClickDrilldown('action_sv_abrir_resultados')"/>
+                        <KpiTile t-if="sv.cuadre and !sv.cuadre.error"
+                            caption="'Balance General al cierre'"
+                            value="svBalanceValue()"
+                            secondary="svBalanceSecondary()"
+                            statusClass="svBalanceCuadra() ? 'eh_dash_status_ok' : 'eh_dash_status_danger'"
+                            icon="'fa-balance-scale'"
+                            drilldownLabel="'Balance General'"
+                            onDrilldown.bind="() => this.onClickDrilldown('action_sv_abrir_balance')"/>
+                        <KpiTile
+                            caption="'Efectivo y bancos'"
+                            value="formatMoney(state.snapshot.liquidity.cash_position)"
+                            secondary="svCuentasSecondary(state.snapshot.liquidity.cash_account_count)"
+                            statusClass="'eh_dash_status_info'"
+                            icon="'fa-bank'"
+                            drilldownLabel="'Ver movimientos'"
+                            onDrilldown.bind="() => this.onClickDrilldown('action_drilldown_cash')"/>
+                        <KpiTile
+                            caption="'Cuentas por cobrar'"
+                            value="formatMoney(state.snapshot.liquidity.receivable_total)"
+                            secondary="svVencidoSecondary(state.snapshot.liquidity.receivable_overdue)"
+                            statusClass="state.snapshot.liquidity.receivable_overdue ? 'eh_dash_status_danger' : 'eh_dash_status_info'"
+                            icon="'fa-arrow-down'"
+                            drilldownLabel="'Ver cuentas por cobrar'"
+                            onDrilldown.bind="() => this.onClickDrilldown('action_drilldown_receivables')"/>
+                        <KpiTile
+                            caption="'Cuentas por pagar'"
+                            value="formatMoney(state.snapshot.liquidity.payable_total)"
+                            secondary="svVencidoSecondary(state.snapshot.liquidity.payable_overdue)"
+                            statusClass="state.snapshot.liquidity.payable_overdue ? 'eh_dash_status_warn' : 'eh_dash_status_neutral'"
+                            icon="'fa-arrow-up'"
+                            drilldownLabel="'Ver cuentas por pagar'"
+                            onDrilldown.bind="() => this.onClickDrilldown('action_drilldown_payables')"/>
+                    </div>
+                </section>
+
+                <!-- Gráficas (izquierda) + Requiere atención (derecha) -->
+                <section class="eh_dashboard_section">
+                    <div class="eh_dashboard_section_header">Tendencias del año y lo que requiere atención</div>
+                    <div class="eh_dashboard_split">
+                        <div class="eh_dashboard_panel">
+                            <div class="eh_dashboard_panel_head">
+                                <span class="eh_dashboard_panel_title">Ingresos por mes</span>
+                                <span class="eh_dashboard_panel_sub"><t t-esc="svAnio()"/> · Anexos Estados Financieros</span>
+                            </div>
+                            <SvBarChart series="svSerie('ingresos')" height="170" tone="'ingresos'" formatLabel.bind="formatMoney"/>
+                            <div class="eh_dashboard_chart_row">
+                                <div>
+                                    <div class="eh_dashboard_panel_head">
+                                        <span class="eh_dashboard_panel_title">Costos y gastos</span>
+                                        <span class="eh_dashboard_panel_sub">por mes</span>
+                                    </div>
+                                    <SvBarChart series="svSerie('costos_gastos')" height="110" tone="'costos'" formatLabel.bind="formatMoney"/>
+                                </div>
+                                <div>
+                                    <div class="eh_dashboard_panel_head">
+                                        <span class="eh_dashboard_panel_title">IVA neto (F07)</span>
+                                        <span class="eh_dashboard_panel_sub">por mes</span>
+                                    </div>
+                                    <SvBarChart series="svSerie('iva_neto')" height="110" tone="'iva'" formatLabel.bind="formatMoney"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="eh_dashboard_attention">
+                            <div class="eh_dashboard_panel_head">
+                                <span class="eh_dashboard_panel_title">Requiere atención</span>
+                                <span class="eh_dashboard_panel_sub">
+                                    <t t-if="svAtencionAbiertos()"><t t-esc="svAtencionAbiertos()"/> pendientes</t>
+                                    <t t-else="">todo en orden</t>
+                                </span>
+                            </div>
+                            <t t-foreach="sv.atencion or []" t-as="item" t-key="item.key">
+                                <div t-att-class="'eh_dash_attn_row' + (item.drill ? ' is-clickable' : '')"
+                                     t-on-click="() => item.drill ? this.onClickDrilldown(item.drill) : null">
+                                    <span t-att-class="'eh_dash_attn_icon tone-' + item.tone">
+                                        <i t-att-class="'fa ' + svAtencionIcono(item)"/>
+                                    </span>
+                                    <div class="eh_dash_attn_body">
+                                        <div class="eh_dash_attn_label"><t t-esc="item.label"/></div>
+                                        <div class="eh_dash_attn_sub"><t t-esc="item.sub"/></div>
+                                    </div>
+                                    <span t-att-class="'eh_dash_attn_count' + (item.count ? '' : ' is-zero')">
+                                        <t t-esc="formatInt(item.count)"/>
+                                    </span>
+                                    <i t-if="item.drill" class="fa fa-chevron-right eh_dash_attn_go"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accesos a los reportes SV -->
+                <section class="eh_dashboard_section" t-if="sv.reportes and sv.reportes.length">
+                    <div class="eh_dashboard_section_header">Reportes</div>
+                    <div class="sv_dash_reportes">
+                        <t t-foreach="sv.reportes" t-as="rep" t-key="rep.code">
+                            <button class="eh_dash_kpi_drill sv_dash_reporte"
+                                    t-on-click="() => this.onSvOpenReport(rep)">
+                                <i class="fa fa-table"/>
+                                <t t-esc="rep.name"/>
+                            </button>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </t>
+</templates>

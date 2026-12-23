@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Entradas de la planilla de Biggest. Cantidades (horas, minutos o días) que se ingresan en cada nómina -->
+    <record id="input_late_minutes" model="sv.payslip.input.type">
+        <field name="name">Llegadas tarde (minutos)</field>
+        <field name="code">SV_LATE_MINUTES</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_overtime_day" model="sv.payslip.input.type">
+        <field name="name">Horas extras</field>
+        <field name="code">SV_OT_DAY</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_night_shift" model="sv.payslip.input.type">
+        <field name="name">Horas nocturnas</field>
+        <field name="code">SV_NIGHT_SHIFT</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_holiday_day" model="sv.payslip.input.type">
+        <field name="name">Horas asueto</field>
+        <field name="code">SV_HOLIDAY_DAY</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_vacation_days" model="sv.payslip.input.type">
+        <field name="name">Días de vacación</field>
+        <field name="code">SV_VACATION_DAYS</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <!-- Liquidación (x_dias_agui y x_vacacion del Odoo 14) -->
+    <record id="input_severance_aguinaldo_days" model="sv.payslip.input.type">
+        <field name="name">Días aguinaldo proporcional</field>
+        <field name="code">SV_SEV_AGUINALDO_DAYS</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_severance_full_vacation_days" model="sv.payslip.input.type">
+        <field name="name">Días vacación (vacaciones completas)</field>
+        <field name="code">SV_SEV_FULL_VACATION_DAYS</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+    <record id="input_sick_days" model="sv.payslip.input.type">
+        <field name="name">Días de incapacidad</field>
+        <field name="code">SV_SICK_DAYS</field>
+        <field name="is_quantity" eval="True"/>
+    </record>
+
+    <!-- Montos -->
+    <record id="input_commission" model="sv.payslip.input.type">
+        <field name="name">Comisiones</field>
+        <field name="code">SV_COMMISSION</field>
+    </record>
+    <record id="input_aguinaldo_bonus" model="sv.payslip.input.type">
+        <field name="name">Complemento aguinaldo</field>
+        <field name="code">SV_AGUINALDO_BONUS</field>
+    </record>
+    <record id="input_other_deduction" model="sv.payslip.input.type">
+        <field name="name">Otros descuentos</field>
+        <field name="code">SV_OTHER_DED</field>
+        <!-- También como préstamo: "Otros Descuentos" y "Óptica" del Odoo 14 -->
+        <field name="available_in_attachments" eval="True"/>
+    </record>
+
+    <!-- Recálculo de renta: acumulado del año fuera de esta planilla (constancia del patrono anterior) -->
+    <record id="input_isr_prior_income" model="sv.payslip.input.type">
+        <field name="name">Recálculo renta: renta gravada de otro patrono</field>
+        <field name="code">SV_ISR_PRIOR_INCOME</field>
+    </record>
+    <record id="input_isr_prior_tax" model="sv.payslip.input.type">
+        <field name="name">Recálculo renta: retenido por otro patrono</field>
+        <field name="code">SV_ISR_PRIOR_TAX</field>
+    </record>
+
+    <!-- Préstamos y retenciones recurrentes: se registran en la pestaña Préstamos del empleado -->
+    <record id="input_fsv" model="sv.payslip.input.type">
+        <field name="name">Fondo Social para la Vivienda</field>
+        <field name="code">SV_FSV</field>
+        <field name="available_in_attachments" eval="True"/>
+    </record>
+    <record id="input_bank_loan" model="sv.payslip.input.type">
+        <field name="name">Préstamo bancario</field>
+        <field name="code">SV_BANK_LOAN</field>
+        <field name="available_in_attachments" eval="True"/>
+    </record>
+    <record id="input_pgr" model="sv.payslip.input.type">
+        <field name="name">Procuraduría</field>
+        <field name="code">SV_PGR</field>
+        <field name="available_in_attachments" eval="True"/>
+    </record>
+    <record id="input_personal_loan" model="sv.payslip.input.type">
+        <field name="name">Préstamo a empleados</field>
+        <field name="code">SV_PERSONAL_LOAN</field>
+        <field name="available_in_attachments" eval="True"/>
+    </record>
+</odoo>

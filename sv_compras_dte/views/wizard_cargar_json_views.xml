@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista del wizard para cargar JSON con diseño mejorado -->
+    <record id="view_cargar_json_wizard_form" model="ir.ui.view">
+        <field name="name">sv.cargar.json.wizard.form</field>
+        <field name="model">sv.cargar.json.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cargar Factura Electrónica">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <i class="fa fa-file-code-o"/>
+ Cargar JSON de DTE
+                        </h1>
+                    </div>
+
+                    <!-- Advertencia de duplicado -->
+                    <div class="alert alert-warning" style="margin-bottom: 15px;" invisible="forzar_duplicado == False">
+                        <h4>
+                            <i class="fa fa-exclamation-triangle"/>
+ ⚠️ ADVERTENCIA: FACTURA DUPLICADA
+                        </h4>
+                        <field name="datos_factura_existente" readonly="1" nolabel="1"/>
+                        <p style="margin-top: 10px;">
+                            <strong>Si presiona "Procesar JSON" nuevamente, se creará la factura duplicada.</strong>
+                        </p>
+                    </div>
+
+                    <group>
+                        <group string="📄 Archivo JSON">
+                            <field name="filename" invisible="1"/>
+                            <field name="forzar_duplicado" invisible="1"/>
+                            <field name="json_file" filename="filename" widget="binary" class="oe_inline" placeholder="Seleccione un archivo .json"/>
+                        </group>
+                        <group string="ℹ️ Información">
+                            <div class="alert alert-info" style="margin-bottom: 0;">
+                                <p>
+                                    <strong>Instrucciones:</strong>
+                                </p>
+                                <ul style="margin-bottom: 0;">
+                                    <li>Seleccione el archivo JSON del DTE</li>
+                                    <li>El sistema buscará automáticamente el proveedor por NIT</li>
+                                    <li>Se crearán las líneas de factura automáticamente</li>
+                                    <li>Presione "Procesar" para crear la factura</li>
+                                </ul>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <!-- Botón para abrir factura duplicada (solo visible cuando hay duplicado) -->
+                    <button string="📄 Ver Factura Existente" name="action_abrir_factura_duplicada" type="object" class="btn-info" invisible="factura_duplicada_id == False"/>
+                    <button string="✓ Procesar JSON" name="action_procesar_json" type="object" class="btn-primary oe_highlight"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del wizard -->
+    <record id="action_cargar_json_wizard" model="ir.actions.act_window">
+        <field name="name">Cargar Factura Electrónica (DTE)</field>
+        <field name="res_model">sv.cargar.json.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú para acceder al wizard -->
+    <menuitem id="menu_cargar_json_wizard" name="📥 Cargar JSON DTE" parent="account.menu_finance_payables" action="action_cargar_json_wizard" sequence="5"/>
+</odoo>

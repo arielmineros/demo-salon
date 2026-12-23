@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Definición de la acción del wizard -->
+    <record id="action_report_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Report</field>
+        <field name="res_model">custom.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú "Reportes Personalizados" dentro de "Informes" -->
+    <menuitem id="menu_reportes_pandas"
+        name="Reportes Personalizados"
+        parent="account.menu_finance_reports"
+        action="action_report_wizard"
+        sequence="999" />
+
+    <!-- Acción para mostrar la lista de reportes generados -->
+    <!-- <record id="action_reportes_pandas" model="ir.actions.act_window">
+        <field name="name">Historial de Reportes</field>
+        <field name="res_model">custom.report.wizard</field>
+        <field name="view_mode">tree,form</field>
+    </record>-->
+
+    <!-- Menú raíz -->
+    <!-- <menuitem id="menu_custom_reports_root"
+              name="Custom Reports"
+              sequence="10"/>-->
+
+    <!-- Menú padre para los reportes -->
+    <!-- <menuitem id="menu_custom_reports"
+              name="Reports"
+              parent="menu_custom_reports_root"
+              sequence="1"/>-->
+
+    <!-- Menú del wizard -->
+    <!-- <menuitem id="menu_report_wizard"
+              name="Generate Report"
+              parent="menu_custom_reports"
+              action="action_report_wizard"
+              sequence="2"/>-->
+</odoo>

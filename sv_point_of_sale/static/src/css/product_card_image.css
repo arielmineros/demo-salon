@@ -1,0 +1,7 @@
+/* Las imágenes de producto no son cuadradas perfectas, así que el
+   object-fit: cover por defecto de Odoo recorta la parte de arriba/abajo del
+   ícono. Con contain se ve completo, dejando el sobrante como fondo. */
+.product-img img {
+    object-fit: contain;
+    background: #fff;
+}

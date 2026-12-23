@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_doc_identificacion_1" model="sv_fe.doc_identificacion">
+            <field name="name">NIT</field>
+            <field name="codigo">36</field>
+        </record>
+        <record id="svfe_doc_identificacion_2" model="sv_fe.doc_identificacion">
+            <field name="name">DUI</field>
+            <field name="codigo">13</field>
+        </record>
+        <record id="svfe_doc_identificacion_3" model="sv_fe.doc_identificacion">
+            <field name="name">Otro</field>
+            <field name="codigo">37</field>
+        </record>
+        <record id="svfe_doc_identificacion_4" model="sv_fe.doc_identificacion">
+            <field name="name">Pasaporte</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_doc_identificacion_5" model="sv_fe.doc_identificacion">
+            <field name="name">Carnet de Residente</field>
+            <field name="codigo">02</field>
+        </record>
+    </data>
+</odoo>

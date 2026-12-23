@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- ===================== Crons ===================== -->
+    <record id="cron_recurring_create_invoice" model="ir.cron">
+        <field name="name">Suscripciones: generar facturas y cobros recurrentes</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_recurring_create_invoice()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="cron_recurring_send_payment_reminder" model="ir.cron">
+        <field name="name">Suscripciones: recordatorios de pago</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_recurring_send_payment_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="cron_subscription_expiration" model="ir.cron">
+        <field name="name">Suscripciones: expiración y cierre automático</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_subscription_expiration()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ============== Payment reminder email ============== -->
+    <record id="mail_template_payment_reminder" model="mail.template">
+        <field name="name">Suscripción: recordatorio de pago</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Recordatorio de pago de tu suscripción {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.partner_id.email_formatted }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;font-size:14px;">
+                <p>Estimado(a) <t t-out="object.partner_id.name or ''"/>:</p>
+                <p>
+                    No pudimos procesar el cobro automático de tu suscripción
+                    <strong t-out="object.name or ''"/>. Para evitar la interrupción
+                    del servicio, por favor actualiza tu método de pago o realiza
+                    el pago de la factura pendiente.
+                </p>
+                <p>
+                    Importe recurrente:
+                    <strong t-out="object.recurring_total or ''"/>
+                    <t t-out="object.currency_id.name or ''"/>
+                </p>
+                <p>Gracias por tu preferencia.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

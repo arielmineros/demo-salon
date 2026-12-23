@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Formulario de Partner -->
+        <record id="partnersv_form" model="ir.ui.view">
+            <field name="name">partnersv_form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Nombres y apellidos antes de vat -->
+                <xpath expr="//field[@name='vat']" position="before">
+                    <field name="nombres" invisible="company_type != 'person'" />
+                    <field name="apellidos" invisible="company_type != 'person'" />
+                </xpath>
+
+                <!-- DUI, NIT, NRC, Giro después de vat -->
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="dui" invisible="company_type != 'person'" placeholder="Sin guiones: 9 dígitos"/>
+                    <field name="nit" placeholder="Sin guiones: 14 dígitos (o 9 si es el DUI)"/>
+                    <field name="nrc"/>
+                    <field name="giro"/>
+                </xpath>
+
+                <!-- Página de referencias -->
+                <xpath expr="//page[@name='contact_addresses']" position="after">
+                    <page name="referencias" string="Referencias">
+                        <field name="referencia_ids" widget="one2many_list">
+                            <list view_id="referencias_list_view" editable="bottom"/>
+                        </field>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+
+
+        <record id="referencias_list_view" model="ir.ui.view">
+            <field name="name">referencias.list</field>
+            <field name="model">odoosv.partner.referencia</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                    <field name="telefono"/>
+                    <field name="email"/>
+                    <field name="comentario"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Búsqueda en Partner -->
+        <record id="partnersv_search" model="ir.ui.view">
+            <field name="name">partnersv_search</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="nit"/>
+                    <field name="nrc"/>
+                    <field name="dui"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="accountmovesv_search" model="ir.ui.view">
+            <field name="name">accountmovesv_search</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="nit"/>
+                </xpath>
+            </field>
+        </record>
+         <record id="view_partner_form_inherit_custom_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.custom.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Insertar después del campo email -->
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="customer_code"/>
+                <field name="contract_number"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+
+    </data>
+</odoo>

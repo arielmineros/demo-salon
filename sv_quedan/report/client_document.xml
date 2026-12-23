@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Report action for quedan client
+        <report id="client_document"
+                string="Quedan Cliente"
+                model="sv.quedan"
+                report_type="qweb-pdf"
+                file="sv_quedan.report_client_document"
+                name="sv_quedan.report_client_document"
+                menu="False"
+                print_report_name="'Quedan - '+object.name"
+                /> -->
+                
+        <record id="client_document" model="ir.actions.report">
+            <field name="name">Quedan</field>
+            <field name="model">sv.quedan</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_quedan.report_client_document</field>
+            <field name="report_file">sv_quedan.report_client_document</field>
+            <field name="print_report_name">'Quedan - ' + (object.name or '')</field>
+            <field name="binding_model_id" ref="model_sv_quedan"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="sv_quedan.papel"/>
+        </record>
+
+        
+        
+
+  <!--Template view for quedan client con Original y Copia-->
+<template id="report_client_document">
+   <t t-set="company" t-value="env.company"/>
+  <style type="text/css">
+    table, td, th, tr {
+      border: none !important;
+      border-style: none !important;
+      border-width: 0 !important;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+    }
+    .table, .table-sm {
+      border: none !important;
+    }
+    .no-border,
+    .no-border td,
+    .no-border th {
+      border: none !important;
+    }
+  </style>
+  
+  <main>
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <!-- Recorre original y copia -->
+        <t t-foreach="[1,2]" t-as="copy">
+          <div class="page" style="font-family:'Cambria', serif; font-size:16px; color:#000; text-align:center;">
+
+            <!-- ENCABEZADO CON LOGO A LA IZQUIERDA Y TEXTO CENTRADO -->
+            <table style="margin:0 auto; border:none; border-collapse:collapse;">
+              <tr>
+                <!-- Logo -->
+                <td style="vertical-align:middle; padding-right:15px;">
+                  <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" 
+                       style="height:70px; width:auto;" alt="Logo"/>
+                </td>
+
+                <!-- Encabezado centrado -->
+                <td style="vertical-align:middle; text-align:center;">
+                  <h3 style="margin:0; font-size:20px; font-weight:bold;">
+                    <t t-esc="o.company_id.name"/>
+                  </h3>
+                  <p style="margin:3px 0; font-size:15px;">
+                   <t t-esc="o.company_id.street"/>,
+                  </p>
+                  <span style="color:red; font-weight:bold; font-size:16px;">
+                    N° <t t-esc="(o.name or '')[-4:]"/>
+                  </span>
+                </td>
+              </tr>
+            </table>
+
+            <!-- CUERPO PRINCIPAL -->
+            <div style="text-align:left; margin:0 60px; line-height:1.6; font-size:16px;">
+              <p>Quedan en nuestro poder, para revisión y pago, la(s) factura(s)</p>
+              <p>
+                Número(s): <strong><t t-esc="o.get_report_document()"/></strong>
+              </p>
+              <p>
+                Por el valor de: <strong>$<t t-esc="o.amount" t-options="{'widget':'float','precision':2}"/></strong>
+              </p>
+              <p>
+                A favor de: <strong style="text-transform:uppercase;">
+                <t t-esc="o.partner_id.name"/>
+                </strong>
+              </p>
+              <p>
+                Que será(n) cancelada(s) el día: 
+                <strong><t t-esc="o.create_date.strftime('%d de %B de %Y')"/></strong>
+              </p>
+            </div>
+
+            <!-- FECHA FINAL -->
+            <div style="margin-top:30px; font-size:14px;">
+              San Salvador, 
+              <t t-esc="o.create_date.strftime('%d')"/> de 
+              <t t-esc="o.create_date.strftime('%B')"/> de 
+              <t t-esc="o.create_date.strftime('%Y')"/>
+            </div>
+
+            <!-- COPIAS -->
+            <div style="text-align:right; font-style:italic; margin-top:20px; font-size:12px; color:#555;">
+              <t t-if="copy == 1">ORIGINAL</t>
+              <t t-if="copy == 2">COPIA</t>
+            </div>
+
+            <!-- SEPARADOR ENTRE COPIAS -->
+            <t t-if="copy == 1">
+              <div style="text-align:center; margin:25px 0; font-size:16px; letter-spacing:3px; color:#777;">
+                ******************************************************************************************
+              </div>
+            </t>
+
+          </div>
+        </t>
+      </t>
+    </t>
+  </main>
+
+
+</template>
+
+    </data>
+</odoo>

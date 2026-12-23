@@ -1,0 +1,26 @@
+<odoo>
+    <record id="fe_fact_tree" model="ir.ui.view">
+        <field name="name">pos estado dte </field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="before">
+                <field name="sv_order_type" optional="show"/>
+                <field name="dte_estado" widget="badge" decoration-success="dte_estado == 'PROCESADO'" decoration-danger="dte_estado == 'RECHAZADO'"/>
+                <field name="propinas" widget="monetary" sum="Total" readonly="1"/>
+                <!-- <button name="compute_propinas"  type="object" string="propina" class="btn btn-outline-primary" icon="fa-paper-plane" /> -->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_order_form_order_type" model="ir.ui.view">
+        <field name="name">pos.order.form.sv.order.type</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="sv_order_type"/>
+            </field>
+        </field>
+    </record>
+</odoo>

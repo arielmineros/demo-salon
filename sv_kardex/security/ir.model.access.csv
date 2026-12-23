@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sv_kardex,sv_kardex,model_sv_kardex,base.group_user,1,1,1,1
+kardex_lines,kardex_lines,model_kardex_lines,base.group_user,1,1,1,1
+sv_valorizacion,sv_valorizacion,model_sv_valorizacion,base.group_user,1,1,1,1

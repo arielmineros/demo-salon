@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_personnel_action" model="ir.actions.report">
+        <field name="name">Acción de personal</field>
+        <field name="model">sv.late.arrival</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_asistencia.report_personnel_action</field>
+        <field name="report_file">sv_asistencia.report_personnel_action</field>
+        <field name="print_report_name">'Acción de personal - %s - %s' % (object.employee_id.name, object.quincena)</field>
+        <field name="binding_model_id" ref="model_sv_late_arrival"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_personnel_action_absence" model="ir.actions.report">
+        <field name="name">Acción de personal</field>
+        <field name="model">sv.absence</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_asistencia.report_personnel_action_absence</field>
+        <field name="report_file">sv_asistencia.report_personnel_action_absence</field>
+        <field name="print_report_name">'Acción de personal - %s - %s' % (object.employee_id.name, object.quincena)</field>
+        <field name="binding_model_id" ref="model_sv_absence"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_personnel_action_close" model="ir.actions.report">
+        <field name="name">Acción de personal</field>
+        <field name="model">sv.attendance.close.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_asistencia.report_personnel_action_close</field>
+        <field name="report_file">sv_asistencia.report_personnel_action_close</field>
+        <field name="print_report_name">'Acciones de personal - %s' % object.close_id.name</field>
+    </record>
+
+    <template id="personnel_action_page">
+        <t t-set="o" t-value="action['employee']"/>
+        <t t-set="company" t-value="action['company']"/>
+        <t t-set="accent" t-value="company.primary_color or '#1f4e79'"/>
+        <t t-set="fmt" t-value="action['format_amount']"/>
+        <t t-call="web.external_layout">
+            <div class="page sv-accion">
+                <style>
+                    .sv-accion { font-size: 10.5pt; color: #222; }
+                    .sv-accion h2 { font-weight: bold; letter-spacing: .5pt; margin: 0; }
+                    .sv-accion .sv-sub { color: #666; font-size: 10pt; margin-bottom: 10pt; }
+                    .sv-accion .sv-box { border: 1px solid #d9dee4; border-radius: 4pt; padding: 6pt 9pt; margin-bottom: 10pt; }
+                    .sv-accion .sv-label { color: #6b7785; font-size: 8pt; text-transform: uppercase; letter-spacing: .6pt; }
+                    .sv-accion .sv-value { font-size: 10.5pt; font-weight: bold; }
+                    .sv-accion h5 { font-weight: bold; border-bottom-width: 1.5pt; border-bottom-style: solid;
+                                    padding-bottom: 2pt; margin: 12pt 0 5pt 0; }
+                    .sv-accion table.sv-table { width: 100%; border-collapse: collapse; }
+                    .sv-accion table.sv-table th { color: #fff; font-size: 8.5pt;
+                                                   text-transform: uppercase; letter-spacing: .4pt; padding: 3pt 5pt; }
+                    .sv-accion table.sv-table td { padding: 3pt 5pt; border-bottom: 1px solid #e6e9ed; }
+                    .sv-accion .sv-badge { display: inline-block; padding: 1pt 6pt; border-radius: 8pt; font-size: 8pt; font-weight: bold; }
+                    .sv-accion .sv-pending { background: #fde2e1; color: #b42318; }
+                    .sv-accion .sv-justified { background: #dcfae6; color: #067647; }
+                    .sv-accion .sv-unpaid { background: #fef0c7; color: #93370d; }
+                    .sv-accion .sv-summary td { padding: 2pt 5pt; }
+                    .sv-accion .sv-total td { font-weight: bold; border-top: 1.5pt solid #333; }
+                    .sv-accion .sv-text { text-align: justify; margin-top: 8pt; }
+                    .sv-accion .sv-signatures { width: 100%; margin-top: 46pt; page-break-inside: avoid; }
+                    .sv-accion .sv-signatures td { width: 33%; text-align: center; vertical-align: top; padding: 0 10pt; }
+                    .sv-accion .sv-line { border-top: 1px solid #333; padding-top: 3pt; font-size: 9.5pt; }
+                </style>
+
+                <h2 t-attf-style="color: #{accent};">ACCIÓN DE PERSONAL</h2>
+                <div class="sv-sub">Control de asistencia · <t t-out="action['period']"/> (<t t-out="action['period_range']"/>)</div>
+
+                <div class="sv-box">
+                    <div class="row">
+                        <div class="col-5">
+                            <div class="sv-label">Colaborador(a)</div>
+                            <div class="sv-value" t-out="o.name"/>
+                        </div>
+                        <div class="col-4">
+                            <div class="sv-label">Departamento</div>
+                            <div class="sv-value" t-out="o.department_id.name or '—'"/>
+                        </div>
+                        <div class="col-3">
+                            <div class="sv-label">Fecha de emisión</div>
+                            <div class="sv-value" t-out="issue_date"/>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-5">
+                            <div class="sv-label">Puesto</div>
+                            <div class="sv-value" t-out="o.job_id.name or o.job_title or '—'"/>
+                        </div>
+                        <div class="col-4">
+                            <div class="sv-label">Jefe inmediato</div>
+                            <div class="sv-value" t-out="action['manager'].name or '—'"/>
+                        </div>
+                        <div class="col-3">
+                            <div class="sv-label">Código</div>
+                            <div class="sv-value" t-out="o.barcode or o.id"/>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="action['late_rows']">
+                    <h5 t-attf-style="color: #{accent}; border-bottom-color: #{accent};">Llegadas tarde</h5>
+                    <table class="sv-table">
+                        <thead>
+                            <tr>
+                                <th t-attf-style="background-color: #{accent};">Fecha</th><th t-attf-style="background-color: #{accent};">Día</th><th t-attf-style="background-color: #{accent};">Entrada del turno</th><th t-attf-style="background-color: #{accent};">Marcó</th>
+                                <th class="text-end" t-attf-style="background-color: #{accent};">Minutos</th><th t-attf-style="background-color: #{accent};">Estado</th><th t-attf-style="background-color: #{accent};">Justificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="action['late_rows']" t-as="row">
+                                <td t-out="row['date']"/>
+                                <td t-out="row['weekday']"/>
+                                <td t-out="row['scheduled']"/>
+                                <td t-out="row['check_in']"/>
+                                <td class="text-end" t-out="row['minutes']"/>
+                                <td>
+                                    <span t-if="row['unpaid']" class="sv-badge sv-unpaid">Sin goce</span>
+                                    <span t-elif="row['justified']" class="sv-badge sv-justified">Justificada</span>
+                                    <span t-else="" class="sv-badge sv-pending">Sin justificar</span>
+                                </td>
+                                <td><t t-out="row['leave']"/><t t-if="row['reason']"> · <t t-out="row['reason']"/></t></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <t t-if="action['absence_rows']">
+                    <h5 t-attf-style="color: #{accent}; border-bottom-color: #{accent};">Faltas</h5>
+                    <table class="sv-table">
+                        <thead>
+                            <tr><th t-attf-style="background-color: #{accent};">Fecha</th><th t-attf-style="background-color: #{accent};">Día</th><th t-attf-style="background-color: #{accent};">Horas del turno</th><th t-attf-style="background-color: #{accent};">Estado</th><th t-attf-style="background-color: #{accent};">Justificación</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="action['absence_rows']" t-as="row">
+                                <td t-out="row['date']"/>
+                                <td t-out="row['weekday']"/>
+                                <td t-out="row['hours']"/>
+                                <td>
+                                    <span t-if="row['unpaid']" class="sv-badge sv-unpaid">Sin goce</span>
+                                    <span t-elif="row['justified']" class="sv-badge sv-justified">Justificada</span>
+                                    <span t-else="" class="sv-badge sv-pending">Sin justificar</span>
+                                </td>
+                                <td><t t-out="row['leave']"/><t t-if="row['reason']"> · <t t-out="row['reason']"/></t></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <h5 t-attf-style="color: #{accent}; border-bottom-color: #{accent};">Resumen de la quincena</h5>
+                <div class="row">
+                    <div class="col-7">
+                        <table class="sv-summary" style="width: 100%;">
+                            <t t-if="action['late_rows']">
+                                <tr><td>Minutos de llegada tarde</td><td class="text-end" t-out="action['late_total']"/></tr>
+                                <tr><td>Minutos justificados</td><td class="text-end" t-out="action['late_justified']"/></tr>
+                                <tr><td>Minutos sin justificar</td><td class="text-end" t-out="action['late_pending']"/></tr>
+                                <tr>
+                                    <td>Minutos a descontar
+                                        <span class="text-muted">(gracia de <t t-out="action['grace']"/> min en la quincena)</span></td>
+                                    <td class="text-end" t-out="action['late_deducted']"/>
+                                </tr>
+                            </t>
+                            <tr t-if="action['absence_rows']"><td>Faltas sin justificar</td><td class="text-end" t-out="action['absence_pending']"/></tr>
+                            <tr t-if="action['unpaid_text']"><td>Permisos sin goce de sueldo</td><td class="text-end" t-out="action['unpaid_text']"/></tr>
+                        </table>
+                    </div>
+                    <div class="col-5">
+                        <table class="sv-summary" style="width: 100%;">
+                            <tr t-if="action['late_rows']"><td>Descuento por llegadas tarde</td><td class="text-end" t-out="fmt(action['late_amount'])"/></tr>
+                            <tr t-if="action['absence_rows']"><td>Descuento por faltas</td><td class="text-end" t-out="fmt(action['absence_amount'])"/></tr>
+                            <tr t-if="action['unpaid_amount']"><td>Descuento por permisos sin goce</td><td class="text-end" t-out="fmt(action['unpaid_amount'])"/></tr>
+                            <tr class="sv-total" t-attf-style="border-top-color: #{accent};"><td>Total a descontar</td><td class="text-end" t-out="fmt(action['total_amount'])"/></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="sv-text">
+                    <t t-if="action['late_rows'] and not action['late_deducted']">
+                        Los minutos de llegada tarde sin justificar de la quincena no superan los
+                        <t t-out="action['grace']"/> minutos de gracia, por lo que no se descuentan.
+                    </t>
+                    <t t-if="action['total_amount']">
+                        El descuento indicado se aplicará en la planilla de la quincena, de acuerdo con el
+                        Reglamento Interno de Trabajo y el Código de Trabajo.
+                    </t>
+                    Con su firma, el(la) colaborador(a) hace constar que ha sido informado(a) de su registro de
+                    asistencia del período y se compromete a cumplir con el horario de trabajo asignado.
+                </p>
+
+                <table class="sv-signatures">
+                    <tr>
+                        <td><div class="sv-line"><strong t-out="o.name"/><br/>Colaborador(a)</div></td>
+                        <td><div class="sv-line"><strong t-out="action['manager'].name or ''"/><br/>Jefe inmediato</div></td>
+                        <td><div class="sv-line"><strong>Recursos Humanos</strong><br/><t t-out="company.name"/></div></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_personnel_action">
+        <t t-call="web.html_container">
+            <t t-foreach="actions" t-as="action">
+                <t t-call="sv_asistencia.personnel_action_page"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_personnel_action_absence">
+        <t t-call="sv_asistencia.report_personnel_action"/>
+    </template>
+
+    <template id="report_personnel_action_close">
+        <t t-call="sv_asistencia.report_personnel_action"/>
+    </template>
+</odoo>

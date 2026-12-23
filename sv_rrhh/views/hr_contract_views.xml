@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.view.form.sv</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="om_hr_payroll.hr_contract_form_inherit"/>
+        <field name="arch" type="xml">
+            <!-- Las asignaciones genéricas de om_hr_payroll (HRA, DA...) no las usa la planilla de
+                 El Salvador: se ocultan para no confundirlas con los beneficios que sí se pagan. -->
+            <group name="allowances" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </group>
+            <group name="allowances" position="after">
+                <group name="sv_allowances" string="Planilla (El Salvador)">
+                    <field name="sv_housing_allowance"/>
+                    <field name="sv_professional_services"/>
+                </group>
+            </group>
+            <field name="schedule_pay" position="attributes">
+                <attribute name="string">Frecuencia de pago</attribute>
+                <attribute name="help">El salario del contrato es mensual; en quincenal se paga la mitad en cada quincena.</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

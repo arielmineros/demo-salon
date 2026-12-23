@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista Lista/Tree -->
+       
+
+        <!-- Vista Formulario -->
+        <record model="ir.ui.view" id="kardex_form">
+            <field name="name">kardex_form</field>
+            <field name="model">sv.kardex</field>
+            <field name="arch" type="xml">
+                <form string="Kardex">
+                    <header>
+                        <button name="action_publish" string="1. Publicar" type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+                        <button name="action_calculate" string="2. Calcular Líneas" type="object" class="oe_highlight"
+                                invisible="tipo_reporte == 'consolidado' or state != 'done'"/>
+                        <button name="action_generate_pdf" string="3. Generar PDF" type="object" class="oe_highlight"
+                                invisible="tipo_reporte == 'consolidado' or state != 'done' or not line_ids"/>
+                        <button name="action_reset_pdf" string="Reiniciar PDF" type="object" class="btn-warning"
+                                invisible="1"
+                                confirm="Se eliminará el PDF generado y todos los chunks. ¿Reiniciar?"/>
+                        <button name="action_to_draft" string="Volver a Borrador" type="object"
+                                invisible="state == 'draft' or state == 'posted'"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,procesar,done,generando_pdf,posted"/>
+                    </header>
+
+                    <sheet>
+                        <!-- ── Smart buttons ── -->
+                        <div name="button_box">
+                            <button name="action_export_excel" string="Excel" type="object"
+                                    class="oe_stat_button" icon="fa-file-excel-o"
+                                    invisible="tipo_reporte == 'consolidado' or state not in ['done', 'procesar', 'posted', 'generando_pdf']"/>
+                            <button name="print_kardex" string="Descargar PDF" type="object"
+                                    class="oe_stat_button" icon="fa-file-pdf-o"
+                                    invisible="state != 'posted' or not pdf_attachment_id"/>
+                            <button name="print_kardex_consolidado" string="Consolidado" type="object"
+                                    class="oe_stat_button" icon="fa-file-text-o"
+                                    invisible="tipo_reporte == 'detallado' or state == 'draft'"/>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nuevo" readonly="1" class="o_text_overflow"/>
+                            </h1>
+                        </div>
+
+                        <!-- Alertas de estado -->
+                        <div class="alert alert-warning" role="alert" invisible="state != 'procesar'"
+                             style="border-left: 5px solid #ffc107; padding: 12px 16px; margin-bottom: 12px;">
+                            <strong><i class="fa fa-spinner fa-spin"/> Calculando en segundo plano...</strong>
+                            El kardex tiene muchos productos y se procesa automáticamente.
+                            Recargue la página para ver el avance.
+                        </div>
+                        <div class="alert alert-info" role="alert" invisible="state != 'generando_pdf'"
+                             style="border-left: 5px solid #004085; padding: 12px 16px; margin-bottom: 12px;">
+                            <strong><i class="fa fa-file-pdf-o fa-spin"/> Generando PDF...</strong>
+                            Progreso:
+                            <field name="pdf_progress" readonly="1" nolabel="1"
+                                   style="display:inline; font-weight:bold;"/>
+                            /
+                            <field name="pdf_total" readonly="1" nolabel="1"
+                                   style="display:inline; font-weight:bold;"/>
+                            productos. Recargue para actualizar.
+                        </div>
+
+                        <!-- ══ Configuración ══ -->
+                        <group>
+                            <group string="Tipo de Reporte">
+                                <field name="tipo_reporte" widget="radio"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                                <field name="agrupacion" widget="radio" string="Agrupación"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                            </group>
+                            <group string="Período">
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="fecha1" string="Desde" required="1"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                                <field name="fecha2" string="Hasta" required="1"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                                <field name="partner_id" string="Cliente/Proveedor"
+                                       options="{'no_create': True}"
+                                       placeholder="Todos (sin filtro)"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                            </group>
+                        </group>
+
+                        <!-- ══ Ubicaciones y Filtros ══ -->
+                        <group>
+                            <group string="Ubicaciones">
+                                <field name="excluir_sin_movimiento" widget="boolean_toggle" readonly="state in ['done', 'posted', 'procesar']"/>
+                                <field name="todas_ubicaciones" string="Todas las ubicaciones"
+                                       widget="boolean_toggle"
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                                <field name="ubicacion_ids" string="Específicas"
+                                       widget="many2many_tags" options="{'no_create': True}"
+                                       invisible="todas_ubicaciones"
+                                       placeholder="Seleccione ubicaciones..."
+                                       readonly="state in ['done', 'posted', 'procesar']"/>
+                            </group>
+                            <group string="Filtros de Stock">
+                                <field name="solo_bajo_minimo"
+                                       string="Solo productos bajo stock mínimo"
+                                       widget="boolean_toggle"/>
+                            </group>
+                        </group>
+
+                        <!-- ══ Productos / Categorías (solo en borrador) ══ -->
+                        <group string="Productos a incluir"
+                               invisible="state != 'draft' or agrupacion != 'por_producto'">
+                            <field name="product_ids" nolabel="1"
+                                   widget="many2many_tags" options="{'no_create_edit': True}"
+                                   placeholder="Buscar y agregar productos..."
+                                   domain="[('is_storable', '=', True)]"/>
+                        </group>
+                        <group string="Categorías a incluir"
+                               invisible="state != 'draft' or agrupacion != 'por_categoria'">
+                            <field name="categ_ids" nolabel="1"
+                                   widget="many2many_tags" options="{'no_create': True}"
+                                   placeholder="Abarrotes, Lácteos, Licores..."/>
+                        </group>
+
+                        <!-- ══ Líneas calculadas (oculto en consolidado) ══ -->
+                        <notebook invisible="tipo_reporte == 'consolidado'">
+                            <page string="Líneas Calculadas" name="lines">
+                                <field name="line_ids" readonly="1">
+                                    <list>
+                                        <field name="product_id" string="Producto"/>
+                                        <field name="sequence" string="#"/>
+                                        <field name="fecha" string="Fecha"/>
+                                        <field name="tipo_mov" string="Tipo"/>
+                                        <field name="transaccion" string="Transacción"/>
+                                        <field name="bodega_sucursal" string="Ubicación"/>
+                                        <field name="tipo_doc" string="Tipo Doc"/>
+                                        <field name="no_doc" string="No. Doc"/>
+                                        <field name="partner_name" string="Cliente/Proveedor"/>
+                                        <field name="entrada_cantidad" string="Entrada Cant." sum="Total Entradas"/>
+                                        <field name="entrada_valor" string="Entrada Valor" sum="Total Valor"/>
+                                        <field name="salida_cantidad" string="Salida Cant." sum="Total Salidas"/>
+                                        <field name="salida_valor" string="Salida Valor" sum="Total Valor"/>
+                                        <field name="saldo_cantidad" string="Saldo Cant."/>
+                                        <field name="saldo_valor" string="Saldo Valor"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+     <record model="ir.ui.view" id="kardex_tree777">
+            <field name="name">kardex_tree</field>
+            <field name="model">sv.kardex</field>
+            <field name="arch" type="xml">
+                <list string="Kardex" default_order="create_date desc">
+                    <field name="name" string="Nombre"/>
+                 
+                    <field name="fecha1" string="Desde"/>
+                    <field name="fecha2" string="Hasta"/>
+                    <field name="state" string="Estado" widget="badge" 
+                           decoration-muted="state == 'draft'"
+                           decoration-warning="state == 'procesar'"
+                           decoration-success="state == 'done'"
+                           decoration-info="state == 'posted'"/>
+                </list>
+            </field>
+        </record>
+        <!--action del objetivo-->
+        <record model="ir.actions.act_window" id="sv_kardex_action">
+            <field name="name">Kardex</field>
+            <field name="res_model">sv.kardex</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="kardex_tree777"/>
+           
+        </record>
+
+        <!--menu del objetivo-->
+        <menuitem id="sv_kardex_menu" parent="stock.menu_warehouse_report" name="Kardex" action="sv_kardex_action" sequence="90"/>
+
+
+
+
+        <record id="action_report_kardex" model="ir.actions.report">
+            <field name="name">kardex</field>
+            <field name="model">sv.kardex</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_kardex.cotizaciones_reportreport_kardex_accion</field>
+            <field name="report_file">sv_kardex.cotizaciones_reportreport_kardex_accion</field>
+            <field name="binding_model_id" ref="model_sv_kardex"/>
+            <field name="binding_type">report</field>
+        </record>
+        <template id="cotizaciones_reportreport_kardex_accion">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sv_kardex.report_kardex_accion" t-lang="es_ES"/>
+                </t>
+            </t>
+        </template>
+
+
+
+        <template id="report_kardex_accion">
+            <div class="article">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10px;">
+
+                        <div style="padding-bottom: 10px;  margin-bottom: 20px; margin-top: 0px; ">
+                            <div class="row">
+                                <div class="col-4">
+                                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 60px;"/>
+                                </div>
+                                <div class="col-4 text-center" style="font-size: 11px; color: #3e8762;">
+                                    <h3 style="margin-bottom: 5px; font-size: 16px; font-weight: bold; color: #3e8762;">
+                                        <span t-field="o.company_id.name"/>
+                                    </h3>
+                                    <strong style="color: #3e8762;">NIT:</strong>
+                                    <span t-field="o.company_id.partner_id.nit"/>
+                                    <br/>
+                                    <strong style="color: #3e8762;">NRC:</strong>
+                                    <span t-field="o.company_id.partner_id.nrc"/>
+                                </div>
+                                <div class="col-4 text-right" style="font-size: 11px; color: #3e8762;">
+                                    <h2 style="margin-bottom: 5px; font-size: 18px; font-weight: bold; color: #3e8762;">KARDEX</h2>
+                                    <strong style="color: #3e8762;">Reporte desde:</strong>
+                                    <span t-esc="o.fecha1" t-options='{"widget": "date"}'/>
+                                    <br/>
+                                    <strong style="color: #3e8762;">Reporte hasta:</strong>
+                                    <span t-esc="o.fecha2" t-options='{"widget": "date"}'/>
+                                </div>
+                            </div>
+                            <div style="background-color: #f8f9fa; padding: 6px; border-radius: 4px; font-size: 8px;">
+                                <strong style="color: #3e8762;">UBICACIONES:</strong>
+                                <br/>
+                                <t t-if="o.todas_ubicaciones">
+                                    <span style="color: #666;">Todas las Ubicaciones</span>
+                                </t>
+                                <t t-else="">
+                                    <t t-foreach="o.ubicacion_ids" t-as="ubicacion">
+                                        <span style="color: #666;" t-esc="ubicacion.complete_name"/>
+                                        <br/>
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+
+
+                        <div style="margin-top: 40px;">
+                            <t t-set="kardex_batch_ids" t-value="request.env.context.get('kardex_batch_ids', [])"/>
+                            <t t-set="render_products" t-value="o.product_ids.filtered(lambda p: not kardex_batch_ids or p.id in kardex_batch_ids)"/>
+                            <t t-foreach="render_products" t-as="p">
+                                <table class="table table-sm" style="font-size: 9px; margin-top: 10px; width: 100%; page-break-inside: avoid;">
+                                    <thead>
+                                        <tr>
+                                            <tr>
+                                                <th colspan="18" style="
+                                                        position: relative; 
+                                                        padding: 8px; 
+                                                        font-size: 12px;
+                                                        border-bottom: 3px solid rgb(62, 135, 98);
+                                                        background-color: #f7f7f7;
+                                                        height: 50px; 
+                                                    ">
+
+                                                    <div style="
+                                                        position: absolute; 
+                                                        left: 10px; 
+                                                        top: 50%;
+                                                        transform: translateY(-50%);
+                                                        font-size: 11px;
+                                                        color: #444;
+                                                    ">
+                                                        <strong>CÓDIGO:</strong>
+                                                        <br/>
+                                                        <span t-field="p.default_code" style="font-weight: bold; font-size: 12px;"/>
+                                                    </div>
+
+                                                    <div style="
+                                                        position: absolute; 
+                                                        left: 0; 
+                                                        right: 0; 
+                                                        top: 50%;
+                                                        transform: translateY(-50%);
+                                                        text-align: center;
+                                                    ">
+                                                        <span t-esc="p.name" style="
+                                                            color: rgb(62, 135, 98); 
+                                                            font-size: 20px; 
+                                                            font-weight: bold;
+                                                            text-transform: uppercase;
+                                                        "/>
+                                                    </div>
+
+                                                    <div style="
+                                                            position: absolute; 
+                                                            right: 10px; 
+                                                            top: 50%;
+                                                            transform: translateY(-50%);
+                                                            font-size: 11px;
+                                                            color: #444;
+                                                            text-align: right;
+                                                            ">
+                                                        <strong>CATEGORÍA:</strong>
+                                                        <br/>
+                                                        <span t-field="p.categ_id.name" style="font-weight: bold; font-size: 12px;"/>
+                                                    </div>
+                                                </th>
+                                            </tr>
+                                        </tr>
+                                        <tr style="background-color: #f2f2f2; font-size: 8.5px; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; font-weight: bold;">
+                                            <th rowspan="2" class="text-center align-middle" style="width: 2%; padding: 4px;">Num</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 5%; padding: 4px;">Unidad</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 8%; padding: 4px;">Correlativo</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 6%; padding: 4px;">Fecha</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 10%; padding: 4px;">Factura/Doc</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 12%; padding: 4px;">Cliente/Proveedor</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 5%; padding: 4px;">NIT</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 8%; padding: 4px;">Ubicacion</th>
+                                            <th rowspan="2" class="text-left align-middle" style="width: 8%; padding: 4px;">Tipo Mov.</th>
+                                            <th colspan="3" class="text-center" style="padding: 4px; border-left: 1px solid #ddd;">ENTRADAS</th>
+                                            <th colspan="3" class="text-center" style="padding: 4px; border-left: 1px solid #ddd;">SALIDAS</th>
+                                            <th colspan="3" class="text-center" style="padding: 4px; border-left: 1px solid #ddd;">EXISTENCIAS</th>
+                                        </tr>
+                                        <tr style="background-color: #f2f2f2; font-size: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">
+                                            <th class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">Cant.</th>
+                                            <th class="text-right" style="padding: 4px;">Precio U.</th>
+                                            <th class="text-right" style="padding: 4px;">Valor</th>
+                                            <th class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">Cant.</th>
+                                            <th class="text-right" style="padding: 4px;">Costo Prom.</th>
+                                            <th class="text-right" style="padding: 4px;">Valor</th>
+                                            <th class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">Cant.</th>
+                                            <th class="text-right" style="padding: 4px;">Costo Prom.</th>
+                                            <th class="text-right" style="padding: 4px;">Valor</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody style="border-bottom: 1px solid #ccc;">
+                                        <!-- Iteramos sobre las líneas pre-calculadas del producto actual -->
+                                        <t t-foreach="o.line_ids.filtered(lambda l: l.product_id == p)" t-as="line">
+                                            <tr t-att-style="'border-top: 1px solid #eee;' + (' background-color: #e0e0e0;' if line_index % 2 == 0 else '')">
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line_index + 1"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.uom_name"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.transaccion"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.fecha" t-options='{"widget": "date"}'/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-if="line.tipo_doc and line.no_doc">
+                                                        <t t-esc="line.tipo_doc"/>
+                                                        <t t-esc="line.no_doc"/>
+                                                    </span>
+                                                    <span t-elif="line.no_doc and not line.tipo_doc">
+                                                        <t t-esc="line.no_doc"/>
+                                                    </span>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.partner_name"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.partner_nrc"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.bodega_sucursal"/>
+                                                </td>
+                                                <td style="padding: 4px;">
+                                                    <span t-esc="line.tipo_mov"/>
+                                                </td>
+
+                                                <!-- ENTRADAS -->
+                                                <td class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">
+                                                    <span t-if="line.entrada_cantidad &gt; 0" t-esc="'%.4f'%line.entrada_cantidad"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-if="line.entrada_cantidad &gt; 0" t-esc="'%.4f'%line.entrada_costo"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-if="line.entrada_cantidad &gt; 0" t-esc="'%.4f'%line.entrada_valor"/>
+                                                </td>
+
+                                                <!-- SALIDAS -->
+                                                <td class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">
+                                                    <span t-if="line.salida_cantidad &gt; 0" t-esc="'%.4f'%line.salida_cantidad"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-if="line.salida_cantidad &gt; 0" t-esc="'%.4f'%line.salida_costo"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-if="line.salida_cantidad &gt; 0" t-esc="'%.4f'%line.salida_valor"/>
+                                                </td>
+
+                                                <!-- EXISTENCIAS (SALDO) -->
+                                                <td class="text-right" style="padding: 4px; border-left: 1px solid #ddd;">
+                                                    <span t-esc="'%.4f'%line.saldo_cantidad"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-if="line.saldo_cantidad &gt; 0" t-esc="'%.4f'%line.saldo_costo"/>
+                                                </td>
+                                                <td class="text-right" style="padding: 4px;">
+                                                    <span t-esc="'%.4f'%line.saldo_valor"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <div style="height: 20px;"/>
+
+                            </t>
+                        </div>
+
+
+
+
+
+                    </div>
+                </t>
+            </div>
+        </template>
+
+
+
+
+        <!-- Kardex Consolidado Report -->
+        <record id="action_report_kardex_consolidado" model="ir.actions.report">
+            <field name="name">Kardex Consolidado</field>
+            <field name="model">sv.kardex</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_kardex.report_kardex_consolidado_template</field>
+            <field name="report_file">sv_kardex.report_kardex_consolidado_template</field>
+            <field name="binding_model_id" ref="model_sv_kardex"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_kardex_consolidado_wrapper">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sv_kardex.report_kardex_consolidado_template" t-lang="es_ES"/>
+                </t>
+            </t>
+        </template>
+
+
+
+
+        <!-- Kardex Consolidado Report -->
+        <record id="action_report_kardex_consolidado" model="ir.actions.report">
+            <field name="name">Kardex Consolidado</field>
+            <field name="model">sv.kardex</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_kardex.report_kardex_consolidado_main</field>
+            <field name="report_file">sv_kardex.report_kardex_consolidado_main</field>
+            <field name="binding_model_id" ref="model_sv_kardex"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_kardex_consolidado_wrapper">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sv_kardex.report_kardex_consolidado_main" t-lang="es_ES"/>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_kardex_consolidado_main">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <div class="article" style="font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10px;">
+                        <t t-call="sv_kardex.report_kardex_consolidado_content"/>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_kardex_consolidado_content">
+            <t t-set="chunks" t-value="o.get_consolidado_page_data(45)"/>
+            <t t-foreach="chunks" t-as="chunk">
+
+                <!-- Encabezado por página -->
+                <div t-attf-style="padding-bottom: 10px; margin-bottom: 12px; margin-top: 0px; {{ '' if chunk_first else 'padding-top: 6px;' }}">
+                    <div class="row">
+                        <div class="col-4">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 55px;"/>
+                        </div>
+                        <div class="col-4 text-center" style="font-size: 10px; color: #3e8762;">
+                            <h3 style="margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #3e8762;">
+                                <span t-esc="o.company_id.name"/>
+                            </h3>
+                            <strong style="color: #3e8762;">NIT:</strong>
+                            <span t-esc="o.company_id.partner_id.nit or ''"/>
+                            &#160;&#160;
+                            <strong style="color: #3e8762;">NRC:</strong>
+                            <span t-esc="o.company_id.partner_id.nrc or ''"/>
+                            <br/>
+                            <strong style="font-size: 12px; color: #3e8762;">KARDEX CONSOLIDADO</strong>
+                            <br/>
+                            <span style="font-size: 8px; color: #555;">
+                                Pág. <t t-esc="chunk['page_num']"/> / <t t-esc="chunk['total_pages']"/>
+                            </span>
+                        </div>
+                        <div class="col-4 text-right" style="font-size: 9px; color: #3e8762;">
+                            <strong>Desde:</strong>
+                            <span t-esc="o.fecha1" t-options='{"widget": "date"}'/><br/>
+                            <strong>Hasta:</strong>
+                            <span t-esc="o.fecha2" t-options='{"widget": "date"}'/><br/>
+                            <t t-if="o.todas_ubicaciones">
+                                <span style="color: #666; font-size: 8px;">Todas las ubicaciones</span>
+                            </t>
+                            <t t-else="">
+                                <span style="color: #666; font-size: 8px;" t-esc="', '.join(o.ubicacion_ids.mapped('name'))"/>
+                            </t>
+                        </div>
+                    </div>
+                    <div style="border-bottom: 2px solid #3e8762; margin-top: 6px;"/>
+                </div>
+
+                <!-- Tabla de datos -->
+                <table class="table table-sm" style="font-size: 8.5px; width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #5a9e7a; color: #fff; font-size: 8px; font-weight: bold;">
+                            <th class="text-left" style="padding: 4px; width: 24%;" rowspan="2">Producto</th>
+                            <th class="text-left" style="padding: 4px; width: 5%;" rowspan="2">U.M.</th>
+                            <th colspan="3" class="text-center" style="padding: 4px; background-color: #6aab8e; border-left: 1px solid #4a8a6e;">SALDO ANTERIOR</th>
+                            <th colspan="3" class="text-center" style="padding: 4px; background-color: #52b878; border-left: 1px solid #4a8a6e;">ENTRADAS</th>
+                            <th colspan="3" class="text-center" style="padding: 4px; background-color: #d97060; border-left: 1px solid #4a8a6e;">SALIDAS</th>
+                            <th colspan="3" class="text-center" style="padding: 4px; background-color: #4a7db5; border-left: 1px solid #4a8a6e;">EXISTENCIAS</th>
+                        </tr>
+                        <tr style="background-color: #eaf4ee; color: #2d5a3d; font-size: 7.5px; font-weight: bold; border-bottom: 1px solid #c8dfd0;">
+                            <th class="text-right" style="padding: 3px; border-left: 1px solid #d5e8dc;">Cant.</th>
+                            <th class="text-right" style="padding: 3px;">Costo</th>
+                            <th class="text-right" style="padding: 3px;">Valor</th>
+                            <th class="text-right" style="padding: 3px; border-left: 1px solid #d5e8dc;">Cant.</th>
+                            <th class="text-right" style="padding: 3px;">Costo</th>
+                            <th class="text-right" style="padding: 3px;">Valor</th>
+                            <th class="text-right" style="padding: 3px; border-left: 1px solid #d5e8dc;">Cant.</th>
+                            <th class="text-right" style="padding: 3px;">Costo</th>
+                            <th class="text-right" style="padding: 3px;">Valor</th>
+                            <th class="text-right" style="padding: 3px; border-left: 1px solid #d5e8dc;">Cant.</th>
+                            <th class="text-right" style="padding: 3px;">Costo</th>
+                            <th class="text-right" style="padding: 3px;">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="chunk['rows']" t-as="row">
+                            <tr t-attf-style="border-bottom: 1px solid #eee; background-color: {{ '#f3f8f5' if row_odd else '#fff' }};">
+                                <td style="padding: 3px;">
+                                    <span style="font-weight: bold;" t-esc="row['default_code']"/>
+                                    <t t-if="row['default_code']"> </t>
+                                    <span t-esc="row['product_name']"/>
+                                </td>
+                                <td style="padding: 3px;" t-esc="row['uom_name']"/>
+                                <!-- SALDO ANTERIOR -->
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #e0ece6;" t-esc="'%.4f' % row['cant_ini']"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['costo_ini'] if row['cant_ini'] else ''"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['val_ini']"/>
+                                <!-- ENTRADAS -->
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #e0ece6;" t-esc="'%.4f' % row['ent_qty']"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['costo_ent'] if row['ent_qty'] else ''"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['ent_val']"/>
+                                <!-- SALIDAS -->
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #e0ece6;" t-esc="'%.4f' % row['sal_qty']"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['costo_sal'] if row['sal_qty'] else ''"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % row['sal_val']"/>
+                                <!-- EXISTENCIAS -->
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #e0ece6; font-weight: bold;" t-esc="'%.4f' % row['saldo_qty']"/>
+                                <td class="text-right" style="padding: 3px; font-weight: bold;" t-esc="'$%.4f' % row['costo_fin'] if row['saldo_qty'] else ''"/>
+                                <td class="text-right" style="padding: 3px; font-weight: bold;" t-esc="'$%.4f' % row['saldo_val']"/>
+                            </tr>
+                        </t>
+                        <!-- Subtotal en tbody (no tfoot) para evitar que wkhtmltopdf lo repita -->
+                        <t t-set="sub" t-value="chunk['subtotal']"/>
+                        <tr t-attf-style="font-weight: bold; font-size: 8px; border-top: 2px solid #5a9e7a; background-color: {{ '#d4edda' if chunk['total_pages'] == 1 else '#fef9e7' }}; color: #2d5a3d;">
+                            <td colspan="2" style="padding: 4px;">
+                                <t t-if="chunk['total_pages'] == 1">TOTAL GENERAL</t>
+                                <t t-else="">Subtotal pág. <t t-esc="chunk['page_num']"/> / <t t-esc="chunk['total_pages']"/></t>
+                            </td>
+                            <td class="text-right" style="padding: 3px; border-left: 1px solid #c3deca;" t-esc="'%.4f' % sub['cant_ini']"/>
+                            <td style="padding: 3px;"/>
+                            <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % sub['val_ini']"/>
+                            <td class="text-right" style="padding: 3px; border-left: 1px solid #c3deca;" t-esc="'%.4f' % sub['ent_qty']"/>
+                            <td style="padding: 3px;"/>
+                            <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % sub['ent_val']"/>
+                            <td class="text-right" style="padding: 3px; border-left: 1px solid #c3deca;" t-esc="'%.4f' % sub['sal_qty']"/>
+                            <td style="padding: 3px;"/>
+                            <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % sub['sal_val']"/>
+                            <td class="text-right" style="padding: 3px; border-left: 1px solid #c3deca;" t-esc="'%.4f' % sub['saldo_qty']"/>
+                            <td style="padding: 3px;"/>
+                            <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % sub['saldo_val']"/>
+                        </tr>
+                        <!-- TOTAL GENERAL solo en última página (multi-página) -->
+                        <t t-if="chunk['is_last'] and chunk['total_pages'] > 1">
+                            <t t-set="gt" t-value="chunk['grand_total']"/>
+                            <tr style="font-weight: bold; font-size: 8.5px; border-top: 2px solid #3e8762; background-color: #c8e6c9; color: #1b4a2a;">
+                                <td colspan="2" style="padding: 4px;">TOTAL GENERAL</td>
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #a5d6a7;" t-esc="'%.4f' % gt['cant_ini']"/>
+                                <td style="padding: 3px;"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % gt['val_ini']"/>
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #a5d6a7;" t-esc="'%.4f' % gt['ent_qty']"/>
+                                <td style="padding: 3px;"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % gt['ent_val']"/>
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #a5d6a7;" t-esc="'%.4f' % gt['sal_qty']"/>
+                                <td style="padding: 3px;"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % gt['sal_val']"/>
+                                <td class="text-right" style="padding: 3px; border-left: 1px solid #a5d6a7;" t-esc="'%.4f' % gt['saldo_qty']"/>
+                                <td style="padding: 3px;"/>
+                                <td class="text-right" style="padding: 3px;" t-esc="'$%.4f' % gt['saldo_val']"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Salto de página entre chunks -->
+                <t t-if="not chunk['is_last']">
+                    <div style="page-break-after: always;"/>
+                </t>
+
+            </t>
+        </template>
+    </data>
+</odoo>

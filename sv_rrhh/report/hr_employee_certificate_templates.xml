@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Constancia de salario -->
+    <template id="report_salary_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="values" t-value="o._sv_salary_certificate_values()"/>
+                    <t t-set="currency" t-value="o.company_id.currency_id"/>
+                    <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <t t-set="today" t-value="context_timestamp(datetime.datetime.now()).date()"/>
+                    <div class="page" style="font-size: 14px;">
+                        <h4 class="text-center my-4">CONSTANCIA DE SALARIO</h4>
+                        <p style="text-align: justify;">
+                            Por este medio se hace constar que <strong class="text-uppercase" t-field="o.name"/>,
+                            con DUI <strong t-out="o._sv_dui_formateado()"/>, labora en
+                            <strong t-field="o.company_id.name"/> desde el
+                            <span t-esc="o._sv_format_date(o._get_first_contract_date())"/>,
+                            desempeñando el cargo de <strong t-field="o.job_id.name"/> en el departamento de
+                            <strong t-field="o.department_id.name"/>, devengando un salario mensual de
+                            <strong t-esc="o._sv_amount_to_words(values['wage'])"/>
+                            (<span t-esc="values['wage']" t-options="money"/>), con los siguientes descuentos:
+                        </p>
+                        <table class="table table-sm w-75 mx-auto mt-3">
+                            <tr><td>Salario mensual</td><td class="text-end" t-esc="values['wage']" t-options="money"/></tr>
+                            <tr><td>ISSS</td><td class="text-end" t-esc="values['isss']" t-options="money"/></tr>
+                            <tr><td t-esc="o.sv_afp_id.name or 'AFP'"/><td class="text-end" t-esc="values['pension']" t-options="money"/></tr>
+                            <tr><td>Impuesto sobre la renta</td><td class="text-end" t-esc="values['income_tax']" t-options="money"/></tr>
+                            <tr t-foreach="values['attachments']" t-as="attachment">
+                                <td t-esc="attachment[0]"/>
+                                <td class="text-end" t-esc="attachment[1]" t-options="money"/>
+                            </tr>
+                            <tr class="fw-bold"><td>Total descuentos</td><td class="text-end" t-esc="values['deductions']" t-options="money"/></tr>
+                            <tr class="fw-bold"><td>Salario líquido</td><td class="text-end" t-esc="values['net']" t-options="money"/></tr>
+                        </table>
+                        <p class="mt-4">
+                            Y para los usos que el interesado estime conveniente, se extiende la presente en
+                            <span t-esc="o.company_id.city or 'San Salvador'"/>, a los
+                            <span t-esc="o._sv_format_date(today)"/>.
+                        </p>
+                        <div class="text-center mt-5 pt-5">
+                            ______________________________<br/>
+                            Recursos Humanos
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Constancia laboral -->
+    <template id="report_employment_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="today" t-value="context_timestamp(datetime.datetime.now()).date()"/>
+                    <div class="page" style="font-size: 14px;">
+                        <h4 class="text-center my-4">CONSTANCIA LABORAL</h4>
+                        <p style="text-align: justify;">
+                            Por este medio se hace constar que <strong class="text-uppercase" t-field="o.name"/>,
+                            portador del Documento Único de Identidad <strong t-out="o._sv_dui_formateado()"/>, labora para
+                            <strong t-field="o.company_id.name"/> desde el
+                            <span t-esc="o._sv_format_date(o._get_first_contract_date())"/>
+                            a la fecha, desempeñando el cargo de <strong t-field="o.job_id.name"/>.
+                        </p>
+                        <p class="mt-4">
+                            Y para los usos que el interesado estime conveniente, se extiende la presente en
+                            <span t-esc="o.company_id.city or 'San Salvador'"/>, a los
+                            <span t-esc="o._sv_format_date(today)"/>.
+                        </p>
+                        <div class="text-center mt-5 pt-5">
+                            ______________________________<br/>
+                            Recursos Humanos
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_salary_certificate" model="ir.actions.report">
+        <field name="name">Constancia de salario</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_salary_certificate</field>
+        <field name="report_file">sv_rrhh.report_salary_certificate</field>
+        <field name="print_report_name">'Constancia de salario - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('om_hr_payroll.group_hr_payroll_user'))]"/>
+    </record>
+
+    <record id="action_report_employment_certificate" model="ir.actions.report">
+        <field name="name">Constancia laboral</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_employment_certificate</field>
+        <field name="report_file">sv_rrhh.report_employment_certificate</field>
+        <field name="print_report_name">'Constancia laboral - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+</odoo>

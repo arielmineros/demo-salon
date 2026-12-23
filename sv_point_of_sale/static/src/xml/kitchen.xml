@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- El botón manual "Enviar a Cocina" ha sido removido.
+         El envío a cocina ahora se realiza de forma 100% automática al pagar el pedido. -->
+</templates>

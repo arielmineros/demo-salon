@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="template_nocontrol" name="Sin control de factura">
+        <t t-call="website.layout">
+            <t t-set="title">Factura no tramitada</t>
+            <section class="o_container py-5 text-center">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <img src="/web_editor/shape/http_routing/404.svg?c2=o-color-2"
+                                 alt="Documento no tramitado"
+                                 class="img-fluid mb-4"
+                                 style="max-height: 300px;" />
+                            <h1 class="display-4 text-danger mb-3">
+                                ¡Ups! Factura no tramitada
+                            </h1>
+                            <p class="lead text-muted mb-4">
+                                Este documento aún no ha sido procesado por el sistema.<br/>
+                                Los documenentos estan en cola para ser tramitados.<br/>
+                                el tiempo de espera pudede ser de 5 a 20 minutos.<br/>
+                                Si el problema persiste, por favor contacta con soporte.
+                            </p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

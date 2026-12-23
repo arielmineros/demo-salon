@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="cortezm_form_view" model="ir.ui.view">
+        <field name="name">cortezm.form</field>
+        <field name="model">corte.zm</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                </header>
+                <sheet>
+                    <group id="corte_zm">
+                        <group string="Generales" name="sesionpos">
+                            <field name="company_id"/>
+                        </group>
+                        <group></group>
+                        <group string="Facturas" name="facturas">
+                            <field name="fact_total_num_desde"/>
+                            <field name="fact_total_num_hasta"/>
+                            <field name="fact_vent_grav"/>
+                            <field name="fact_vent_exen"/>
+                            <field name="fact_vent_nosj"/>
+                            <field name="fact_total"/>
+                        </group>
+                        <group string="Creditos Fiscales" name="ccf_invoice">
+                            <field name="ccf_total_num_desde"/>
+                            <field name="ccf_total_num_hasta"/>
+                            <field name="ccf_vent_grav"/>
+                            <field name="ccf_vent_exen"/>
+                            <field name="ccf_vent_nosj"/>
+                            <field name="ccf_total"/>
+                        </group>
+                        <group string="Tickets Fiscales" name="tk_invoice">
+                            <field name="tk_total_num_desde"/>
+                            <field name="tk_total_num_hasta"/>
+                            <field name="tk_vent_grav"/>
+                            <field name="tk_vent_exen"/>
+                            <field name="tk_vent_nosj"/>
+                            <field name="tk_total"/>
+                        </group>
+                        <group string="Nota de credito" name="ndc_invoice">
+                            <field name="ndc_total_num_desde"/>
+                            <field name="ndc_total_num_hasta"/>
+                            <field name="ndc_vent_grav"/>
+                            <field name="ndc_vent_exen"/>
+                            <field name="ndc_vent_nosj"/>
+                            <field name="ndc_total"/>
+                        </group>
+                        <group string="Totales" name="totales_invoice">
+                            <field name="total_credito"/>
+                            <field name="total_contado"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="cortezm_list_view" model="ir.ui.view">
+        <field name="name">cortezm.list</field>
+        <field name="model">corte.zm</field>
+		<field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="list_string">
+                <field name="fecha"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_cortezm">
+		<field name="name">Corte ZM</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">corte.zm</field>
+		<field name="view_mode">list,form</field>
+		<field name="context">{}</field>
+	</record>
+    <record id="action_cortezm_view_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sv_pos_reports_xzm.cortezm_form_view"/>
+            <field name="act_window_id" ref="sv_pos_reports_xzm.action_cortezm"/>
+    </record>
+    <record id="action_cortezm_view_list" model="ir.actions.act_window.view">
+            <field name="sequence" eval="10"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="sv_pos_reports_xzm.cortezm_list_view"/>
+            <field name="act_window_id" ref="sv_pos_reports_xzm.action_cortezm"/>
+    </record>
+
+    <menuitem id="menu_cortezm" parent="point_of_sale.menu_point_rep" name="Corte ZM"
+              action="action_cortezm" sequence="11"
+              groups="point_of_sale.group_pos_manager,point_of_sale.group_pos_user"/>
+</odoo>

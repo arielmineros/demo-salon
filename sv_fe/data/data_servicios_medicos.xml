@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_servicio_medico_1" model="sv_fe.servicio_medico">
+            <field name="name">Cirugía</field>
+            <field name="codigo">1</field>
+        </record>
+        <record id="svfe_servicio_medico_2" model="sv_fe.servicio_medico">
+            <field name="name">Operación</field>
+            <field name="codigo">2</field>
+        </record>
+        <record id="svfe_servicio_medico_3" model="sv_fe.servicio_medico">
+            <field name="name">Tratamiento médico</field>
+            <field name="codigo">3</field>
+        </record>
+        <record id="svfe_servicio_medico_4" model="sv_fe.servicio_medico">
+            <field name="name">Cirugía instituto salvadoreño de Bienestar Magisterial</field>
+            <field name="codigo">4</field>
+        </record>
+        <record id="svfe_servicio_medico_5" model="sv_fe.servicio_medico">
+            <field name="name">Operación Instituto Salvadoreño de Bienestar Magisterial</field>
+            <field name="codigo">5</field>
+        </record>
+        <record id="svfe_servicio_medico_6" model="sv_fe.servicio_medico">
+            <field name="name">Tratamiento médico Instituto Salvadoreño de Bienestar Magisterial</field>
+            <field name="codigo">6</field>
+        </record>
+    </data>
+</odoo>

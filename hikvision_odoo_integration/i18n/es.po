@@ -1,0 +1,1692 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20261018\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-04 16:37+0000\n"
+"PO-Revision-Date: 2026-11-04 16:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,body_html:hikvision_odoo_integration.email_template_attendance_approval_request
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\">\n"
+"                <p>\n"
+"                    Dear <strong><t t-esc=\"object.employee_id.name\"/></strong>,\n"
+"                </p>\n"
+"                <p>\n"
+"                    Your recorded working hours on\n"
+"                    <strong><t t-esc=\"object.date\"/></strong>\n"
+"                    total\n"
+"                    <strong><t t-esc=\"'%.2f' % object.total_hours\"/></strong>\n"
+"                    hours, which is below the minimum of\n"
+"                    <strong><t t-esc=\"'%.2f' % object.minimum_hours\"/></strong> hours.\n"
+"                </p>\n"
+"                <p>\n"
+"                    Please provide a reason and submit your approval request here:\n"
+"                    <a t-att-href=\"'/web?db=%s#id=%s&amp;model=attendance.approval&amp;                     view_type=form' % (ctx.get('dbname'), object.id)\">\n"
+"                        Submit Reason\n"
+"                    </a>\n"
+"                </p>\n"
+"                <p>Thank you.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\">\n"
+"                <p>\n"
+"                    Estimado(a) <strong><t t-esc=\"object.employee_id.name\"/></strong>,\n"
+"                </p>\n"
+"                <p>\n"
+"                    Tus horas trabajadas registradas el\n"
+"                    <strong><t t-esc=\"object.date\"/></strong>\n"
+"                    suman\n"
+"                    <strong><t t-esc=\"'%.2f' % object.total_hours\"/></strong>\n"
+"                    horas, menos que el mínimo de\n"
+"                    <strong><t t-esc=\"'%.2f' % object.minimum_hours\"/></strong> horas.\n"
+"                </p>\n"
+"                <p>\n"
+"                    Escribe el motivo y envía tu solicitud de aprobación aquí:\n"
+"                    <a t-att-href=\"'/web?db=%s#id=%s&amp;model=attendance.approval&amp;                     view_type=form' % (ctx.get('dbname'), object.id)\">\n"
+"                        Enviar motivo\n"
+"                    </a>\n"
+"                </p>\n"
+"                <p>Gracias.</p>\n"
+"            </div>\n"
+"        "
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,body_html:hikvision_odoo_integration.email_template_attendance_approved
+msgid ""
+"<div>\n"
+"                <h2>Attendance Approved</h2>\n"
+"                <p>Dear <strong><t t-esc=\"object.employee_id.name\"/></strong>,</p>\n"
+"                <p>Your attendance approval request has been APPROVED.</p>\n"
+"\n"
+"                <table>\n"
+"                    <tr>\n"
+"                        <td>Date:</td>\n"
+"                        <td><t t-esc=\"object.date\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Total Hours:</td>\n"
+"                        <td><t t-esc=\"'%.2f' % object.total_hours\"/> hours</td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Your Reason:</td>\n"
+"                        <td><t t-esc=\"object.reason\"/></td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"\n"
+"                <p>Your attendance record has been accepted. No further action is required from your side.</p>\n"
+"                <p>If you have any questions, please contact your HR department.</p>\n"
+"                <p>Best regards,<br/>HR Department</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <h2>Asistencia aprobada</h2>\n"
+"                <p>Estimado(a) <strong><t t-esc=\"object.employee_id.name\"/></strong>,</p>\n"
+"                <p>Tu solicitud de aprobación de asistencia fue APROBADA.</p>\n"
+"\n"
+"                <table>\n"
+"                    <tr>\n"
+"                        <td>Fecha:</td>\n"
+"                        <td><t t-esc=\"object.date\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Horas totales:</td>\n"
+"                        <td><t t-esc=\"'%.2f' % object.total_hours\"/> horas</td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Tu motivo:</td>\n"
+"                        <td><t t-esc=\"object.reason\"/></td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"\n"
+"                <p>Tu asistencia fue aceptada. No necesitas hacer nada más.</p>\n"
+"                <p>Si tienes alguna duda, comunícate con Recursos Humanos.</p>\n"
+"                <p>Saludos,<br/>Recursos Humanos</p>\n"
+"            </div>\n"
+"        "
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,body_html:hikvision_odoo_integration.email_template_attendance_rejected
+msgid ""
+"<div>\n"
+"                <h2>Attendance Rejected</h2>\n"
+"                <p>Dear <strong><t t-esc=\"object.employee_id.name\"/></strong>,</p>\n"
+"                <p>Your attendance approval request has been REJECTED.</p>\n"
+"\n"
+"                <table>\n"
+"                    <tr>\n"
+"                        <td>Date:</td>\n"
+"                        <td><t t-esc=\"object.date\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Total Hours:</td>\n"
+"                        <td><t t-esc=\"'%.2f' % object.total_hours\"/> hours</td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Your Reason:</td>\n"
+"                        <td><t t-esc=\"object.reason\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Rejection Reason:</td>\n"
+"                        <td><t t-esc=\"object.rejected_reason\"/></td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"\n"
+"                <p>Note: A leave request may have been automatically created for this date. Please check your time-off records for more details.</p>\n"
+"                <p>If you need clarification or wish to discuss this further, please contact your HR department.</p>\n"
+"                <p>Best regards,<br/>HR Department</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <h2>Asistencia rechazada</h2>\n"
+"                <p>Estimado(a) <strong><t t-esc=\"object.employee_id.name\"/></strong>,</p>\n"
+"                <p>Tu solicitud de aprobación de asistencia fue RECHAZADA.</p>\n"
+"\n"
+"                <table>\n"
+"                    <tr>\n"
+"                        <td>Fecha:</td>\n"
+"                        <td><t t-esc=\"object.date\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Horas totales:</td>\n"
+"                        <td><t t-esc=\"'%.2f' % object.total_hours\"/> horas</td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Tu motivo:</td>\n"
+"                        <td><t t-esc=\"object.reason\"/></td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td>Motivo del rechazo:</td>\n"
+"                        <td><t t-esc=\"object.rejected_reason\"/></td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"\n"
+"                <p>Nota: es posible que se haya creado automáticamente una ausencia para esta fecha. Revisa tus ausencias para más detalles.</p>\n"
+"                <p>Si necesitas una aclaración o quieres hablarlo, comunícate con Recursos Humanos.</p>\n"
+"                <p>Saludos,<br/>Recursos Humanos</p>\n"
+"            </div>\n"
+"        "
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_employee_sync_view_form
+msgid "Aceptar"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__manage_users
+msgid "Action"
+msgstr "Acción"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_needaction
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícono del tipo de actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_attendance__adjustment_approval_id
+msgid "Adjustment Approval"
+msgstr "Aprobación de ajuste"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_rejection_wizard__half_day_period__pm
+msgid "Afternoon"
+msgstr "Tarde"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__approval_id
+msgid "Approval Request"
+msgstr "Solicitud de aprobación"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_approval_view_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_approval__state__approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__attendance_count
+msgid "Asistencias a borrar"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_attachment_count
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hr_attendance
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_logs_view_tree
+msgid "Attendance"
+msgstr "Asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_attendance_approval
+#: model:ir.ui.menu,name:hikvision_odoo_integration.attendance_approval_menu
+msgid "Attendance Approval"
+msgstr "Aprobación de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,name:hikvision_odoo_integration.email_template_attendance_approved
+msgid "Attendance Approval - Approved"
+msgstr "Aprobación de asistencia - Aprobada"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,name:hikvision_odoo_integration.email_template_attendance_rejected
+msgid "Attendance Approval - Rejected"
+msgstr "Aprobación de asistencia - Rechazada"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,name:hikvision_odoo_integration.email_template_attendance_approval_request
+msgid "Attendance Approval Request"
+msgstr "Solicitud de aprobación de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,subject:hikvision_odoo_integration.email_template_attendance_approval_request
+msgid "Attendance Approval Required for {{ object.date }}"
+msgstr "Se requiere aprobación de asistencia del {{ object.date }}"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.action_attendance_approval
+msgid "Attendance Approvals"
+msgstr "Aprobaciones de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,subject:hikvision_odoo_integration.email_template_attendance_approved
+msgid "Attendance Approved for {{ object.date }}"
+msgstr "Asistencia aprobada del {{ object.date }}"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__attendance_date
+msgid "Attendance Date"
+msgstr "Fecha de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.action_hr_attendance_detail_view
+msgid "Attendance Details"
+msgstr "Detalle de asistencias"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hr_employee_view_form_inherit_hikvision
+msgid "Attendance Records (Selected Date)"
+msgstr "Asistencias (fecha seleccionada)"
+
+#. module: hikvision_odoo_integration
+#: model:mail.template,subject:hikvision_odoo_integration.email_template_attendance_rejected
+msgid "Attendance Rejected for {{ object.date }}"
+msgstr "Asistencia rechazada del {{ object.date }}"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_attendance_rejection_wizard
+msgid "Attendance Rejection Wizard"
+msgstr "Asistente de rechazo de asistencia"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "Attendance approval approved by %s."
+msgstr "Aprobación de asistencia aprobada por %s."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "Attendance approval request from %s for %s requires your review."
+msgstr ""
+"La solicitud de aprobación de asistencia de %s del %s requiere tu revisión."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__approval_id
+msgid "Attendance approval request that is being rejected."
+msgstr "Solicitud de aprobación de asistencia que se está rechazando."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_logs__attendance_type
+msgid "Attendance detecting methods"
+msgstr "Método de marcación"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid ""
+"Attendance download job has been queued. You can monitor its progress in the"
+" Job Queue menu."
+msgstr ""
+"La descarga de asistencias quedó en cola. Puedes ver el avance en el menú "
+"Queue Jobs."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_attendance__adjustment_approval_id
+msgid "Attendance record created from approval adjustment"
+msgstr "Asistencia creada a partir de un ajuste aprobado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_employee__daily_attendance_ids
+msgid "Attendance records for the selected date."
+msgstr "Asistencias de la fecha seleccionada."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hr_employee_view_form_inherit_hikvision
+msgid "Attendances on Selected Date"
+msgstr "Asistencias de la fecha seleccionada"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__auto_select_leave
+msgid "Auto Select Leave Type"
+msgstr "Elegir tipo de ausencia automáticamente"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__auto_select_leave
+msgid ""
+"Automatically selects the most suitable leave type based on availability."
+msgstr ""
+"Elige automáticamente el tipo de ausencia más adecuado según el saldo "
+"disponible."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__available_leave_info
+msgid "Available Leave Info"
+msgstr "Saldo de ausencias disponible"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_clean_view_form
+msgid "Borrar"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__3
+msgid "Break In"
+msgstr "Regreso de descanso"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__2
+msgid "Break Out"
+msgstr "Salida a descanso"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_employee_sync.py:0
+msgid ""
+"Cada empleado solo puede tener un ID de Hikvision. Estos empleados están elegidos en más de una fila:\n"
+"%s"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_rejection_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_clean_view_form
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_download_view_form
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_employee_sync_view_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__4
+msgid "Card"
+msgstr "Tarjeta"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__attendance_type
+msgid "Category"
+msgstr "Categoría"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__0
+msgid "Check In"
+msgstr "Entrada"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__1
+msgid "Check Out"
+msgstr "Salida"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__leave_type
+msgid "Choose whether a leave should be created for the rejected attendance."
+msgstr "Indica si se debe crear una ausencia por la asistencia rechazada."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_attendance_clean
+msgid "Clean Hikvision Attendance by Date Range"
+msgstr "Limpiar asistencias de Hikvision por rango de fechas"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_management_view_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_rejection_wizard_view_form
+msgid "Confirm Rejection"
+msgstr "Confirmar rechazo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Connection error: %s"
+msgstr "Error de conexión: %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_employee_sync_line__create_employee
+msgid ""
+"Crea un empleado nuevo en Odoo con el nombre que tiene en el Hikvision."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__create_employee
+msgid "Crear nuevo"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_management__manage_users__create_user
+msgid "Create User"
+msgstr "Crear usuario"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__create_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__create_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__state
+msgid "Current state of the attendance approval request."
+msgstr "Estado actual de la solicitud de aprobación de asistencia."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_management_view_form
+msgid "DISCARD"
+msgstr "DESCARTAR"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__daily_attendance_ids
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hr_employee_view_form_inherit_hikvision
+msgid "Daily Attendance"
+msgstr "Asistencia diaria"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__date
+msgid "Date for which the attendance hours are evaluated."
+msgstr "Fecha en la que se evalúan las horas de asistencia."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_logs__date
+msgid "Date on which the attendance punch was recorded."
+msgstr "Fecha en la que se registró la marcación."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_management__manage_users__delete_user
+msgid "Delete User"
+msgstr "Eliminar usuario"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_attendance_range.py:0
+msgid "Descarga en cola"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_download_view_form
+msgid "Descargar"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Descargar marcaciones"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__date_from
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__date_from
+msgid "Desde"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__device_id
+msgid "Device"
+msgstr "Dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__ip_address
+msgid "Device IP"
+msgstr "IP del dispositivo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Device IP address is not configured."
+msgstr "No se configuró la IP del dispositivo."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__device_id
+msgid "Device Id"
+msgstr "ID del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Device Information"
+msgstr "Información del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__device_mac_address
+msgid "Device Mac ID"
+msgstr "MAC del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__device_name
+msgid "Device Name"
+msgstr "Nombre del dispositivo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Device credentials are not configured."
+msgstr "No se configuraron el usuario y la contraseña del dispositivo."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Device with ID %s not found"
+msgstr "No se encontró el dispositivo con ID %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__available_leave_info
+msgid "Displays available leave balances for the employee."
+msgstr "Muestra los saldos de ausencias disponibles del empleado."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__device_id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__device_id
+msgid "Dispositivo"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Download All Attendance"
+msgstr "Descargar marcaciones"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.server,name:hikvision_odoo_integration.cron_download_attendance_daily_ir_actions_server
+msgid "Download Hikvision Attendance"
+msgstr "Descargar asistencias de Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_attendance_download
+msgid "Download Hikvision Attendance by Date Range"
+msgstr "Descargar asistencias de Hikvision por rango de fechas"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Download Todays Attendance"
+msgstr "Descargar marcaciones de hoy"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_approval__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__255
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__255
+msgid "Duplicate"
+msgstr "Duplicado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_attendance_clean__employee_ids
+msgid ""
+"Déjalo vacío para limpiar a todos los empleados vinculados al Hikvision."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "El dispositivo %(device)s no devolvió los usuarios: %(error)s"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_employee_sync.py:0
+msgid "El dispositivo %s no tiene usuarios registrados."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__employee_id
+msgid "Empleado en Odoo"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__employee_ids
+msgid "Empleados"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hr_employee
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__employee_id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__employee_id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__employee_id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__employee_ids
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_logs__employee_id
+msgid "Employee associated with this Hikvision attendance log."
+msgstr "Empleado al que pertenece esta marcación de Hikvision."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__employee_id
+msgid "Employee for whom the attendance approval request is created."
+msgstr ""
+"Empleado para el que se crea la solicitud de aprobación de asistencia."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_management__employee_id
+msgid "Employee on whom the selected Hikvision action will be performed."
+msgstr "Empleado sobre el que se hará la acción seleccionada en el Hikvision."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.res_config_settings_view_form_hr_approval
+msgid ""
+"Enable HR approval for attendance that doesn't meet minimum working hours"
+msgstr ""
+"Activar la aprobación de RR. HH. para asistencias que no cumplen las horas "
+"mínimas"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Error communicating with the device: %s"
+msgstr "Error al comunicarse con el dispositivo: %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__state
+msgid "Estado"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__15
+msgid "Face"
+msgstr "Rostro"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Failed to connect to the device at %(ip)s: %(error)s"
+msgstr "No se pudo conectar con el dispositivo en %(ip)s: %(error)s"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Failed to create user: %s"
+msgstr "No se pudo crear el usuario: %s"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Failed to delete user from device: %s"
+msgstr "No se pudo eliminar el usuario del dispositivo: %s"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Failed to update user: %s"
+msgstr "No se pudo actualizar el usuario: %s"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Fetch Employees"
+msgstr "Sincronizar empleados"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Fetch Logs"
+msgstr "Traer registros"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__1
+msgid "Finger"
+msgstr "Huella"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_follower_ids
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_partner_ids
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ícono de Font Awesome, p. ej. fa-tasks"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_rejection_wizard__leave_type__full_day
+msgid "Full Day Leave"
+msgstr "Ausencia de día completo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_res_config_settings__enable_hr_approval
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.res_config_settings_view_form_hr_approval
+msgid "HR Approval"
+msgstr "Aprobación de RR. HH."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "HTTP error occurred: %s"
+msgstr "Error HTTP: %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_rejection_wizard__leave_type__half_day
+msgid "Half Day Leave"
+msgstr "Ausencia de medio día"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__half_day_period
+msgid "Half Day Period"
+msgstr "Periodo del medio día"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__has_message
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__date_to
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__date_to
+msgid "Hasta"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.res_config_settings_view_form_hr_approval
+msgid "Hikvision"
+msgstr "Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_device
+msgid "Hikvision Biometric Device"
+msgstr "Biométrico Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.hikvision_device_details_action
+#: model:ir.ui.menu,name:hikvision_odoo_integration.hikvision_menu
+#: model:ir.ui.menu,name:hikvision_odoo_integration.hikvision_sub_menu
+msgid "Hikvision Device"
+msgstr "Dispositivo Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_employee_sync
+msgid "Hikvision Employee Synchronization"
+msgstr "Sincronización de empleados con Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_employee_sync_line
+msgid "Hikvision Employee Synchronization Line"
+msgstr "Línea de sincronización de empleados con Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__hikvision_number
+msgid "Hikvision ID"
+msgstr "ID Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.hikvision_logs_action
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_logs
+#: model:ir.ui.menu,name:hikvision_odoo_integration.hikvision_logs_sub_menu
+msgid "Hikvision Logs"
+msgstr "Registros de Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model,name:hikvision_odoo_integration.model_hikvision_management
+msgid "Hikvision User Management"
+msgstr "Gestión de usuarios de Hikvision"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_management__device_id
+msgid "Hikvision device on which the user management action will be executed."
+msgstr "Dispositivo Hikvision en el que se hará la acción sobre el usuario."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_attendance__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__id
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__hikvision_number
+msgid "ID Hikvision"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_exception_icon
+msgid "Icon"
+msgstr "Ícono"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ícono que indica una actividad con excepción."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__device_id
+msgid "Id of the the device"
+msgstr "ID del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__message_needaction
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren tu atención."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__message_has_error
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__message_has_sms_error
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__message_has_error
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__image
+msgid "Image"
+msgstr "Imagen"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/attendance_rejection.py:0
+msgid ""
+"Insufficient balance for %s.\n"
+"Available: %.1f | Required: %.1f"
+msgstr ""
+"Saldo insuficiente de %s.\n"
+"Disponible: %.1f | Requerido: %.1f"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Invalid JSON response from device: %s"
+msgstr "El dispositivo devolvió una respuesta no válida: %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_is_follower
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Job Queued"
+msgstr "Trabajo en cola"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_attendance_range.py:0
+msgid "La fecha Desde no puede ser mayor que la fecha Hasta."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__write_uid
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_clean__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_attendance_download__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__write_date
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_management__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__leave_type
+msgid "Leave Type"
+msgstr "Tipo de ausencia"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Limpiar marcaciones"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_management__employee_ids
+msgid "List of employees filtered based on the selected action."
+msgstr "Empleados filtrados según la acción seleccionada."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__device_mac_address
+msgid "Mac ID of the Device"
+msgstr "Dirección MAC del dispositivo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_attendance_range.py:0
+msgid "Marcaciones borradas"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_has_error
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_ids
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__minimum_hours
+msgid "Minimum Hours"
+msgstr "Horas mínimas"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_res_config_settings__minimum_working_hours
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.res_config_settings_view_form_hr_approval
+msgid "Minimum Working Hours"
+msgstr "Horas mínimas de trabajo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__minimum_hours
+msgid "Minimum required working hours configured in system settings."
+msgstr "Horas mínimas de trabajo configuradas en los ajustes."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_res_config_settings__minimum_working_hours
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.res_config_settings_view_form_hr_approval
+msgid "Minimum working hours required per day without requiring approval"
+msgstr "Horas mínimas de trabajo por día para no requerir aprobación"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__device_model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__device_model
+msgid "Model of the device"
+msgstr "Modelo del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_rejection_wizard__half_day_period__am
+msgid "Morning"
+msgstr "Mañana"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__name
+msgid "Name of the Biometric Device"
+msgstr "Nombre del biométrico"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__device_name
+msgid "Name of the Device"
+msgstr "Nombre del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Evento de calendario de la siguiente actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_rejection_wizard__leave_type__no_leave
+msgid "No Leave"
+msgstr "Sin ausencia"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "No se pudo conectar con el dispositivo %(device)s: %(error)s"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__hikvision_name
+msgid "Nombre en Hikvision"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_needaction_counter
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_employee__pending_approval_count
+msgid "Number of attendance approval requests waiting for approval."
+msgstr "Número de solicitudes de aprobación de asistencia pendientes."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_has_error_counter
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__message_needaction_counter
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__message_has_error_counter
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "Only HR managers can approve attendance requests."
+msgstr ""
+"Solo los responsables de RR. HH. pueden aprobar solicitudes de asistencia."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "Only HR managers can reject attendance requests."
+msgstr ""
+"Solo los responsables de RR. HH. pueden rechazar solicitudes de asistencia."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/attendance_rejection.py:0
+msgid "Only HR managers can reject requests."
+msgstr "Solo los responsables de RR. HH. pueden rechazar solicitudes."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__4
+msgid "Overtime In"
+msgstr "Entrada de horas extra"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__punch_type__5
+msgid "Overtime Out"
+msgstr "Salida de horas extra"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__password
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__3
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__password
+msgid "Password of the device"
+msgstr "Contraseña del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__pending_approval_count
+msgid "Pending Approvals"
+msgstr "Aprobaciones pendientes"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Please Check the Connection"
+msgstr "Revisa la conexión"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "Please provide a reason before submitting."
+msgstr "Escribe un motivo antes de enviar."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_rejection_wizard_view_form
+msgid "Please provide a reason for rejection..."
+msgstr "Escribe el motivo del rechazo..."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/attendance_rejection.py:0
+msgid "Please select a Time Off Type."
+msgstr "Selecciona un tipo de ausencia."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hiskvision_management.py:0
+msgid "Please select a device."
+msgstr "Selecciona un dispositivo."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__punching_time
+msgid "Punching Time"
+msgstr "Hora de marcación"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_logs__punch_type
+msgid "Punching Type"
+msgstr "Tipo de marcación"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_logs__punching_time
+msgid "Punching time in the device"
+msgstr "Hora de la marcación en el dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_logs__punch_type
+msgid "Punching type of the attendance"
+msgstr "Tipo de marcación de la asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__rejected_reason
+msgid "Reason for rejecting the attendance approval request."
+msgstr "Motivo del rechazo de la solicitud de aprobación de asistencia."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__rejected_reason
+msgid "Reason provided by the HR manager when rejecting the request."
+msgstr "Motivo indicado por RR. HH. al rechazar la solicitud."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__reason
+msgid "Reason provided by the employee for insufficient working hours."
+msgstr "Motivo indicado por el empleado por no cumplir las horas mínimas."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_approval_view_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.action_attendance_rejection_wizard
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_rejection_wizard_view_form
+msgid "Reject Attendance Approval"
+msgstr "Rechazar aprobación de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_approval__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__rejected_reason
+msgid "Rejected Reason"
+msgstr "Motivo del rechazo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/attendance_rejection.py:0
+msgid "Rejected: %s"
+msgstr "Rechazado: %s"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/attendance_rejection.py:0
+msgid "Rejected: %s<br/>%s %s created & approved.%s"
+msgstr "Rechazado: %s<br/>%s %s creada y aprobada.%s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__rejected_reason
+msgid "Rejection Reason"
+msgstr "Motivo del rechazo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Request timed out: %s"
+msgstr "El dispositivo tardó demasiado en responder: %s"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_employee_sync_view_form
+msgid ""
+"Revisa a quién pertenece cada usuario del Hikvision. Las filas\n"
+"                    en amarillo se llenaron comparando el nombre y apellido: verifícalas\n"
+"                    antes de aceptar. Deja vacío el empleado si no quieres vincular\n"
+"                    ese usuario."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__message_has_sms_error
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_attendance_range.py:0
+msgid "Se borraron %s asistencias."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_clean_view_form
+msgid ""
+"Se borrarán las asistencias de los empleados vinculados al\n"
+"                    Hikvision cuya entrada esté en el rango de fechas. Las\n"
+"                    asistencias con un ajuste aprobado no se borran. Después\n"
+"                    puedes volver a descargar ese rango."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_employee_sync_line__state__create
+msgid "Se creará"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_attendance_range.py:0
+msgid ""
+"Se descargarán las marcaciones del %(start)s al %(end)s. Puedes ver el "
+"avance en Queue Jobs."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_employee_sync_line__state__unlink
+msgid "Se desvinculará"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_employee_sync_line__state__link
+msgid "Se vinculará"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_employee__attendance_date
+msgid ""
+"Select a date to view the employee's attendance records and total worked "
+"hours."
+msgstr ""
+"Elige una fecha para ver las asistencias del empleado y el total de horas "
+"trabajadas."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_management__manage_users
+msgid "Select the action to perform on Hikvision device users."
+msgstr "Elige la acción a realizar sobre los usuarios del Hikvision."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__half_day_period
+msgid "Select the period for half-day leave."
+msgstr "Elige el periodo de la ausencia de medio día."
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.server,name:hikvision_odoo_integration.ir_cron_send_attendance_notifications_ir_actions_server
+msgid "Send Attendance Approval Notifications"
+msgstr "Enviar avisos de aprobación de asistencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__device_serial_no
+msgid "Serial No"
+msgstr "N.º de serie"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__device_serial_no
+msgid "Serial No of the device"
+msgstr "Número de serie del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Set Time"
+msgstr "Ajustar hora"
+
+#. module: hikvision_odoo_integration
+#: model:res.groups,name:hikvision_odoo_integration.group_attendance_approval_menu
+msgid "Show Attendance Approval Menu"
+msgstr "Mostrar menú de aprobación de asistencias"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_employee_sync_line__state__none
+msgid "Sin vincular"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_employee_sync.py:0
+msgid "Sincronización terminada"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_employee_sync.py:0
+msgid "Sincronizar empleados con %s"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya pasó\n"
+"Hoy: la actividad es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.attendance_approval_view_form
+msgid "Submit"
+msgstr "Enviar"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__attendance_approval__state__submitted
+msgid "Submitted"
+msgstr "Enviado"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hiskvision_management.py:0
+msgid "Success"
+msgstr "Listo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Successfully Connected"
+msgstr "Conexión exitosa"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "Successfully Set the Time"
+msgstr "Hora ajustada correctamente"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "Test Connection"
+msgstr "Probar conexión"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__ip_address
+msgid "The IP address of the Device"
+msgstr "Dirección IP del dispositivo"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/attendance_approval.py:0
+msgid "The date field cannot be empty."
+msgstr "La fecha no puede estar vacía."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "This employee does not have a Hikvision number."
+msgstr "Este empleado no tiene ID Hikvision."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_rejection_wizard__time_off_type_id
+msgid "Time Off Type"
+msgstr "Tipo de ausencia"
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_clean_view_form
+msgid "Todos los vinculados"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__total_hours
+msgid "Total Hours"
+msgstr "Horas totales"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_employee__total_attendance_hours
+msgid "Total Hours (Selected Date)"
+msgstr "Horas totales (fecha seleccionada)"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_employee__total_attendance_hours
+msgid "Total number of hours worked by the employee on the selected date."
+msgstr "Total de horas trabajadas por el empleado en la fecha seleccionada."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__total_hours
+msgid "Total number of worked hours calculated for the selected date."
+msgstr "Total de horas trabajadas calculadas para la fecha seleccionada."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_rejection_wizard__time_off_type_id
+msgid "Type of leave that will be created for the employee."
+msgstr "Tipo de ausencia que se creará para el empleado."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_logs__attendance_type__2
+msgid "Type_2"
+msgstr "Tipo 2"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_employee__hikvision_number
+msgid "Unique employee identifier used for Hikvision device integration."
+msgstr ""
+"Número del empleado en el dispositivo Hikvision; debe ser igual al que tiene"
+" en el marcador."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_management__manage_users__update_user
+msgid "Update User"
+msgstr "Actualizar usuario"
+
+#. module: hikvision_odoo_integration
+#: model:ir.actions.act_window,name:hikvision_odoo_integration.action_view_hikvision_management
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_device_view_form
+msgid "User Management"
+msgstr "Gestión de usuarios"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "User created successfully on Hikvision device with ID: %s"
+msgstr "Usuario creado en el Hikvision con el ID: %s"
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hiskvision_management.py:0
+msgid "User created successfully on Hikvision device."
+msgstr "Usuario creado en el Hikvision."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+msgid "User deleted from device successfully. ID %s preserved in Odoo."
+msgstr "Usuario eliminado del dispositivo. El ID %s se conserva en Odoo."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hiskvision_management.py:0
+msgid "User deleted successfully on Hikvision device."
+msgstr "Usuario eliminado del Hikvision."
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/models/hikvision_device.py:0
+#: code:addons/hikvision_odoo_integration/wizard/hiskvision_management.py:0
+msgid "User updated successfully on Hikvision device."
+msgstr "Usuario actualizado en el Hikvision."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__username
+msgid "Username"
+msgstr "Usuario"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__username
+msgid "Username of the device"
+msgstr "Usuario del dispositivo"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync__line_ids
+msgid "Usuarios"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__linked_employee_id
+msgid "Vinculado actualmente"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#. odoo-python
+#: code:addons/hikvision_odoo_integration/wizard/hikvision_employee_sync.py:0
+msgid ""
+"Vinculados: %(linked)s, creados: %(created)s, desvinculados: %(unlinked)s."
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_attendance_approval__website_message_ids
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_device__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_attendance_approval__website_message_ids
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hikvision_device__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hikvision_employee_sync_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,field_description:hikvision_odoo_integration.field_hr_attendance__hik_worked_hours
+msgid "Worked Hours"
+msgstr "Horas trabajadas"
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields,help:hikvision_odoo_integration.field_hr_attendance__hik_worked_hours
+msgid "Worked hours calculated from check-in and check-out."
+msgstr "Horas trabajadas calculadas entre la entrada y la salida."
+
+#. module: hikvision_odoo_integration
+#: model:ir.model.fields.selection,name:hikvision_odoo_integration.selection__hikvision_employee_sync_line__state__linked
+msgid "Ya vinculado"
+msgstr ""
+
+#. module: hikvision_odoo_integration
+#: model_terms:ir.ui.view,arch_db:hikvision_odoo_integration.hikvision_attendance_clean_view_form
+msgid "¿Seguro que quieres borrar estas asistencias? No se puede deshacer."
+msgstr ""

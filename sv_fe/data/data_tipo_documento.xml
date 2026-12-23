@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_doc_1" model="sv_fe.tipo_doc">
+            <field name="name">Factura</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_doc_3" model="sv_fe.tipo_doc">
+            <field name="name">Comprobante de crédito fiscal</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_doc_4" model="sv_fe.tipo_doc">
+            <field name="name">Nota de remisión</field>
+            <field name="codigo">04</field>
+        </record>
+        <record id="svfe_doc_5" model="sv_fe.tipo_doc">
+            <field name="name">Nota de crédito</field>
+            <field name="codigo">05</field>
+        </record>
+        <record id="svfe_doc_6" model="sv_fe.tipo_doc">
+            <field name="name">Nota de débito</field>
+            <field name="codigo">06</field>
+        </record>
+        <record id="svfe_doc_7" model="sv_fe.tipo_doc">
+            <field name="name">Comprobante de retención</field>
+            <field name="codigo">07</field>
+        </record>
+        <record id="svfe_doc_8" model="sv_fe.tipo_doc">
+            <field name="name">Comprobante de liquidación</field>
+            <field name="codigo">08</field>
+        </record>
+        <record id="svfe_doc_9" model="sv_fe.tipo_doc">
+            <field name="name">Documento contable de liquidación</field>
+            <field name="codigo">09</field>
+        </record>
+        <record id="svfe_doc_11" model="sv_fe.tipo_doc">
+            <field name="name">Facturas de exportación</field>
+            <field name="codigo">11</field>
+        </record>
+        <record id="svfe_doc_14" model="sv_fe.tipo_doc">
+            <field name="name">Factura de sujeto excluido</field>
+            <field name="codigo">14</field>
+        </record>
+        <record id="svfe_doc_15" model="sv_fe.tipo_doc">
+            <field name="name">Comprobante de donación</field>
+            <field name="codigo">15</field>
+        </record>
+
+    </data>
+</odoo>

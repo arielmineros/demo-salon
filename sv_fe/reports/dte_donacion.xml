@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="dte_report_general_dte_donacion" model="ir.actions.report">
+            <field name="name">DTE DONACION </field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sv_fe.dte_report_dte_donacion</field>
+            <field name="report_file">sv_fe.dte_report_dte_donacion</field>
+            <field name="print_report_name"> (object.control)</field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <template id="dte_report_dte_donacion">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sv_fe.donation_receipt_template" t-lang="doc.company_id.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+
+
+        <template id="donation_receipt_template" name="Comprobante de Donación">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang"/>
+                    <t t-if="not company">
+                        <t t-if="company_id">
+                            <t t-set="company" t-value="company_id" />
+                        </t>
+                        <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                            <t t-set="company" t-value="o.company_id.sudo()" />
+                        </t>
+                        <t t-else="">
+                            <t t-set="company" t-value="res_company" />
+                        </t>
+                    </t>
+                    <t t-set="json" t-value="o.get_json_pdf()"/>
+                    <div style="position: absolute; top: 0; left: 20;margin-top:80px;">
+                        <t t-set="logo" t-value="o.caja_id.fe_logo or (company.sudo().root_id or company).logo"/>
+                        <img t-if="logo" style="max-width: 250px; max-height: 150px;" t-att-src="image_data_uri(logo)" />
+                    </div>
+
+
+                    <div style=" margin-left: 50px;margin-top:80px; text-align: center;font-family: 'Montserrat', sans-serif;">
+                        <!-- <h1 style="color: #006B2C; font-weight: bold;">
+                        ASOCIACIÓN SALVADOREÑA <br/>
+                        DE INGENIEROS Y ARQUITECTOS
+                        </h1> -->
+
+                        <div style="color: #006B2C; font-size: 30px; font-weight: 900; font-family: 'Arial Black', 'Roboto Black', 'Impact', sans-serif; margin: 0;">
+    ASOCIACIÓN SALVADOREÑA <br/>
+    DE INGENIEROS Y ARQUITECTOS
+                        </div>
+                        <div style="text-align: center; font-size: 16px;font-family: 'Montserrat', sans-serif;">
+                            <strong style="color: #006B2C;">Actividad Economica:</strong>
+                            <span t-esc="json['donatario']['descActividad']"/>
+                            <br/>
+                            <strong style="color: #006B2C;">Dirección:  </strong>
+                            <span>75 V. Norte y Av. Viera Altamirano Nº 632, colonia Escalon
+                                <br/>
+                                San Salvador centro, San Salvador</span>
+                            <br/>
+                            <strong style="color: #006B2C;">Número Teléfono:  </strong>
+                            <span t-esc="json['donatario']['telefono']"/>
+                            <br/>
+                            <strong style="color: #006B2C;">Correo Electrónico:  </strong>
+                            <span t-esc="json['donatario']['correo']"/>
+                        </div>
+                    </div>
+                    <div style=" margin-left: 930px;margin-top:-90px; text-align: center;font-family: 'Montserrat', sans-serif;">
+
+                        <div style="width: 350px; text-align: center;">
+                            <div style="border: 1px solid black; padding: 3px; min-height: 100px;border-radius: 5px;top:5px;">
+                                <b>DOCUMENTO TRIBUTARIO ELECTRONICO</b>
+                                <h2 style="text-transform: uppercase; color: #006B2C;">
+                                    <span t-field="o.tipo_documento_id.fe_tipo_doc_id.name"/>
+                                </h2>
+I
+                        
+                                <b>
+
+                                 N.I.T 0614-010960-001-2
+                                </b>
+                                <br/>
+                                <b>
+                                    NRC No. 48490-3
+
+                                </b>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+
+
+                    <table style="width: 100%; height:140px; margin-top:-15px;">
+                        <tr>
+                            <td style="width: 45%; vertical-align: top; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 15px;">
+                                <div style="margin-top: 20px;">
+                                    <strong style="color: #006B2C;">Código de Generación:  </strong>
+                                    <span t-field="o.uuid"/>
+                                    <br/>
+                                    <strong style="color: #006B2C;">Número de Control:  </strong>
+                                    <span t-field="o.control"/>
+                                    <br/>
+                                    <strong style="color: #006B2C;">Sello de recepción:  </strong>
+                                    <span t-field="o.sello"/>
+                                    <t t-if="not o.sello and o.dte_test_estado">
+                                        <span t-field="o.dte_test_sello"/>
+                                        <br/>
+                                        <strong>DOCUMENTO DE PRUEBA - ESTADO SIMULADO: <span t-field="o.dte_test_estado"/>. NO FUE TRANSMITIDO A HACIENDA, NO PRODUCE EFECTOS FISCALES</strong>
+                                    </t>
+                                </div>
+
+                            </td>
+
+                            <!-- Columna del centro (contenido pequeño) -->
+                            <td style="width: 25%; vertical-align: top; text-align: center;items-aling:center; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 15px;">
+                                <t t-set="url" t-value="o.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+                                <img t-att-src="url+'/report/barcode/QR/%s' % o.dte_qr" t-attf-style="height:130px; width:130px;margin-right:90px;top:-10;#{'' if o.dte_qr or not o.dte_test_estado else 'visibility:hidden;'}" alt="QR Code"/>
+                            </td>
+
+                            <!-- Columna derecha (caja con borde) -->
+                            <td style="width: 30%; vertical-align: top; padding: 10px;font-family: 'Montserrat', sans-serif;font-size: 15px;">
+                                <div style="margin-top:20px;">
+                                    <strong style="color: #006B2C;">Módelo de Facturación:  </strong>
+                                    <span t-field="o.company_id.fe_modelo_facturacion_id.name"/>
+                                    <br/>
+                                    <strong style="color: #006B2C;">Módelo de Transmisión:  </strong>
+                                    <span t-if="o.fe_transmision_id" t-field="o.fe_transmision_id.name"/>
+                                    <span t-if="not o.fe_transmision_id" t-field="o.company_id.fe_transmision_id.name"/>
+                                    <br/>
+                                    <strong style="color: #006B2C;">Fecha y Hora de Generación:  </strong>
+                                    <span t-esc="json['identificacion']['fecEmi']"/>
+                                    <span t-esc="'  '"/>
+                                    <span t-esc="json['identificacion']['horEmi']"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="width:100%;height:325px; font-family: 'Montserrat', sans-serif;font-size: 15px;items-aling:center;">
+
+                        <div style="width: 98.5%; height: 100%; padding: 10px; box-sizing: border-box;border: 1 px solid #006B2C;text-align: center; items-aling:center; margin-left: 20px; border-radius:15px;">
+                            <div style="width:70%; background-color:#006B2C; height:35px;border:5px;color:white; margin-left:165px;margin-top:5px; border-radius:10px;text-aling:center">
+                                <br/>
+                                <span style="margin-top:50px;"> DONANTE</span>
+                            </div>
+                            <div>
+                                <div style="text-align: left; margin-left: 20px;font-size: 22px;">
+                                    <t t-if="'donante' in json">
+                                        <div style="line-height:15px;line-height:200%;height:200px;border-radius: 10px;padding:15px;font-size:16px;" class="container">
+                                            <strong style="color:#006B2C">Nombre o razón social:  </strong>
+                                            <span t-if="'nombre' in json['donante']" t-esc="json['donante']['nombre']"/>
+                                            <br/>
+                                            <strong style="color:#006B2C">NIT:  </strong>
+                                            <span t-if="'numDocumento' in json['donante']" t-esc="json['donante']['numDocumento']"/>
+                                            <br/>
+                                            <strong style="color:#006B2C">Actividad Económica:  </strong>
+                                            <span t-if="'nombre' in json['donante']" t-esc="json['donante']['descActividad']"/>
+                                            <br/>
+                                            <strong style="color:#006B2C">Dirección:  </strong>
+                                            <span t-if="'direccion' in json['donante']" t-esc="json['donante']['direccion']['complemento']"/>
+      ,                                            <span t-if="o.partner_id.fe_municipio_id" t-esc="o.partner_id.fe_municipio_id.name.title()"/>
+      ,                                            <span t-field="o.partner_id.state_id.name"/>
+                                            <br/>
+                                            <strong style="color:#006B2C">Número Teléfono:  </strong>
+                                            <span t-if="'telefono' in json['donante']" t-esc="json['donante']['telefono']"/>
+                                            <br/>
+                                            <strong style="color:#006B2C">Correo Electrónico:  </strong>
+                                            <span t-if="'correo' in json['donante']" t-esc="json['donante']['correo']"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <!-- <div style="width:98%; background-color:#006B2C; height:80px;border:5px;color:white;margin-top:5px; border-radius:10px;text-aling:center; margin-left: 40px;">
+
+                            <div style="text-align: center; padding-top: 20px;">
+                                <span style="font-size: 20px; font-weight: bold;">DETALLE DE LA DONACIÓN</span>
+                            </div>
+
+                        </div> -->
+                        <table class="table tableborder" style="font-size:22px;border:solid 1px; border-collapse: collapse;margin-left:100px;margin-top:15px;width: 98%;margin-left:18px;">
+                            <tr style="background-color:#006B2C;text-align:center;border:solid 1px; border-collapse: collapse;color:white;">
+                                <th style="width:5%;">No.</th>
+                                <th style="width:10%;">CANTIDAD</th>
+                                <th style="width:25%;">DESCRIPCION</th>
+                                <th style="width:10%;">MONTO</th>
+
+
+
+                            </tr>
+                            <t t-set="i" t-value="1"/>
+                            <tr t-foreach="json['cuerpoDocumento']" t-as="l" style="border:solid 1px; border-collapse: collapse;">
+                                <td style="text-align: center;">
+                                    <span t-esc="i"/>
+                                </td>
+
+                                <td style="text-align: center;">
+                                    <span t-esc="int(l['cantidad'])"/>
+                                </td>
+
+                                <td style="text-align: left;">
+                                    <span t-esc="l['descripcion']"/>
+                                </td>
+                                <td style="text-align: right;">$                                    <span t-esc="'%.6f'%l['valorUni']"/>
+                                </td>
+
+
+
+                            </tr>
+
+                        </table>
+
+
+
+
+                    </div>
+                    <div style="width: 98.5%; height: 300px; padding: 10px; box-sizing: border-box;border: 1 px solid #006B2C;text-align: center; items-aling:center; margin-left: 20px; border-radius:15px;margin-top:25px;">
+                    </div>
+
+
+
+                    <table class="table tableborder" style="font-size:22px;width:98%; margin-top:10px;border: 1px solid black;color: white;background-color: #006B2C; border-collapse: collapse;margin-left:5px; border:15px; margin-left: 20px;">
+                        <tr>
+                            <td style="width:60%;vertical-align: top;font-size:22px;color white; text-align: center; padding: 10px;font-family: 'Montserrat', sans-serif;border:15px;color:white; border:15px;">
+                                <strong style="color:white">Valor en letras:  </strong>
+                                <span style="color:white" t-esc="json['resumen']['totalLetras']"/>
+
+                            </td>
+                            <td style="color: white; width: 40%; text-align: center; padding: 10px;font-family: 'Montserrat', sans-serif;border:15px;font-size:22px;">
+                                <strong style="color: white;">Total Donación:  </strong>
+                                <span style="color:white" t-esc="'%.2f' % json['resumen']['valorTotal']"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="margin-left:90px; border: 1px solid black; border:15px;height:200px;">
+                        <table style="width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; font-family: 'Montserrat', sans-serif;">
+                            <td style="width: 50%;height:150px; text-align: left; font-size: 22px; font-family: 'Montserrat', sans-serif; margin-top: 20px;">
+                                <strong style="color: #006B2C;">Entregado por:</strong>
+                                <div style="1px solid black; border-radius:10px;border: 1px solid black; padding: 10px;width:90%;">
+                                    <span >
+                                                                 nombre:
+        
+                                    </span>
+                                    <br/>
+                                    <span>
+                                            Nº Documento:
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="width: 50%;height:150px; text-align: left; font-size: 22px; font-family: 'Montserrat', sans-serif; margin-top: 20px;">
+                                <strong style="color: #006B2C;">Recibido por:</strong>
+                                <div style="1px solid black; border-radius:10px; border: 1px solid black; padding: 10px; width:90%;">
+                                    <span>
+                                        nombre:
+                                    </span>
+                                    <br/>
+                                    <span>
+                                        Nº Documento:
+                                    </span>
+                                </div>
+
+                            </td>
+
+                        </table>
+                    </div>
+
+
+                </t>
+            </t>
+        </template>
+
+        <record id="email_fe_donacion" model="mail.template">
+            <field name="name">DTE_TEMPLATE_DONACION</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="email_from">{{object.company_id.email}}</field>
+            <field name="email_to">{{object.partner_id.email}}</field>
+            <field name="codigo">DTE-TMPL-DONACION</field>
+            <field name="subject">Facturacion electronica de {{object.company_id.name}}</field>
+            <field name="body_html" type="html">
+                <p>Estimado/a <strong>
+                    <t t-out="object.partner_id.name"/>
+                </strong>,
+            </p>
+            <p>Este correo es para notificarle que se ha emitido el siguiente documento a su nombre:</p>
+            <ul>
+                <li>Tipo: <t t-out="object.tipo_documento_id.fe_tipo_doc_id.name"/>
+                </li>
+                <li>Código de generación: <t t-out="object.uuid"/>
+                </li>
+                <li>Número de control: <t t-out="object.control"/>
+                </li>
+                <li>Fecha: <t t-out="object.invoice_date.strftime('%d-%m-%Y')"/>
+                </li>
+            </ul>
+            <p>Saludos cordiales,</p>
+            <h1>
+                <t t-out="object.company_id.name"/>
+            </h1>
+        </field>
+    </record>
+
+    <record id="email_fe_template_r_donacion" model="mail.template">
+        <field name="name">DTE_TEMPLATE ANULACION_DONACION</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="email_from">{{object.company_id.email}}</field>
+        <field name="email_to">{{object.partner_id.email}}</field>
+        <field name="codigo">DTE-TMPL-01-R-donacion</field>
+        <field name="subject">Reversion de facturacion electronica de {{object.company_id.name}}</field>
+        <field name="body_html" type="html">
+            <p>Estimado, <strong>
+                <t t-out="object.partner_id.name"></t>
+            </strong>
+        </p>
+        <p>Éste correo es para notificarle que se ha anulado el siguiente documento a su nombre:</p>
+        <ul>
+            <li>Tipo: <t t-out="object.tipo_documento_id.fe_tipo_doc_id.name"></t>
+            </li>
+            <li>Código de generación: <t t-out="object.uuid"></t>
+            </li>
+            <li>Número de control: <t t-out="object.control"></t>
+            </li>
+            <li>Fecha: <t t-out="object.invoice_date.strftime('%d-%m-%Y')"></t>
+            </li>
+        </ul>
+        <p>Saludes cordiales,</p>
+        <h1>
+            <t t-out="object.company_id.name"></t>
+        </h1>
+    </field>
+</record>
+
+</data>
+</odoo>

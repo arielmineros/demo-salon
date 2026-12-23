@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Registro del reporte en el motor eh: el handler usa la lógica de sv_reportes_pandas -->
+        <record id="report_sv_balance_general" model="eh.account.dynamic.report">
+            <field name="code">sv_balance_general</field>
+            <field name="name">Balance General</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_balance_general</field>
+            <field name="sequence">1</field>
+            <field name="description">Balance General de El Salvador (sv_reportes_pandas) en el visor interactivo: jerarquía por grupos de cuentas y nivel de detalle, saldos previos, excedente del ejercicio, desglose a apuntes contables y Excel con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_balance_general" model="ir.actions.client">
+            <field name="name">Balance General</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_balance_general'}</field>
+        </record>
+
+        <record id="report_sv_estado_resultados" model="eh.account.dynamic.report">
+            <field name="code">sv_estado_resultados</field>
+            <field name="name">Estado de Resultados</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_estado_resultados</field>
+            <field name="sequence">2</field>
+            <field name="description">Estado de Resultados de El Salvador (sv_reportes_pandas) en el visor interactivo: ingresos, costos y gastos por grupos de cuentas y nivel de detalle, excedente o déficit del período, desglose a apuntes contables y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_estado_resultados" model="ir.actions.client">
+            <field name="name">Estado de Resultados</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_estado_resultados'}</field>
+        </record>
+
+        <record id="report_sv_anexos_estados_financieros" model="eh.account.dynamic.report">
+            <field name="code">sv_anexos_estados_financieros</field>
+            <field name="name">Anexos Estados Financieros</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_anexos_estados_financieros</field>
+            <field name="sequence">3</field>
+            <field name="description">Anexos de los Estados Financieros de El Salvador (sv_reportes_pandas) en el visor interactivo: saldos mensuales de enero a diciembre por cuenta de ingresos, costos y gastos, con totales, desglose a apuntes contables y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_anexos_estados_financieros" model="ir.actions.client">
+            <field name="name">Anexos Estados Financieros</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_anexos_estados_financieros'}</field>
+        </record>
+
+        <record id="report_sv_balance_comprobacion" model="eh.account.dynamic.report">
+            <field name="code">sv_balance_comprobacion</field>
+            <field name="name">Balance de Comprobación</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_balance_comprobacion</field>
+            <field name="sequence">4</field>
+            <field name="description">Balance de Comprobación de El Salvador (sv_reportes_pandas) en el visor interactivo: saldo anterior, debe, haber y saldo actual por cuenta, agrupado por categoría y prefijo de código, con totales, gran total, desglose a apuntes contables y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_balance_comprobacion" model="ir.actions.client">
+            <field name="name">Balance de Comprobación</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_balance_comprobacion'}</field>
+        </record>
+
+        <record id="report_sv_libro_diario" model="eh.account.dynamic.report">
+            <field name="code">sv_libro_diario</field>
+            <field name="name">Libro Diario</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_libro_diario</field>
+            <field name="sequence">5</field>
+            <field name="description">Libro Diario de El Salvador (sv_reportes_pandas) en el visor interactivo: partidas por día con sus movimientos (asiento, referencia, cuenta, concepto, debe y haber), total del día y total general; clic para abrir el asiento y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_libro_diario" model="ir.actions.client">
+            <field name="name">Libro Diario</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_libro_diario'}</field>
+        </record>
+
+        <record id="report_sv_libro_mayor" model="eh.account.dynamic.report">
+            <field name="code">sv_libro_mayor</field>
+            <field name="name">Libro Mayor</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_libro_mayor</field>
+            <field name="sequence">6</field>
+            <field name="description">Libro Mayor de El Salvador (sv_reportes_pandas) en el visor interactivo: por cuenta del nivel elegido y rango de cuentas, saldo inicial, movimientos o consolidado por día con saldo acumulado y total; clic para abrir el asiento y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_libro_mayor" model="ir.actions.client">
+            <field name="name">Libro Mayor</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_libro_mayor'}</field>
+        </record>
+
+        <record id="report_sv_consulta_cuenta" model="eh.account.dynamic.report">
+            <field name="code">sv_consulta_cuenta</field>
+            <field name="name">Consulta por Cuenta</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_consulta_cuenta</field>
+            <field name="sequence">7</field>
+            <field name="description">Consulta por Cuenta de El Salvador (sv_reportes_pandas) en el visor interactivo: cuentas elegidas con saldo inicial, movimientos con saldo acumulado, apuntes contables opcionales y total; clic para abrir el asiento y Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_consulta_cuenta" model="ir.actions.client">
+            <field name="name">Consulta por Cuenta</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_consulta_cuenta'}</field>
+        </record>
+
+        <record id="report_sv_mayor_auxiliar" model="eh.account.dynamic.report">
+            <field name="code">sv_mayor_auxiliar</field>
+            <field name="name">Mayor Auxiliar</field>
+            <field name="handler_model">eh.account.dynamic.report.handler.sv_mayor_auxiliar</field>
+            <field name="sequence">8</field>
+            <field name="description">Mayor Auxiliar de El Salvador (sv_reportes_pandas) en el visor interactivo: todas las cuentas con movimientos, saldo inicial, movimientos con saldo acumulado, apuntes contables opcionales y total; Excel/PDF con formato salvadoreño.</field>
+        </record>
+
+        <record id="action_open_sv_mayor_auxiliar" model="ir.actions.client">
+            <field name="name">Mayor Auxiliar</field>
+            <field name="tag">eh_account_dynamic_report</field>
+            <field name="context">{'report_code': 'sv_mayor_auxiliar'}</field>
+        </record>
+
+
+
+        <menuitem id="menu_sv_libros"
+                  name="Libros contables SV"
+                  parent="account.menu_finance_reports"
+                  sequence="2"
+                  groups="-account.group_account_user,sv_base_eh.group_eh_user,sv_base_eh.group_eh_auditor"/>
+
+        <menuitem id="menu_sv_estados_financieros"
+                  name="Estados financieros SV"
+                  parent="account.menu_finance_reports"
+                  sequence="1"
+                  groups="-account.group_account_user,sv_base_eh.group_eh_user,sv_base_eh.group_eh_auditor"/>
+
+        <menuitem id="menu_sv_balance_general"
+                  name="Balance General"
+                  parent="menu_sv_estados_financieros"
+                  action="action_open_sv_balance_general"
+                  sequence="10"/>
+
+        <menuitem id="menu_sv_estado_resultados"
+                  name="Estado de Resultados"
+                  parent="menu_sv_estados_financieros"
+                  action="action_open_sv_estado_resultados"
+                  sequence="20"/>
+
+        <menuitem id="menu_sv_anexos_estados_financieros"
+                  name="Anexos Estados Financieros"
+                  parent="menu_sv_estados_financieros"
+                  action="action_open_sv_anexos_estados_financieros"
+                  sequence="30"/>
+
+        <menuitem id="menu_sv_balance_comprobacion"
+                  name="Balance de Comprobación"
+                  parent="menu_sv_estados_financieros"
+                  action="action_open_sv_balance_comprobacion"
+                  sequence="40"/>
+
+        <menuitem id="menu_sv_libro_diario"
+                  name="Libro Diario"
+                  parent="menu_sv_libros"
+                  action="action_open_sv_libro_diario"
+                  sequence="10"/>
+
+        <menuitem id="menu_sv_libro_mayor"
+                  name="Libro Mayor"
+                  parent="menu_sv_libros"
+                  action="action_open_sv_libro_mayor"
+                  sequence="20"/>
+
+        <menuitem id="menu_sv_consulta_cuenta"
+                  name="Consulta por Cuenta"
+                  parent="menu_sv_libros"
+                  action="action_open_sv_consulta_cuenta"
+                  sequence="30"/>
+
+        <menuitem id="menu_sv_mayor_auxiliar"
+                  name="Mayor Auxiliar"
+                  parent="menu_sv_libros"
+                  action="action_open_sv_mayor_auxiliar"
+                  sequence="40"/>
+
+
+    </data>
+</odoo>

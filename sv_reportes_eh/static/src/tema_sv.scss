@@ -1,0 +1,134 @@
+// Tema azul marino / gris para la suite eh (visor de reportes y panel financiero).
+// Solo redefine las variables de color de eh; no modifica sus archivos.
+// Selectores con mayor especificidad para ganar a los temas originales.
+
+// ---------------------------------------------------------------- claro
+.eh_dr.eh_dr[data-eh-theme="light"] {
+    --eh-bg: #F3F5F8;
+    --eh-bg-grad: radial-gradient(1200px 600px at 78% -8%, rgba(31, 58, 95, 0.06), transparent 60%);
+    --eh-surface: #FFFFFF;
+    --eh-surface-2: #EEF1F5;
+    --eh-surface-hover: #E4E9F0;
+    --eh-surface-selected: #D6E0EC;
+    --eh-border: #CBD3DD;
+    --eh-border-strong: #7A8797;
+    --eh-text: #1B2430;
+    --eh-text-dim: #465263;
+    --eh-text-muted: #5E6A7A;
+    --eh-accent: #1F3A5F;
+    --eh-accent-contrast: #FFFFFF;
+    --eh-accent-soft: #E1E8F2;
+    --eh-accent-glow: rgba(31, 58, 95, 0.18);
+    --eh-up: #1F4E8C;
+    --eh-up-soft: #E1E8F2;
+    --eh-down: #B42318;
+    --eh-down-soft: #FBE7E5;
+    --eh-info: #2B5B8A;
+    --eh-info-soft: #E2EBF5;
+    --eh-flat-soft: rgba(70, 82, 99, 0.10);
+    --eh-focus: #1F4E8C;
+    --eh-focus-ring: rgba(31, 78, 140, 0.28);
+    --eh-shadow: 0 12px 32px rgba(27, 36, 48, 0.14);
+}
+
+// ---------------------------------------------------------------- oscuro
+.eh_dr.eh_dr[data-eh-theme="dark"],
+.eh_dashboard_root.eh_dashboard_root {
+    --eh-bg: #0E141C;
+    --eh-bg-grad: radial-gradient(1200px 600px at 78% -8%, rgba(141, 180, 226, 0.07), transparent 60%);
+    --eh-surface: #151D28;
+    --eh-surface-2: #1C2633;
+    --eh-surface-hover: #243142;
+    --eh-surface-selected: #263A55;
+    --eh-border: #33404F;
+    --eh-border-strong: #6F7F92;
+    --eh-text: #E8EDF3;
+    --eh-text-dim: #B6C1CE;
+    --eh-text-muted: #93A0AF;
+    --eh-accent: #8DB4E2;
+    --eh-accent-contrast: #0E141C;
+    --eh-accent-soft: #1E3048;
+    --eh-accent-glow: rgba(141, 180, 226, 0.20);
+    --eh-up: #8DB4E2;
+    --eh-up-soft: #1E3048;
+    --eh-down: #FF9B8F;
+    --eh-down-soft: #442520;
+    --eh-info: #9CC3EC;
+    --eh-info-soft: #1C3045;
+    --eh-flat-soft: rgba(147, 160, 175, 0.14);
+    --eh-focus: #8DB4E2;
+    --eh-focus-ring: rgba(141, 180, 226, 0.30);
+    --eh-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+// ------------------------------------- ventana de texto largo (celdas truncadas)
+.eh_dr_ellipsis_pop.eh_dr_ellipsis_pop--light {
+    --eh-surface: #FFFFFF;
+    --eh-surface-2: #EEF1F5;
+    --eh-border-strong: #7A8797;
+    --eh-text: #1B2430;
+    --eh-accent: #1F3A5F;
+    --eh-shadow: 0 12px 32px rgba(27, 36, 48, 0.14);
+}
+
+.eh_dr_ellipsis_pop.eh_dr_ellipsis_pop--dark {
+    --eh-surface: #151D28;
+    --eh-surface-2: #1C2633;
+    --eh-border-strong: #6F7F92;
+    --eh-text: #E8EDF3;
+    --eh-accent: #8DB4E2;
+    --eh-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+// ------------------------------------- Panel financiero: accesos a reportes SV
+.eh_dashboard_root .sv_dash_reportes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+
+    .sv_dash_reporte {
+        margin: 0;
+        padding: 4px 10px;
+        border: 1px solid var(--eh-border);
+        border-radius: 999px;
+        font-size: 0.82rem;
+    }
+}
+
+// ------------------------------------- Panel financiero: modo claro
+// El Panel abre en oscuro (tokens de arriba). Con el selector Claro / Oscuro
+// el usuario puede cambiarlo; aquí solo se redefinen colores y sombras.
+.eh_dashboard_root.eh_dashboard_root[data-eh-theme="light"] {
+    color-scheme: light;
+
+    --eh-bg: #F4F6FA;
+    --eh-bg-grad:
+        radial-gradient(1100px 520px at 85% -10%, rgba(43, 91, 138, 0.10), transparent 60%),
+        radial-gradient(900px 480px at -10% 0%, rgba(141, 180, 226, 0.14), transparent 55%);
+    --eh-surface: #FFFFFF;
+    --eh-surface-2: #F1F4F8;
+    --eh-surface-hover: #FBFCFE;
+    --eh-surface-selected: #E3EBF5;
+    --eh-border: #DDE3EB;
+    --eh-border-strong: #B4BFCC;
+    --eh-text: #142033;
+    --eh-text-dim: #4A5668;
+    --eh-text-muted: #6B7686;
+    --eh-accent: #1F4E8C;
+    --eh-accent-contrast: #FFFFFF;
+    --eh-accent-soft: #E6EEF8;
+    --eh-accent-glow: rgba(31, 78, 140, 0.16);
+    --eh-up: #1F4E8C;
+    --eh-up-soft: #E6EEF8;
+    --eh-down: #C0362C;
+    --eh-down-soft: #FCEBE9;
+    --eh-warn: #B7791F;
+    --eh-warn-soft: #FDF3E1;
+    --eh-info: #2B6CB0;
+    --eh-info-soft: #E5EFFA;
+    --eh-flat-soft: rgba(74, 86, 104, 0.10);
+    --eh-focus: #1F4E8C;
+    --eh-focus-ring: rgba(31, 78, 140, 0.25);
+    --eh-shadow: 0 12px 32px rgba(20, 32, 51, 0.12);
+}

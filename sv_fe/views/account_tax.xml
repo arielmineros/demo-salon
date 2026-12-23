@@ -1,0 +1,49 @@
+<odoo>
+    <data>
+
+        <!-- -<record id="fe_tax_form_codigo" model="ir.ui.view">
+            <field name="name">fe_tax_codigo</field>
+            <field name="model">account.tax.group</field>
+            <field name="inherit_id" ref="account.view_tax_group_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='preceding_subtotal']" position="after">
+                    <page string="Factura Electronica">
+                        <group>
+                            <field name="code"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>-->
+        <record id="fe_tax_form_codigo" model="ir.ui.view">
+            <field name="name">fe_tax_codigo</field>
+            <field name="model">account.tax.group</field>
+            <field name="inherit_id" ref="account.view_tax_group_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group>
+                        <field name="code"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="fe_tax_form" model="ir.ui.view">
+            <field name="name">fe_tax_sv_form</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="account.view_tax_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Factura Electronica">
+                        <group>
+                            <field name="fe_tributo_id" />
+                            <!-- CAT-006: solo para impuestos de retención de IVA (22 = 1 %, C4 = 13 %, C9); lo usa el comprobante de retención (07) -->
+                            <field name="fe_retencion_id"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

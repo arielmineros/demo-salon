@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nómina: Planilla Mensual (en el Odoo 14 iba después de Procesamientos de nóminas) -->
+    <menuitem id="menu_sv_planilla_mensual"
+              name="Planilla Mensual"
+              parent="om_hr_payroll.menu_hr_payroll_root"
+              action="sv_planilla_mensual_action"
+              groups="om_hr_payroll.group_hr_payroll_user"
+              sequence="12"/>
+
+    <!-- Nómina: Préstamos. Se capturan en la pestaña Préstamos del empleado (como la lista "Prestamos"
+         del Odoo 14); este menú los muestra todos juntos para consultarlos, filtrarlos e importarlos -->
+    <menuitem id="menu_sv_salary_attachment"
+              name="Préstamos"
+              parent="om_hr_payroll.menu_hr_payroll_root"
+              action="sv_salary_attachment_action"
+              groups="om_hr_payroll.group_hr_payroll_user"
+              sequence="13"/>
+
+    <!-- Nómina: reportes (en el Odoo 14 era "Reports", secuencia 45) -->
+    <menuitem id="menu_sv_payroll_reports"
+              name="Reportes"
+              parent="om_hr_payroll.menu_hr_payroll_root"
+              groups="om_hr_payroll.group_hr_payroll_user"
+              sequence="45"/>
+    <menuitem id="menu_sv_payroll_analysis_report"
+              name="Análisis de nóminas"
+              parent="menu_sv_payroll_reports"
+              action="sv_payroll_analysis_report_action"
+              sequence="10"/>
+    <menuitem id="sv_menu_ausencias_reporte_wizard"
+              name="Faltas, vacaciones e incapacidades"
+              parent="menu_sv_payroll_reports"
+              action="sv_ausencias_reporte_wizard_action"
+              sequence="20"/>
+
+    <!-- Configuración de Nómina -->
+    <menuitem id="menu_sv_configuration"
+              name="El Salvador"
+              parent="om_hr_payroll.menu_hr_payroll_configuration"
+              sequence="60"/>
+    <menuitem id="menu_sv_rule_parameter"
+              name="Parámetros legales"
+              parent="menu_sv_configuration"
+              action="sv_rule_parameter_action"
+              sequence="5"/>
+    <menuitem id="menu_sv_payslip_input_type"
+              name="Tipos de entrada"
+              parent="menu_sv_configuration"
+              action="sv_payslip_input_type_action"
+              sequence="8"/>
+    <menuitem id="menu_sv_afp"
+              name="AFP"
+              parent="menu_sv_configuration"
+              action="sv_afp_action"
+              sequence="10"/>
+    <menuitem id="menu_sv_financial_institution"
+              name="Instituciones financieras"
+              parent="menu_sv_configuration"
+              action="sv_financial_institution_action"
+              sequence="20"/>
+</odoo>

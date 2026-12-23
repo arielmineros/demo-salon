@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template_receipt_screen" xml:space="preserve">
+    <t t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'pos-receipt-container')]/div[contains(@class, 'bg-view')]" position="replace">
+            <div t-att-class="{ 'w-50': !ui.isSmall }" class="sv-dte-screen-ticket d-inline-block m-2 m-lg-3 p-3 border rounded bg-view text-start overflow-y-auto" style="font-family: 'Montserrat', sans-serif;">                <!-- Fuente Montserrat aplicada a todo el contenedor -->
+
+                <t t-if="state.isLoadingDTE">
+                    <div style="display: flex; justify-content: center; align-items: center; height: 100%; text-align: center;">
+                        <div>
+                            <i class="fa fa-spinner fa-spin fa-2x" style="margin-bottom: 10px;"></i>
+                            <div style="font-weight: bold;">Generando Ticket Electrónico...</div>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-if="!state.isLoadingDTE">
+
+                    <div t-if="dteExportData.headerData?.trackingNumber" style="text-align:center; font-size:22px; font-weight:bold; line-height:1.1; margin:0 0 6px;">
+                        Orden #<t t-esc="dteExportData.headerData.trackingNumber"/>
+                    </div>
+
+                    <div style="text-align:center; margin-bottom:0; font-size:9px;">
+                        <img t-att-src="'/web/image?model=res.company&amp;id=' + (dteExportData.headerData?.company?.id || 1) + '&amp;field=logo'" alt="Logo" style="width:70%; height:auto; max-height:none; max-width:100%; margin-bottom:5px; display:block; margin-left:auto; margin-right:auto;" />
+                        <div style="font-we ight:bold; font-size:11px; margin:2px 0;">
+                            <t t-esc="dteExportData.headerData?.company?.name || ''"/>
+                        </div>
+
+                        <div style="margin:2px 0;">
+                            <strong>Tel.:</strong>
+                            <t t-esc="dteExportData.headerData?.company?.phone || ''"/>
+                        </div>
+
+                        <div style="margin:2px 0;">
+                            <t t-esc="dteExportData.headerData?.company?.email || ''"/>
+                        </div>
+
+                        <div style="margin:2px 0;">
+                            Km. 10 1/2 Carretera al puerto
+                        </div>
+
+                        <div style="border-top: 1px dashed #000; margin: 4px 0;"></div>
+
+                        <div style="margin: 2px 0;">
+                            <strong>Fecha:</strong>
+                            <t t-esc="dteExportData?.date || ''"/>
+                        </div>
+
+                        <div style="margin: 2px 0;">
+                            <strong>Numero de generacion:</strong>
+                            <t t-esc="pos_exportedDataFe?.uuid || ''"/>
+                        </div>
+
+                        <div style="margin: 2px 0;">
+                            <strong>Control:</strong>
+                            <t t-esc="pos_exportedDataFe?.control || ''"/>
+                        </div>
+                    </div>
+
+                    <div style="font-family: 'Montserrat', sans-serif; text-align:center; padding:0 10px;">
+
+                        <div style="border-top: 1px dashed #000; margin:4px 0;"></div>
+                        <span style="font-size: 8px;">QR PARA CONSULTA EN HACIENDA</span>
+
+                        <img t-att-src="pos_exportedDataFe.qr || ''" width="90" height="90" style="display:block; margin:0 auto;" />
+
+                        <!-- <div style="margin-top:10px;">
+                            <span style="font-size: 10px;">QR PARA CONSULTA DE SU FACTURA EN LÍNEA</span>
+                            <br/>
+                            <img t-att-src="pos_exportedDataFe.qr_invoice || ''" width="125" height="125" style="display:block; margin:5px auto;" />
+                        </div> -->
+
+                        <div style="margin:4px 0; font-size:9px;">
+                            Servidor: <t t-esc="dteExportData.cashier || ''"/>
+                        </div>
+
+                        <div style="margin:4px 0; font-size:9px;">
+                            Caja: <t t-esc="pos.config.name"/>
+                        </div>
+
+                        <div t-if="dteCustomerName" style="margin:4px 0; font-size:18px; font-weight:bold;">
+                            Cliente: <t t-esc="dteCustomerName"/>
+                        </div>
+
+                        <div t-if="dteExportData.headerData?.sv_order_type_label" style="margin:4px 0 0; font-size:18px; font-weight:bold;">
+                            <t t-esc="dteExportData.headerData.sv_order_type_label"/>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top: 1px solid #000; margin: 4px 0;"></div>
+
+                    <t t-foreach="dteExportData.orderlines || []" t-as="line" t-key="'line_' + line_index">
+                        <div t-att-style="'margin-bottom: 5px; font-family: Montserrat, sans-serif; color: #000; font-weight: bold;' + (line.comboParent ? ' margin-left: 15px; font-style: italic;' : '')">
+                            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold;">
+                                <span style="font-weight: bold;">
+                                    <t t-if="line.comboParent">- </t>
+                                    <t t-esc="line.productName"/>
+                                </span>
+                                <span>
+                                    <t t-esc="dteLinePrice(dteExportData.orderlines, line_index)"/>
+                                </span>
+                            </div>
+
+                            <div style="font-size: 10px; color: #000; margin-top: 3px; display: flex; align-items: center; margin-left: 15px; font-weight: bold;">
+                                <span style="border: 1px solid #000; padding: 1px 4px; margin-right: 5px; font-size: 10px; color: #000;">
+                                    <t t-esc="line.qty"/>
+                                </span>
+                                <span t-if="!line.comboParent">
+                x <t t-esc="dteLineUnitPrice(dteExportData.orderlines, line_index)"/>
+                /                                <t t-esc="line.unit"/>
+                            </span>
+                        </div>
+                        <div t-foreach="line.svExtras || []" t-as="extra" t-key="extra_index" style="font-size: 10px; margin-left: 15px; margin-top: 2px; display: flex; justify-content: space-between; font-weight: bold;">
+                            <span>+ <t t-esc="extra.name"/></span>
+                            <span t-if="extra.price" t-esc="env.utils.formatCurrency(extra.price)"/>
+                        </div>
+                        <div t-if="line.customerNote" style="font-size: 10px; margin-left: 15px; margin-top: 2px; font-weight: bold;">
+                            Nota: <t t-esc="line.customerNote"/>
+                        </div>
+                        <div t-foreach="dteNoteParts(line)" t-as="part" t-key="part_index" style="font-size: 10px; margin-left: 15px; margin-top: 2px; font-weight: bold;">
+                            <t t-esc="part"/>
+                        </div>
+                    </div>
+                </t>
+
+
+                <div style="border-top: 1px solid #000; margin: 4px 0;"></div>
+
+                <!-- Totales y subtotales impuestos -->
+                <!-- <t t-foreach="dteExportData.taxTotals?.subtotals || []" t-as="sub" t-key="sub.id || sub.name">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold; margin-bottom:2px;">
+                        <span>
+                            <t t-esc="sub.name"/>
+                        </span>
+                        <span>
+                           $                            <t t-esc="sub.base_amount_currency.toFixed(2)" t-options='{"widget": "monetary", "display_currency": dteExportData.currency_id, "precision": 2}'/>
+                        </span>
+                    </div>
+                    <t t-foreach="sub.tax_groups || []" t-as="g" t-key="g.id || g.group_name">
+                        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                            <span>
+                                <t t-esc="g.group_name"/>
+                            </span>
+                            <span>
+                                $                                <t t-esc="g.tax_amount_currency.toFixed(2)" t-options='{"widget": "monetary", "display_currency": dteExportData.currency_id, "precision": 2}'/>
+                            </span>
+                        </div>
+                    </t>
+                </t> 
+                <div style="border-top: 1px solid #000; margin: 4px 0;"></div>-->
+
+                <!-- Total general -->
+                <div style="font-weight:bold; font-size:12px; margin-bottom: 5px; text-align: right;">
+                    <t t-esc="dteExportData.total" t-options='{"widget": "monetary", "display_currency": dteExportData.currency_id, "precision": 2}'/>
+                </div>
+
+
+
+
+                <!-- Total -->
+                <div style="margin-bottom: 10px; font-family: 'Montserrat', sans-serif; font-weight: bold; font-size: 14px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>TOTAL</span>
+                        <span>
+                            $                            <t t-esc="dteExportData.amount_total.toFixed(2)"/>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Métodos de pago -->
+                <div style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: bold; color: #000; margin-left: 15px;">
+                    <t t-foreach="dteExportData.paymentlines || []" t-as="pay" t-key="pay.id || pay.name">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                            <span style="font-weight: bold;">
+                                <t t-esc="pay.name"/>
+:
+                            </span>
+                            <span>
+                            $                                <t t-esc="pay.amount" t-options='{"widget": "monetary", "display_currency": dteExportData.currency_id, "precision": 2}'/>
+                            </span>
+                        </div>
+                    </t>
+                </div>
+                <!--cambio-->
+                <t t-if="dteExportData and 'order_change' in dteExportData and dteExportData['order_change'] > 0">
+                    <div style="margin-bottom: 10px; font-family: 'Montserrat', sans-serif; font-weight: bold; font-size: 14px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>CAMBIO</span>
+                            <span>
+                $                               
+                                <t t-esc="dteExportData.order_change.toFixed(2)"/>
+                            </span>
+                        </div>
+                    </div>
+                </t>
+
+
+
+
+
+                <div style="border-top: 1px dashed #000; margin-top: 4px;"></div>
+
+                <div style="font-size:10px; font-style: italic; margin-top: 5px;">
+                    <t t-esc="dteExportData.footerMessage || ''"/>
+                </div>
+                <div style="margin:2px 0; text-align:center; font-size:12px; font-weight:bold;">
+                    <t t-esc="dteExportData.name or ''"/>
+                </div>
+            </t>
+        </div>
+    </xpath>
+</t>
+</templates>

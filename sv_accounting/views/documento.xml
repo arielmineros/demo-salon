@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <record model="ir.ui.view" id="odoosv_fiscal_document_form">
+            <field name="name">odoosv_fiscal_document_form</field>
+            <field name="model">odoosv.fiscal.document</field>
+            <field name="arch" type="xml">
+                <form string="Documentos Fiscales">
+                    <sheet>
+                        <group>
+                            <field name="name" placeholder="Documento"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="formato"/>
+                            <field name="resolucion_fiscal" />
+                            <field name="serie_fiscal" />
+                            <field name="tipo_movimiento"/>
+                            <field name="validacion" />
+                            <field name="numeracion_automatica"/>
+                            <field name="sv_sequence_id">
+                                <required>
+                                    <domain>[('numeracion_automatica','=',True)]</domain>
+                                </required>
+                            </field>
+                            <field name="contribuyente"/>
+                            <field name="requiere_poliza"/>
+                            <field name="codigo"/>
+                        </group>
+                    </sheet>
+                    <!--div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div-->
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Vista Tree/List -->
+
+        <!-- Vista List -->
+        <record model="ir.ui.view" id="odoosv_fiscal_document_list">
+            <field name="name">odoosv.fiscal.document.list</field>
+            <field name="model">odoosv.fiscal.document</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" placeholder="Documento"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="formato"/>
+                    <field name="tipo_movimiento"/>
+                    <field name="resolucion_fiscal"/>
+                </list>
+            </field>
+        </record>
+
+
+
+        <record model="ir.ui.view" id="odoosv_fiscal_document_search">
+            <field name="name">odoosv.fiscal.document.search</field>
+            <field name="model">odoosv.fiscal.document</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter name="group_company" string="Compañía" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                        <filter name="group_tipo_movimiento" string="Tipo de documento" context="{'group_by': 'tipo_movimiento'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Acción de ventana -->
+        <record model="ir.actions.act_window" id="odoosv_fiscal_document_action">
+            <field name="name">Documentos Fiscales</field>
+            <field name="res_model">odoosv.fiscal.document</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="odoosv_fiscal_document_list"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Documentos fiscales</p>
+            </field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="odoosv_fiscal_document_menu" parent="account.menu_finance_configuration" name="Documentos Fiscales" action="odoosv_fiscal_document_action" sequence="9"/>
+    </data>
+</odoo>

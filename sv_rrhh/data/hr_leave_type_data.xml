@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Ausencias de El Salvador.
+        - Permiso sin goce ("Es no pagada"): descuenta los días/horas de la jornada en la planilla.
+        - Incapacidad y maternidad: la empresa paga los días iniciales indicados en el tipo
+          y desde ahí descuenta los días calendario que cubre el subsidio del ISSS.
+        - Vacaciones: se cuentan en días calendario y pagan el recargo en la nómina en que inician.
+        El código es el que om_hr_payroll muestra en los días trabajados del recibo.
+    -->
+
+    <!-- Tipos genéricos de Odoo reemplazados por los de El Salvador -->
+    <function model="hr.leave.type" name="_sv_archive_generic_leave_types"/>
+
+    <!-- Tipos de ausencia: configurables por el usuario, no se sobrescriben al actualizar -->
+    <data noupdate="1">
+        <record id="leave_type_vacation" model="hr.leave.type">
+            <field name="name">Vacaciones anuales</field>
+            <field name="code">SV_VACATION</field>
+            <field name="sequence">10</field>
+            <field name="requires_allocation">yes</field>
+            <field name="employee_requests">yes</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="sv_count_calendar_days" eval="True"/>
+            <field name="sv_pays_vacation_premium" eval="True"/>
+            <field name="sv_categoria">vacacion</field>
+            <field name="color">4</field>
+        </record>
+        <record id="leave_type_unpaid" model="hr.leave.type">
+            <field name="name">Permiso sin goce de sueldo</field>
+            <field name="code">SV_UNPAID</field>
+            <field name="sequence">20</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">hour</field>
+            <field name="unpaid" eval="True"/>
+            <field name="sv_categoria">falta</field>
+            <field name="color">1</field>
+        </record>
+        <record id="leave_type_paid_permission" model="hr.leave.type">
+            <field name="name">Permiso con goce de sueldo</field>
+            <field name="code">SV_PAID_PERMISSION</field>
+            <field name="sequence">30</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">hour</field>
+            <field name="sv_categoria">permiso</field>
+            <field name="color">8</field>
+        </record>
+        <record id="leave_type_sick_isss" model="hr.leave.type">
+            <field name="name">Incapacidad (ISSS)</field>
+            <field name="code">SV_SICK_ISSS</field>
+            <field name="sequence">40</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="support_document" eval="True"/>
+            <field name="sv_isss_subsidy" eval="True"/>
+            <field name="sv_employer_paid_days">3</field>
+            <field name="sv_categoria">incapacidad</field>
+            <field name="color">3</field>
+        </record>
+        <record id="leave_type_maternity" model="hr.leave.type">
+            <field name="name">Licencia por maternidad (subsidio ISSS)</field>
+            <field name="code">SV_MATERNITY</field>
+            <field name="sequence">60</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="support_document" eval="True"/>
+            <field name="sv_count_calendar_days" eval="True"/>
+            <field name="sv_isss_subsidy" eval="True"/>
+            <field name="sv_employer_paid_days">0</field>
+            <field name="sv_categoria">incapacidad</field>
+            <field name="color">6</field>
+        </record>
+        <record id="leave_type_paternity" model="hr.leave.type">
+            <field name="name">Licencia por paternidad</field>
+            <field name="code">SV_PATERNITY</field>
+            <field name="sequence">70</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="sv_categoria">permiso</field>
+            <field name="color">7</field>
+        </record>
+    </data>
+</odoo>

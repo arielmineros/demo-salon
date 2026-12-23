@@ -1,0 +1,23 @@
+.cotizacion_tax_totals {
+    min-width: 200px;
+    text-align: right;
+    padding: 10px;
+}
+
+.cotizacion_tax_totals .oe_subtotal_footer_separator {
+    margin: 5px 0;
+    padding: 3px 0;
+}
+
+.cotizacion_tax_totals .float-right {
+    float: right;
+    margin-left: 20px;
+}
+
+.oe_subtotal_footer {
+    width: auto !important;
+}
+
+.oe_subtotal_footer .o_field_widget {
+    text-align: right;
+}

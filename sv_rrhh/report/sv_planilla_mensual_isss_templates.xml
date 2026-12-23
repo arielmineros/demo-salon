@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Archivo del ISSS (reporte de texto "archivo isss" del Odoo 14): el contenido lo arma
+         sv.planilla.mensual._sv_isss_file_content(); la plantilla va en una línea para no agregar espacios -->
+    <template id="report_planilla_mensual_isss"><t t-foreach="docs" t-as="o"><t t-out="o._sv_isss_file_content()"/></t></template>
+
+    <record id="action_report_planilla_mensual_isss" model="ir.actions.report">
+        <field name="name">Archivo ISSS</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">sv_rrhh.report_planilla_mensual_isss</field>
+        <field name="report_file">sv_rrhh.report_planilla_mensual_isss</field>
+        <field name="print_report_name">'ISSS %s' % object.fecha.strftime('%Y%m')</field>
+        <field name="binding_model_id" ref="model_sv_planilla_mensual"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

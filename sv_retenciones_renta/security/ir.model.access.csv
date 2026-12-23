@@ -1,0 +1,26 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sv_retention_income_code_user,sv.retention.income.code user,model_sv_retention_income_code,group_sv_retention_user,1,0,0,0
+access_sv_retention_income_code_manager,sv.retention.income.code manager,model_sv_retention_income_code,group_sv_retention_manager,1,1,1,1
+access_sv_retention_type_user,sv.retention.type user,model_sv_retention_type,group_sv_retention_user,1,0,0,0
+access_sv_retention_type_manager,sv.retention.type manager,model_sv_retention_type,group_sv_retention_manager,1,1,1,1
+access_sv_retention_type_account,sv.retention.type account,model_sv_retention_type,account.group_account_invoice,1,0,0,0
+access_sv_retention_type_rate_user,sv.retention.type.rate user,model_sv_retention_type_rate,group_sv_retention_user,1,0,0,0
+access_sv_retention_type_rate_manager,sv.retention.type.rate manager,model_sv_retention_type_rate,group_sv_retention_manager,1,1,1,1
+access_sv_retention_record_user,sv.retention.record user,model_sv_retention_record,group_sv_retention_user,1,1,1,0
+access_sv_retention_record_manager,sv.retention.record manager,model_sv_retention_record,group_sv_retention_manager,1,1,1,1
+access_sv_retention_record_account,sv.retention.record account,model_sv_retention_record,account.group_account_invoice,1,0,0,0
+access_sv_retention_record_payroll,sv.retention.record payroll,model_sv_retention_record,om_hr_payroll.group_hr_payroll_user,1,0,0,0
+access_sv_retention_period_user,sv.retention.period user,model_sv_retention_period,group_sv_retention_user,1,0,0,0
+access_sv_retention_period_manager,sv.retention.period manager,model_sv_retention_period,group_sv_retention_manager,1,1,1,1
+access_sv_retention_f14_user,sv.retention.f14 user,model_sv_retention_f14,group_sv_retention_user,1,0,0,0
+access_sv_retention_f14_manager,sv.retention.f14 manager,model_sv_retention_f14,group_sv_retention_manager,1,1,1,1
+access_sv_retention_f14_line_user,sv.retention.f14.line user,model_sv_retention_f14_line,group_sv_retention_user,1,0,0,0
+access_sv_retention_f14_line_manager,sv.retention.f14.line manager,model_sv_retention_f14_line,group_sv_retention_manager,1,1,1,1
+access_sv_retention_f910_user,sv.retention.f910 user,model_sv_retention_f910,group_sv_retention_user,1,0,0,0
+access_sv_retention_f910_manager,sv.retention.f910 manager,model_sv_retention_f910,group_sv_retention_manager,1,1,1,1
+access_sv_retention_f910_line_user,sv.retention.f910.line user,model_sv_retention_f910_line,group_sv_retention_user,1,0,0,0
+access_sv_retention_f910_line_manager,sv.retention.f910.line manager,model_sv_retention_f910_line,group_sv_retention_manager,1,1,1,1
+access_sv_retention_payroll_wizard_user,sv.retention.payroll.wizard user,model_sv_retention_payroll_wizard,group_sv_retention_user,1,1,1,1
+access_sv_retention_f14_wizard_manager,sv.retention.f14.wizard manager,model_sv_retention_f14_wizard,group_sv_retention_manager,1,1,1,1
+access_sv_retention_f910_wizard_manager,sv.retention.f910.wizard manager,model_sv_retention_f910_wizard,group_sv_retention_manager,1,1,1,1
+access_sv_retention_report_wizard_user,sv.retention.report.wizard user,model_sv_retention_report_wizard,group_sv_retention_user,1,1,1,1

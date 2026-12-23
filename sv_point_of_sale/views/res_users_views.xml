@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_users_form_sv_pos_config" model="ir.ui.view">
+        <field name="name">res.users.form.sv.pos.config</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Punto de venta" name="sv_pos_config">
+                    <group>
+                        <field name="sv_pos_config_ids" widget="many2many_tags"/>
+                    </group>
+                    <p class="text-muted">
+                        Si el usuario tiene cajas asignadas, al iniciar sesión solo verá esas cajas
+                        del punto de venta. Déjelo vacío para que vea todas.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

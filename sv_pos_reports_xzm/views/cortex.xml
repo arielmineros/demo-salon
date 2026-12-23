@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="cortex_form_view" model="ir.ui.view">
+        <field name="name">cortex.form</field>
+        <field name="model">corte.x</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Corte X">
+                <sheet>
+                    <div name="button_box">
+
+                        <button name="imprimir_cortex" type="object" class="oe_stat_button btn-primary" icon="fa-file-pdf-o" string="Imprimir Corte X" />
+
+
+                    </div>
+
+                    <!-- Encabezado como en modelos nativos -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <label for="fecha" class="oe_edit_only"/>
+                        <h2>
+                            <field name="fecha" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group colspan="4" nolabel="1">
+                        <div class="alert alert-danger" invisible="not facturas_rechazadas" style="margin: 4px 0; padding: 8px; border-radius: 4px; width: 100%; font-weight: bold;">
+                                ⚠️ Hay facturas rechazadas en este Corte x.
+                        </div>
+
+                        <field name="facturas_rechazadas" invisible="not facturas_rechazadas" colspan="4" nolabel="1" mode="list,form">
+                            <list>
+                                <field name="name" string="Factura"/>
+                                <field name ="partner_id" string="Cliente"/>
+                                <field name="invoice_date" string="Fecha"/>
+                                <field name="amount_total" string="Total"/>
+                                <!-- <field name="dte_estado" widget="badge" decoration-success="dte_estado == 'PROCESADO'" decoration-danger="dte_estado == 'RECHAZADO'" /> -->
+                            </list>
+                        </field>
+                    </group>
+                    <!-- Información general -->
+                    <group string="Información General">
+                        <group>
+                            <field name="company_id" string="Compañía"/>
+                            <field name="pos_sesion_id" string="Sesión POS"/>
+                            <field name="cortez_id" string="Corte Z Relacionado"/>
+                            <field name="config_id" readonly="1"/>
+                            <field name="create_uid" widget="many2one_avatar_user"/>
+
+                        </group>
+                    </group>
+
+                    <!-- Bloque de Facturas -->
+                    <group string="Facturas (Consumidor Final)">
+                        <group>
+                            <field name="fact_total_num_desde" string="Número Desde"/>
+                            <field name="fact_total_num_hasta" string="Número Hasta"/>
+                        </group>
+                        <group>
+                            <field name="fact_vent_grav" string="Ventas Gravadas"/>
+                            <field name="fact_vent_exen" string="Ventas Exentas"/>
+                            <field name="fact_vent_nosj" string="Ventas No Sujetas"/>
+                            <field name="fac_nogravado" string="No Gravadas"/>
+                            <field name="fact_total" string="Total Facturas"/>
+                        </group>
+                    </group>
+
+                    <!-- Bloque de Créditos Fiscales -->
+                    <group string="Créditos Fiscales (CCF)">
+                        <group>
+                            <field name="ccf_total_num_desde" string="Número Desde"/>
+                            <field name="ccf_total_num_hasta" string="Número Hasta"/>
+                        </group>
+                        <group>
+                            <field name="ccf_vent_grav" string="Ventas Gravadas"/>
+                            <field name="ccf_vent_exen" string="Ventas Exentas"/>
+                            <field name="ccf_vent_nosj" string="Ventas No Sujetas"/>
+                            <field name="ccf_nogravado" string="No Gravadas"/>
+                            <field name="ccf_total" string="Total Créditos Fiscales"/>
+                        </group>
+                    </group>
+
+                    <!-- Bloque de Totales -->
+                    <group string="Totales Generales">
+                        <group>
+                            <field name="total_efectivo" string="Total en Efectivo"/>
+                            <field name="total_tarjeta" string="Total con Tarjeta"/>
+                            <field name="total_contado" string="Total al Contado"/>
+                            <field name="total_empleado" string="Alimentación Empleados"/>
+                        </group>
+                        <!-- <group string="Consumos Internos">
+                            <field name="total_consumo_junta" string="Consumo de Junta"/>
+                            <field name="total_consumo_escrutinio" string="Archivo de Escrutinio"/>
+                            <field name="total_consumo_comites" string="Consumo de Comités"/>
+                        </group> -->
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="cortex_tree_view" model="ir.ui.view">
+        <field name="name">cortex.tree</field>
+        <field name="model">corte.x</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list default_order="create_date desc">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="create_uid" widget="many2one_avatar_user"/>
+                <field name="config_id" readonly="1"/>
+                <field name="pos_sesion_id" string="Sesión POS"/>
+
+
+
+            </list>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_cortex">
+        <field name="name">Corte X</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">corte.x</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_cortex_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="sv_pos_reports_xzm.cortex_form_view"/>
+        <field name="act_window_id" ref="sv_pos_reports_xzm.action_cortex"/>
+    </record>
+    <record id="action_cortex_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="sv_pos_reports_xzm.cortex_tree_view"/>
+        <field name="act_window_id" ref="sv_pos_reports_xzm.action_cortex"/>
+    </record>
+
+    <menuitem id="menu_cortex" parent="point_of_sale.menu_point_rep" name="Corte X" action="action_cortex" sequence="9" groups="point_of_sale.group_pos_manager,point_of_sale.group_pos_user"/>
+
+
+</odoo>

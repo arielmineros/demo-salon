@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tarjeta por empleado: lo de su quincena de un vistazo -->
+    <record id="sv_attendance_close_line_view_kanban" model="ir.ui.view">
+        <field name="name">sv.attendance.close.line.kanban</field>
+        <field name="model">sv.attendance.close.line</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" delete="0" group_create="0" action="action_open_employee" type="object"
+                    sample="1">
+                <field name="late_deducted_minutes"/>
+                <field name="absence_days"/>
+                <field name="overtime_pending_count"/>
+                <field name="late_pending_count"/>
+                <field name="absence_pending_count"/>
+                <field name="review_status"/>
+                <field name="other_deduction_amount"/>
+                <field name="night_hours"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <field name="employee_avatar" widget="image"
+                                   options="{'size': [48, 48], 'img_class': 'rounded'}"/>
+                            <div class="d-flex flex-column min-w-0 flex-grow-1">
+                                <field name="employee_id" class="fw-bold fs-5 text-truncate"/>
+                                <field name="job_title" class="text-muted text-truncate"/>
+                            </div>
+                            <span t-if="record.review_status.raw_value == 'pending'" class="badge rounded-pill text-bg-warning">Por revisar</span>
+                            <span t-elif="record.review_status.raw_value == 'done'" class="badge rounded-pill text-bg-success">Revisado</span>
+                        </div>
+                        <div class="row text-center g-0 border rounded py-2">
+                            <div class="col-4">
+                                <field name="late_time_text" class="fs-5 fw-bold d-block"
+                                       t-att-class="record.late_deducted_minutes.raw_value ? 'text-danger' : ''"/>
+                                <span class="small text-muted">Llegadas tarde</span>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <field name="absence_days" class="fs-5 fw-bold d-block"
+                                       t-att-class="record.absence_days.raw_value ? 'text-danger' : ''"/>
+                                <span class="small text-muted">Días faltados</span>
+                            </div>
+                            <div class="col-4">
+                                <field name="overtime_text" class="fs-5 fw-bold d-block"
+                                       t-att-class="record.overtime_pending_count.raw_value ? 'text-warning' : 'text-primary'"/>
+                                <span class="small text-muted">Horas extra</span>
+                            </div>
+                        </div>
+                        <div class="mt-1 small text-center" t-if="record.night_hours.raw_value">
+                            <i class="fa fa-moon-o" title="Horas nocturnas"/> Nocturnas: <field name="night_text"/>
+                        </div>
+                        <div class="mt-2 small text-muted d-flex flex-wrap gap-2">
+                            <field name="quincena"/>
+                            <t t-if="record.late_pending_count.raw_value">
+                                <span class="text-danger"><i class="fa fa-clock-o" title="Llegadas por justificar"/>
+                                    <field name="late_pending_count"/> por justificar</span>
+                            </t>
+                            <t t-if="record.absence_pending_count.raw_value">
+                                <span class="text-danger"><i class="fa fa-user-times" title="Faltas por justificar"/>
+                                    <field name="absence_pending_count"/> falta(s)</span>
+                            </t>
+                            <t t-if="record.overtime_pending_count.raw_value">
+                                <span class="text-warning"><i class="fa fa-hourglass-half" title="Horas extra por revisar"/>
+                                    <field name="overtime_pending_text"/> de horas extra por revisar</span>
+                            </t>
+                            <t t-if="record.other_deduction_amount.raw_value > 0">
+                                <span class="text-danger"><i class="fa fa-money" title="Otros descuentos"/>
+                                    Otros descuentos <field name="other_deduction_amount"/></span>
+                            </t>
+                            <t t-if="record.review_status.raw_value == 'none'">
+                                <span class="text-success"><i class="fa fa-check" title="Sin novedades"/> Sin novedades</span>
+                            </t>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pantalla del empleado: sus llegadas tarde, faltas y horas extra de la quincena -->
+    <record id="sv_attendance_close_line_view_form" model="ir.ui.view">
+        <field name="name">sv.attendance.close.line.form</field>
+        <field name="model">sv.attendance.close.line</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_print" type="object" string="Imprimir acción de personal" icon="fa-print"
+                            class="btn-primary" invisible="not late_days and not absence_days"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <field name="employee_avatar" widget="image" options="{'size': [72, 72], 'img_class': 'rounded'}"/>
+                        <div>
+                            <h1 class="mb-0"><field name="employee_id" readonly="1" options="{'no_open': False}"/></h1>
+                            <div class="text-muted d-flex gap-2" invisible="not job_title and not department_id">
+                                <field name="job_title" readonly="1" invisible="not job_title"/>
+                                <span invisible="not job_title or not department_id">·</span>
+                                <field name="department_id" readonly="1" invisible="not department_id"
+                                       options="{'no_open': True}"/>
+                            </div>
+                            <div class="text-muted"><field name="quincena" readonly="1"/></div>
+                        </div>
+                    </div>
+                    <div class="row text-center g-0 border rounded py-3 mb-3">
+                        <div class="col-3">
+                            <div class="fs-3 fw-bold"><field name="late_time_text"/></div>
+                            <div class="text-muted">Llegadas tarde sin justificar</div>
+                            <div class="small" invisible="not late_minutes">
+                                <span class="text-danger" invisible="not late_deducted_minutes">Pasó los minutos de gracia: se descuenta</span>
+                                <span class="text-success" invisible="late_deducted_minutes">Dentro de los minutos de gracia</span>
+                            </div>
+                        </div>
+                        <div class="col-3 border-start">
+                            <div class="fs-3 fw-bold"><field name="absence_days"/></div>
+                            <div class="text-muted">Días faltados sin justificar</div>
+                        </div>
+                        <div class="col-3 border-start">
+                            <div class="fs-3 fw-bold text-primary"><field name="overtime_text"/></div>
+                            <div class="text-muted">Horas extra</div>
+                            <div class="small text-warning" invisible="not overtime_pending_hours">
+                                <field name="overtime_pending_text" class="oe_inline"/> por revisar
+                            </div>
+                        </div>
+                        <div class="col-3 border-start">
+                            <div class="fs-3 fw-bold"><field name="leave_text"/></div>
+                            <div class="text-muted">Permisos aprobados</div>
+                        </div>
+                    </div>
+                    <field name="late_minutes" invisible="1"/>
+                    <field name="late_deducted_minutes" invisible="1"/>
+                    <field name="late_days" invisible="1"/>
+                    <notebook>
+                        <page string="Llegadas tarde" name="late">
+                            <field name="late_ids" readonly="1">
+                                <list decoration-muted="state == 'justified'" no_open="0">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="date"/>
+                                    <field name="scheduled_start" string="Entrada" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="late_hours" widget="float_time" sum="Total"/>
+                                    <field name="minutes" optional="hide" sum="Total"/>
+                                    <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                                           decoration-success="state == 'justified'"/>
+                                    <field name="leave_type_id"/>
+                                    <field name="justification"/>
+                                    <button name="action_justify" type="object" string="Justificar" icon="fa-check"
+                                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                                    <button name="action_unjustify" type="object" string="Quitar" icon="fa-undo"
+                                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                                            confirm="Se rechazará el permiso en Ausencias y la llegada tarde volverá a contar. ¿Continuar?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Faltas" name="absences">
+                            <field name="absence_ids" readonly="1">
+                                <list decoration-muted="state == 'justified'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="date"/>
+                                    <field name="resource_calendar_id"/>
+                                    <field name="scheduled_hours" widget="float_time"/>
+                                    <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                                           decoration-success="state == 'justified'"/>
+                                    <field name="leave_type_id"/>
+                                    <field name="justification"/>
+                                    <button name="action_justify" type="object" string="Justificar" icon="fa-check"
+                                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                                    <button name="action_unjustify" type="object" string="Quitar" icon="fa-undo"
+                                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                                            confirm="Se rechazará el permiso en Ausencias y la falta volverá a contar. ¿Continuar?"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horas extra" name="overtime">
+                            <field name="overtime_ids" readonly="1">
+                                <list decoration-muted="state == 'refused'">
+                                    <field name="locked" column_invisible="True"/>
+                                    <field name="date"/>
+                                    <field name="kind"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_out" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="proposed_day_hours" widget="float_time" sum="Total"/>
+                                    <field name="proposed_night_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_day_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_night_hours" widget="float_time" sum="Total"/>
+                                    <field name="approved_hours" widget="float_time" sum="Total" optional="hide"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'proposed'"
+                                           decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+                                    <field name="note"/>
+                                    <button name="action_review_approve" type="object" string="Aprobar" icon="fa-check"
+                                            invisible="state != 'proposed' or locked"/>
+                                    <button name="action_review_refuse" type="object" string="Rechazar" icon="fa-times"
+                                            invisible="state != 'proposed' or locked"/>
+                                    <button name="action_reset" type="object" string="Revisar de nuevo" icon="fa-undo"
+                                            invisible="state == 'proposed' or locked"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horas nocturnas" name="night_shift">
+                            <field name="night_shift_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="resource_calendar_id"/>
+                                    <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="check_out" widget="datetime" options="{'show_date': False}"/>
+                                    <field name="hours" widget="float_time" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Otros descuentos" name="other_deductions">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="other_deduction_ids" readonly="1">
+                                <list decoration-muted="state == 'cancel'">
+                                    <field name="date"/>
+                                    <field name="type_id"/>
+                                    <field name="name"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                                           decoration-success="state == 'approved'" decoration-muted="state == 'cancel'"/>
+                                </list>
+                            </field>
+                            <div class="text-end fw-bold">
+                                Total aprobado: <field name="other_deduction_amount" class="oe_inline"/>
+                            </div>
+                        </page>
+                        <page string="Permisos" name="leaves">
+                            <field name="leave_ids" readonly="1">
+                                <list>
+                                    <field name="holiday_status_id"/>
+                                    <field name="request_date_from"/>
+                                    <field name="request_date_to"/>
+                                    <field name="number_of_days" sum="Total"/>
+                                    <field name="private_name" string="Motivo"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'validate'"
+                                           decoration-warning="state in ('confirm', 'validate1')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_attendance_close_line_view_search" model="ir.ui.view">
+        <field name="name">sv.attendance.close.line.search</field>
+        <field name="model">sv.attendance.close.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="close_id"/>
+                <filter name="open" string="Sin aprobar" domain="[('close_id.state', '=', 'draft')]"/>
+                <filter name="current" string="Quincena actual"
+                        domain="[('close_id.date_from', '&lt;=', context_today().strftime('%Y-%m-%d')), ('close_id.date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="with_news" string="Con novedades" domain="[('review_status', '!=', 'none')]"/>
+                <filter name="to_review" string="Por revisar" domain="[('review_status', '=', 'pending')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_close" string="Quincena" context="{'group_by': 'close_id'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_attendance_close_line_action" model="ir.actions.act_window">
+        <field name="name">Por empleado</field>
+        <field name="res_model">sv.attendance.close.line</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('sv_attendance_close_line_view_kanban')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sv_attendance_close_line_view_form')})]"/>
+        <field name="search_view_id" ref="sv_attendance_close_line_view_search"/>
+        <field name="context">{'search_default_open': 1, 'search_default_with_news': 1, 'search_default_group_close': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay empleados con novedades en los cierres sin aprobar</p>
+            <p>Las tarjetas salen del <strong>cierre de quincena</strong>, que se abre y se calcula solo cada noche.
+                Quita el filtro "Con novedades" para ver a todos.</p>
+        </field>
+    </record>
+</odoo>

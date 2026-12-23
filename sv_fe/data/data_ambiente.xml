@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="svfe_ambiente_0" model="sv_fe.ambiente">
+            <field name="name">Modo prueba</field>
+            <field name="codigo">00</field>
+        </record>
+        <record id="svfe_ambiente_1" model="sv_fe.ambiente">
+            <field name="name">Modo producción</field>
+            <field name="codigo">01</field>
+        </record>
+    </data>
+</odoo>

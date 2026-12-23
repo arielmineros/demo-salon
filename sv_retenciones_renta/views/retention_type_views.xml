@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Códigos de ingreso -->
+    <record id="view_sv_retention_income_code_list" model="ir.ui.view">
+        <field name="name">sv.retention.income.code.list</field>
+        <field name="model">sv.retention.income.code</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="non_domiciled"/>
+                <field name="payroll"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_income_code_search" model="ir.ui.view">
+        <field name="name">sv.retention.income.code.search</field>
+        <field name="model">sv.retention.income.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+                <filter name="inactive" string="Archivados" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_category" string="Categoría" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_income_code" model="ir.actions.act_window">
+        <field name="name">Códigos de ingreso</field>
+        <field name="res_model">sv.retention.income.code</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_category': 1}</field>
+    </record>
+
+    <!-- Tipos de retención -->
+    <record id="view_sv_retention_type_list" model="ir.ui.view">
+        <field name="name">sv.retention.type.list</field>
+        <field name="model">sv.retention.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="origin"/>
+                <field name="classification"/>
+                <field name="income_code_id"/>
+                <field name="current_rate"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_type_form" model="ir.ui.view">
+        <field name="name">sv.retention.type.form</field>
+        <field name="model">sv.retention.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="p. ej. Servicios profesionales personas naturales"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación">
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="origin"/>
+                            <field name="beneficiary_type"/>
+                            <field name="domicile"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Clasificación tributaria">
+                            <field name="classification"/>
+                            <field name="income_code_id"/>
+                            <field name="base_type"/>
+                            <field name="legal_article" placeholder="p. ej. Art. 156 Código Tributario"/>
+                            <field name="current_rate"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Porcentajes por vigencia" name="rates">
+                            <field name="rate_ids">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="rate"/>
+                                    <field name="legal_basis"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group string="Vigencia del tipo">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Anexo F-14" name="f14">
+                            <group>
+                                <group string="Columnas S a V (por defecto)">
+                                    <field name="operation_type"/>
+                                    <field name="f14_classification"/>
+                                    <field name="sector"/>
+                                    <field name="cost_type"/>
+                                </group>
+                            </group>
+                            <p class="text-muted">En las compras se usan los valores de la factura (pestaña de anexos de
+                                sv_fe); estos se aplican cuando la factura no los trae y en las retenciones manuales.</p>
+                        </page>
+                        <page string="Contabilidad" name="accounting">
+                            <group>
+                                <group>
+                                    <field name="tax_ids" widget="many2many_tags"
+                                           invisible="origin not in ('invoice', 'any')"/>
+                                    <field name="liability_account_id"/>
+                                    <field name="counterpart_account_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Observaciones" name="notes">
+                            <field name="description" placeholder="Descripción"/>
+                            <field name="note" placeholder="Observaciones"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_retention_type_search" model="ir.ui.view">
+        <field name="name">sv.retention.type.search</field>
+        <field name="model">sv.retention.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="income_code_id"/>
+                <filter name="inactive" string="Archivados" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_classification" string="Clasificación" context="{'group_by': 'classification'}"/>
+                    <filter name="group_origin" string="Origen" context="{'group_by': 'origin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sv_retention_type" model="ir.actions.act_window">
+        <field name="name">Tipos de retención</field>
+        <field name="res_model">sv.retention.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cree un tipo de retención</p>
+            <p>Indique el código de ingreso, el porcentaje vigente con su base legal y los impuestos de ISR de compras
+                que lo generan.</p>
+        </field>
+    </record>
+</odoo>

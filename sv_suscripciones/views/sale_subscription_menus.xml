@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_subscription_root" name="Suscripciones"
+              web_icon="sv_suscripciones,static/description/icon.png"
+              groups="sales_team.group_sale_salesman"
+              sequence="55"/>
+
+    <menuitem id="menu_subscription_orders" name="Suscripciones"
+              parent="menu_subscription_root"
+              action="sale_subscription_action" sequence="10"/>
+
+    <menuitem id="menu_subscription_reporting" name="Reportes"
+              parent="menu_subscription_root"
+              groups="sales_team.group_sale_salesman" sequence="50"/>
+
+    <menuitem id="menu_subscription_mrr" name="Análisis de MRR"
+              parent="menu_subscription_reporting"
+              action="sale_order_log_report_action" sequence="10"/>
+
+    <menuitem id="menu_subscription_config" name="Configuración"
+              parent="menu_subscription_root"
+              groups="sales_team.group_sale_manager" sequence="90"/>
+
+    <menuitem id="menu_subscription_plans" name="Planes"
+              parent="menu_subscription_config"
+              action="sale_subscription_plan_action" sequence="10"/>
+
+    <menuitem id="menu_subscription_close_reasons" name="Razones de cierre"
+              parent="menu_subscription_config"
+              action="sale_order_close_reason_action" sequence="20"/>
+</odoo>

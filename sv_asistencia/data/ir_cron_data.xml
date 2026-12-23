@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_recompute_attendance" model="ir.cron">
+        <field name="name">Asistencia: llegadas tarde, faltas y horas extra de los últimos días y cierres abiertos</field>
+        <field name="model_id" ref="model_sv_attendance_engine"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_recompute()
+env['sv.attendance.close']._cron_daily()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 08:00:00')"/>
+    </record>
+</odoo>

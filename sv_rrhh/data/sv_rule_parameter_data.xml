@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Valores legales usados por las reglas salariales. Para un cambio de ley se agrega
+        una nueva versión con su fecha de vigencia; no se modifica el código.
+    -->
+
+    <!-- Jornada -->
+    <record id="rule_parameter_days_per_month" model="sv.rule.parameter">
+        <field name="name">El Salvador: días por mes</field>
+        <field name="code">sv_days_per_month</field>
+        <field name="description" type="html"><p>Mes comercial usado para el salario diario. Formato: <strong>número</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_days_per_month_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_days_per_month"/>
+        <field name="parameter_value">30</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_hours_per_day" model="sv.rule.parameter">
+        <field name="name">El Salvador: horas por día</field>
+        <field name="code">sv_hours_per_day</field>
+        <field name="description" type="html"><p>Horas de la jornada ordinaria para el valor hora. Formato: <strong>número</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_hours_per_day_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_hours_per_day"/>
+        <field name="parameter_value">8</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_hour_factors" model="sv.rule.parameter">
+        <field name="name">El Salvador: factores de horas especiales</field>
+        <field name="code">sv_hour_factors</field>
+        <field name="description" type="html">
+<p>Multiplicador del valor hora ordinario (salario / 30 / 8), como en el Odoo 14 de Biggest.</p>
+<ul>
+    <li><strong>overtime_day</strong>: horas extras (doble)</li>
+    <li><strong>night_shift</strong>: horas nocturnas (25 %)</li>
+    <li><strong>holiday_day</strong>: horas asueto</li>
+</ul>
+        </field>
+    </record>
+    <record id="rule_parameter_hour_factors_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_hour_factors"/>
+        <field name="parameter_value">{
+    'overtime_day': 2.0,
+    'night_shift': 0.25,
+    'holiday_day': 1.0,
+}</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_vacation_days" model="sv.rule.parameter">
+        <field name="name">El Salvador: días de vacación anual</field>
+        <field name="code">sv_vacation_days</field>
+        <field name="description" type="html"><p>Días de vacación por año de servicio (Art. 177 CT). Formato: <strong>número</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_vacation_days_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_vacation_days"/>
+        <field name="parameter_value">15</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_vacation_premium_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: recargo de vacaciones (%)</field>
+        <field name="code">sv_vacation_premium_rate</field>
+        <field name="description" type="html"><p>Recargo sobre el salario de los días de vacación (Art. 177 CT). Formato: <strong>porcentaje</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_vacation_premium_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_vacation_premium_rate"/>
+        <field name="parameter_value">30</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <!-- Seguridad social -->
+    <record id="rule_parameter_isss" model="sv.rule.parameter">
+        <field name="name">El Salvador: ISSS</field>
+        <field name="code">sv_isss</field>
+        <field name="description" type="html">
+<p>Tasas (%) y salario máximo cotizable mensual. En planilla quincenal el tope se divide entre dos.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_isss_2025" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_isss"/>
+        <field name="parameter_value">{
+    'employee_rate': 3.0,
+    'employer_rate': 7.5,
+    'monthly_cap': 1000.0,
+}</field>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_pension" model="sv.rule.parameter">
+        <field name="name">El Salvador: AFP / IPSFA</field>
+        <field name="code">sv_pension</field>
+        <field name="description" type="html">
+<p>Tasas (%) y salario máximo cotizable mensual por régimen previsional
+(<em>None</em> = sin tope). El régimen se toma de la AFP del empleado.</p>
+<p>AFP patronal: <strong>employer_rate_senior</strong> para mujeres mayores de 55 años y hombres mayores
+de 60 (<strong>senior_age</strong>), como en el Odoo 14 de Biggest. IPSFA patronal al 6 %, como en Biggest.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_pension_2025" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_pension"/>
+        <field name="parameter_value">{
+    'afp': {'employee_rate': 7.25, 'employer_rate': 8.75, 'monthly_cap': 6500.0,
+            'employer_rate_senior': 7.35, 'senior_age': {'female': 55, 'male': 60}},
+    'ipsfa': {'employee_rate': 6.0, 'employer_rate': 6.0, 'monthly_cap': None},
+}</field>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_insaforp_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: INSAFORP (%)</field>
+        <field name="code">sv_insaforp_rate</field>
+        <field name="description" type="html"><p>Aporte patronal sobre la base del ISSS (mismo tope). Formato: <strong>porcentaje</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_insaforp_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_insaforp_rate"/>
+        <field name="parameter_value">1.0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <!-- Impuesto sobre la renta -->
+    <record id="rule_parameter_isr_table" model="sv.rule.parameter">
+        <field name="name">El Salvador: tabla de retención de ISR</field>
+        <field name="code">sv_isr_table</field>
+        <field name="description" type="html">
+<p>Tramos por frecuencia de pago: <code>(hasta, tasa %, cuota fija, sobre el exceso de)</code>.
+El último tramo usa <em>None</em> como límite.</p>
+<p><strong>semi-annually</strong> y <strong>annually</strong> son las tablas del recálculo de junio
+(semestral) y diciembre (anual) del Decreto Ejecutivo N° 10, Art. 1 lit. f.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_isr_table_2025" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_isr_table"/>
+        <field name="parameter_value">{
+    'monthly': [
+        (550.00, 0, 0.00, 0.00),
+        (895.24, 10, 17.67, 550.00),
+        (2038.10, 20, 60.00, 895.24),
+        (None, 30, 288.57, 2038.10),
+    ],
+    'semi-monthly': [
+        (275.00, 0, 0.00, 0.00),
+        (447.62, 10, 8.83, 275.00),
+        (1019.05, 20, 30.00, 447.63),
+        (None, 30, 144.28, 1019.06),
+    ],
+    'semi-annually': [
+        (3300.00, 0, 0.00, 0.00),
+        (5371.44, 10, 106.20, 3300.00),
+        (12228.60, 20, 360.00, 5371.44),
+        (None, 30, 1731.42, 12228.60),
+    ],
+    'annually': [
+        (6600.00, 0, 0.00, 0.00),
+        (10742.86, 10, 212.12, 6600.00),
+        (24457.14, 20, 720.00, 10742.86),
+        (None, 30, 3462.86, 24457.14),
+    ],
+}</field>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_isr_fixed_deduction" model="sv.rule.parameter">
+        <field name="name">El Salvador: deducción fija de ISR en el recálculo</field>
+        <field name="code">sv_isr_fixed_deduction</field>
+        <field name="description" type="html">
+<p>Deducción fija del Art. 29 num. 7 de la Ley de ISR que el recálculo aplica en el tramo II
+(Decreto Ejecutivo N° 10, Art. 1 lit. f): <code>(monto a deducir, renta gravada máxima)</code>
+por tabla de recálculo. Junio usa la mitad, igual que la tabla semestral. Con monto 0 no se aplica.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_isr_fixed_deduction_2025" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_isr_fixed_deduction"/>
+        <field name="parameter_value">{
+    'semi-annually': (800.0, 4550.0),
+    'annually': (1600.0, 9100.0),
+}</field>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
+
+    <!-- Prestaciones -->
+    <record id="rule_parameter_aguinaldo_days" model="sv.rule.parameter">
+        <field name="name">El Salvador: días de aguinaldo</field>
+        <field name="code">sv_aguinaldo_days</field>
+        <field name="description" type="html">
+<p>Tramos <code>(años de servicio menores a, días)</code>; el último usa <em>None</em>.
+Con menos de un año se paga la parte proporcional del primer tramo (Art. 198 CT).</p>
+        </field>
+    </record>
+    <record id="rule_parameter_aguinaldo_days_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_aguinaldo_days"/>
+        <field name="parameter_value">[(3, 15), (10, 19), (None, 21)]</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_aguinaldo_isr_exempt" model="sv.rule.parameter">
+        <field name="name">El Salvador: aguinaldo exento de ISR</field>
+        <field name="code">sv_aguinaldo_isr_exempt</field>
+        <field name="description" type="html">
+<p>Parte del aguinaldo que no es renta gravada; el exceso se suma a la renta del recálculo de diciembre.
+Los $1,500 vienen de un decreto transitorio que se renueva cada año; si no se renueva, rige el exento
+permanente de dos salarios mínimos (Art. 4 Ley de ISR). Formato: <strong>monto</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_aguinaldo_isr_exempt_2024" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_aguinaldo_isr_exempt"/>
+        <field name="parameter_value">1500.0</field>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_aguinaldo_isr_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: renta del aguinaldo</field>
+        <field name="code">sv_aguinaldo_isr_rate</field>
+        <field name="description" type="html">
+<p>Porcentaje de renta que se retiene en la planilla de aguinaldo sobre lo que pase del monto exento
+(sv_aguinaldo_isr_exempt), como la regla "Renta Aguinaldo" del Odoo 14 de Biggest.
+Formato: <strong>porcentaje</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_aguinaldo_isr_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_aguinaldo_isr_rate"/>
+        <field name="parameter_value">10.0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_allowance_isr_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: bono renta de viáticos</field>
+        <field name="code">sv_allowance_isr_rate</field>
+        <field name="description" type="html">
+<p>Porcentaje de renta que se retiene sobre los viáticos (regla "BonoRenta" del Odoo 14 de Biggest).
+También rebaja la base de viáticos del aguinaldo y de las vacaciones. Formato: <strong>porcentaje</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_allowance_isr_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_allowance_isr_rate"/>
+        <field name="parameter_value">10.0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_severance_minimum" model="sv.rule.parameter">
+        <field name="name">El Salvador: mínimo de antigüedad por retiro</field>
+        <field name="code">sv_severance_minimum</field>
+        <field name="description" type="html">
+<p>Monto mínimo de la regla "Antigüedad por retiro" de la liquidación en renuncia (porcentaje del lote
+menor que 1), como en el Odoo 14 de Biggest. En despido el mínimo es el salario de quince días (Art. 58 CT)
+y no usa este parámetro. Formato: <strong>monto</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_severance_minimum_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_severance_minimum"/>
+        <field name="parameter_value">182.5</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_minimum_wage_daily" model="sv.rule.parameter">
+        <field name="name">El Salvador: salario mínimo diario</field>
+        <field name="code">sv_minimum_wage_daily</field>
+        <field name="description" type="html">
+<p>Salario mínimo diario legal vigente (comercio, servicios e industria). Topa el salario de la
+"Antigüedad por retiro" de la liquidación: 4 salarios mínimos en despido (Art. 58 CT) y 2 en renuncia
+voluntaria; el tope mensual es este valor × veces × 30. Formato: <strong>monto</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_minimum_wage_daily_2021" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_minimum_wage_daily"/>
+        <field name="parameter_value">12.0</field>
+        <field name="date_from" eval="datetime(2021, 8, 1).date()"/>
+    </record>
+    <record id="rule_parameter_minimum_wage_daily_2025" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_minimum_wage_daily"/>
+        <field name="parameter_value">13.44</field>
+        <field name="date_from" eval="datetime(2025, 6, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_quincena25_wage_cap" model="sv.rule.parameter">
+        <field name="name">El Salvador: tope salarial de la Quincena 25</field>
+        <field name="code">sv_quincena25_wage_cap</field>
+        <field name="description" type="html">
+<p>Salario mensual máximo para recibir la Quincena 25 (Ley Especial de la Quincena Veinticinco):
+quien gane más que este monto no la recibe. Formato: <strong>monto</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_quincena25_wage_cap_2024" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_quincena25_wage_cap"/>
+        <field name="parameter_value">1500.0</field>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_professional_services_isr_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: renta de servicios profesionales</field>
+        <field name="code">sv_professional_services_isr_rate</field>
+        <field name="description" type="html">
+<p>Porcentaje de retención de renta por servicios prestados sin relación de dependencia
+(honorarios, Art. 156 Código Tributario), sobre lo devengado. Formato: <strong>porcentaje</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_professional_services_isr_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_professional_services_isr_rate"/>
+        <field name="parameter_value">10.0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_sick_leave_pay_rate" model="sv.rule.parameter">
+        <field name="name">El Salvador: pago de días de incapacidad</field>
+        <field name="code">sv_sick_leave_pay_rate</field>
+        <field name="description" type="html">
+<p>Porcentaje del salario diario que paga la planilla de incapacidad por cada día ingresado
+(política de la empresa; Biggest paga el 75 %). Formato: <strong>porcentaje</strong>.</p>
+        </field>
+    </record>
+    <record id="rule_parameter_sick_leave_pay_rate_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_sick_leave_pay_rate"/>
+        <field name="parameter_value">75.0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+</odoo>

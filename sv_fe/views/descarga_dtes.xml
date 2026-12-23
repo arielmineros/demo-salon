@@ -1,0 +1,148 @@
+<odoo>
+    <record id="view_sv_fe_descarga_wizard_form_dtedownload_history" model="ir.ui.view">
+        <field name="name">sv.fe.descarga.wizard.form</field>
+        <field name="model">dte.download.history</field>
+        <field name="arch" type="xml">
+            <form string="Descargar Documentos Tributarios">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,processing,done"/>
+                    <button name="descargar_masiva_dtes" type="object" string="Iniciar Descarga" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reiniciar" confirm="¿Está seguro de reiniciar este proceso?" invisible="state == 'done'"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert"  invisible="not state in ['processing','pending']" style="background-color: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <i class="fa fa-spinner fa-spin" style="font-size: 32px; color: #ff9800;"></i>
+                            <div style="flex: 1;">
+                                <h5 style="margin: 0 0 10px 0; color: #856404;">
+                                    <i class="fa fa-info-circle"></i> Descarga en Proceso
+                                </h5>
+                                <p style="margin: 0 0 8px 0; font-size: 14px; color: #856404;">
+                                La descarga de documentos está en curso. Este proceso en segundo plano, puede tomar varios minutos dependiendo de la cantidad de documentos.
+                                </p>
+                                <p style="margin: 0; font-size: 13px; color: #856404;">
+                                    <i class="fa fa-exclamation-triangle"></i>
+                                    <strong>Si no ve cambios en el progreso, recargue la pestaña</strong> para actualizar el estado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info" role="alert" invisible="not progress_message or state == 'processing'">
+                        <i class="fa fa-check-circle" invisible="state != 'done'"/>
+                        <field name="progress_message" class="ms-2"/>
+                    </div>
+
+                    <div invisible="state != 'processing' or total_dtes == 0" style="margin-bottom: 20px;">
+                        <div class="progress" style="height: 30px; border-radius: 15px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 100%;">
+                                <span style="font-size: 14px; font-weight: 600;">
+                                    <field name="processed_dtes"/>
+ /                                    <field name="total_dtes"/>
+ 
+                                (                                    <field name="progress_percent"/>
+%)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Parámetros de Búsqueda">
+                            <field name="fecha_inicio" required="1" readonly="state != 'draft'"/>
+                            <field name="fecha_termino" required="1" readonly="state != 'draft'"/>
+                            <field name="tipo_doc" required="1" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <group string="Resultado" class="o_group_result_section" style="padding: 0; margin: 0;">
+                        <div style="display: flex; justify-content: center; align-items: center; min-height: 60vh; width: 100%;">
+                            <div invisible="state != 'done'" style="width: 100%; max-width: 420px; margin-top:-190px;">
+                                <div class="card border-success" style="border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.15); margin: auto; text-align: center;">
+                                    <div class="card-body p-4">
+                                        <div class="mb-3">
+                                            <i class="fa fa-check-circle text-success" style="font-size: 48px;"></i>
+                                        </div>
+                                        <h5 class="card-title mb-3">¡Archivo Listo!</h5>
+                                        <p class="text-muted small mb-3">
+                                            <i class="fa fa-file-archive-o me-1"></i>
+                                            <field name="attachment_name" readonly="1" class="fw-semibold"/>
+                                        </p>
+                                        <button name="action_download_file" type="object" class="btn btn-success btn-lg w-100" style="border-radius: 10px; padding: 12px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                            <i class="fa fa-download me-2"></i> Descargar ZIP
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de Lista (list) -->
+    <record id="view_sv_fe_descarga_tree_dtedownload_history" model="ir.ui.view">
+        <field name="name">sv.fe.descarga.tree</field>
+        <field name="model">dte.download.history</field>
+        <field name="type">list</field>
+
+        <field name="arch" type="xml">
+            <list default_order="create_date desc" string="Historial de Descargas DTE"   decoration-info="state == 'processing'" >
+                <field name="name"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_termino"/>
+                <field name="tipo_doc"/>
+                <field name="total_dtes"/>
+                <field name="processed_dtes"/>
+                <field name="create_uid" string="Usuario Creador" widget="many2one_avatar_user"/>
+                <field name="progress_percent" widget="progressbar"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'processing'" decoration-warning="state == 'pending'" decoration-muted="state == 'draft'"/>
+                <field name="create_date" string="Fecha Creación"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de Búsqueda (Search) -->
+    <record id="view_sv_fe_descarga_search_dtedownload_history" model="ir.ui.view">
+        <field name="name">sv.fe.descarga.search</field>
+        <field name="model">dte.download.history</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Descargas DTE">
+                <field name="name"/>
+                <field name="tipo_doc"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_termino"/>
+                <separator/>
+                <filter string="Borrador" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="En Proceso" name="filter_processing" domain="[('state', '=', 'processing')]"/>
+                <filter string="Completadas" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Tipo Documento" name="group_tipo_doc" context="{'group_by': 'tipo_doc'}"/>
+                    <filter string="Fecha Inicio" name="group_fecha_inicio" context="{'group_by': 'fecha_inicio'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="actions_descargar_dte_ipcomla" model="ir.actions.act_window">
+        <field name="name">Descarga DTEs </field>
+        <field name="res_model">dte.download.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_sv_fe_descarga_tree_dtedownload_history"/>
+    </record>
+
+    <menuitem id="menu_descarga_dtes_ipcom" name="Descarga DTEs" sequence="22" action="actions_descargar_dte_ipcomla" web_icon="sv_fe,static/src/img/descargar.png"/>
+
+
+
+
+</odoo>

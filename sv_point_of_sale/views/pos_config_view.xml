@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="inherit_ip_pos_config_view_form" model="ir.ui.view">
+            <field name="name">pos.config.view.form.inherit.ip</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('o_settings_container')][1]" position="after">
+                    <div class="row">
+                        <!-- Cliente por defecto -->
+                        <div class="col-12 col-lg-6 o_setting_box" title="Default Cusotmer in POS Order.">
+                            <div class="o_setting_right_pane">
+                                <label for="default_partner_id"/>
+                                <div class="text-muted">
+                Cliente por defecto.
+                                </div>
+                                <div class="content-group mt16">
+                                    <field name="default_partner_id" colspan="4" nolabel="1"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipos de documentos -->
+                        <div class="col-12 col-lg-6 o_setting_box" title="Tipos de documentos por caja.">
+                            <div class="o_setting_right_pane">
+                                <label for="facturas_pos"/>
+                                <div class="text-muted">
+                Tipos de documentos      
+                                </div>
+                                <div class="content-group mt16">
+                                    <field name="facturas_pos" widget="many2many_tags" colspan="4" nolabel="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Porcentaje de propina.">
+                        <div class="o_setting_right_pane">
+                            <label for="porcentaje_propina"/>
+                            <div class="text-muted">
+                    Porcentaje de propina
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="porcentaje_propina" colspan="4" nolabel="1" readonly="propinas_activo == False"/>
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="producto_propina" colspan="4" nolabel="1" readonly="true"/>
+                            </div>
+                        </div>
+                        <field name="propinas_activo" invisible="true"/>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Posición Fiscal por Defecto.">
+                        <div class="o_setting_right_pane">
+                            <label for="fiscal_position_id"/>
+                            <div class="text-muted">
+                    Posición Fiscal por Defecto.
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="fiscal_position_id" colspan="4" nolabel="1" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Categorías Permitidas.">
+                        <div class="o_setting_right_pane">
+                            <label for="categorias_permitidas_ids"/>
+                            <div class="text-muted">
+                    Categorías Permitidas.
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="categorias_permitidas_ids" colspan="4" nolabel="1" widget="many2many_tags"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Apertura de caja.">
+                        <div class="o_setting_right_pane">
+                            <label for="default_opening_cash"/>
+                            <div class="text-muted">
+                    Efectivo de Apertura de Caja
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="default_opening_cash" colspan="4" nolabel="1" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Administrador de Caja.">
+                        <div class="o_setting_right_pane">
+                            <label for="administrador_caja"/>
+                            <div class="text-muted">
+                    Administrador de Caja
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="administrador_caja" colspan="4" nolabel="1" widget="many2many_tags"/>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box" title="Cuenta de Ingreso por Defecto.">
+                        <div class="o_setting_right_pane">
+                            <label for="cuenta_ingreso_pos_id"/>
+                            <div class="text-muted">
+                    Cuenta de Ingreso por Defecto
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="cuenta_ingreso_pos_id" colspan="4" nolabel="1" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" title="Cuenta de costo por Defecto.">
+                        <div class="o_setting_right_pane">
+                            <label for="cuenta_costo_pos_id"/>
+                            <div class="text-muted">
+                    Cuenta de Costo por Defecto
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="cuenta_costo_pos_id" colspan="4" nolabel="1" />
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </xpath>
+            </field>
+        </record>
+        <record id="res_config_settings_view_form_inherit_pos_pdf" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.pos_pdf</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//block[@id='pos_bills_and_receipts_section']" position="inside">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="pos_allow_pdf_download"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="pos_allow_pdf_download" string="Allow PDF Download"/>
+                            <div class="text-muted">
+                              Habilitar la descarga de PDF en el punto de venta.
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_pos_payment_method_form_inherit_pin" model="ir.ui.view">
+            <field name="name">pos.payment.method.form.inherit.pin</field>
+            <field name="model">pos.payment.method</field>
+            <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='split_transactions']" position="after">
+                    <field name="requires_pin" string="Requiere PIN para usar en POS"/>
+                    <field name="payment_pin" string="PIN (solo números)" password="True" invisible="not requires_pin" required="requires_pin"/>
+                    <field name="requires_supervisor_pin"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

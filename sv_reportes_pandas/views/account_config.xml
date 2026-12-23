@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_cuentas_config" model="ir.ui.view">
+        <field name="name">res.company.form.cuentas.config</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Configuración de Cuentas">
+                    <group>
+                        <group string="Configuración de Niveles por Dígitos">
+                            <field name="nivel_uno_digitos" />
+                            <field name="nivel_dos_digitos" />
+                            <field name="nivel_tres_digitos" />
+                            <field name="nivel_cuatro_digitos" />
+                            <field name="nivel_cinco_digitos" />
+                            <field name="nivel_seis_digitos" />
+                            <field name="nivel_siete_digitos" />
+                        </group>
+                    </group>
+
+                    <div class="mt16">
+                        <button name="action_configurar_niveles_cuentas"
+                            string="Configurar Niveles de Cuentas"
+                            type="object"
+                            class="btn-primary" />
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_group_form_nivel" model="ir.ui.view">
+        <field name="name">account.group.form.nivel</field>
+        <field name="model">account.group</field>
+        <field name="inherit_id" ref="account.view_account_group_form" />
+        <field name="arch" type="xml">
+            <field name="code_prefix_end" position="after">
+                <group>
+                    <field name="nivel" readonly="1" />
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

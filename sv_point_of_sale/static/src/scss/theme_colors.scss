@@ -1,0 +1,4 @@
+// Reemplaza el morado/lila por defecto de Odoo por un azul oscuro en toda la
+// interfaz (barra superior, botones, enlaces, etc). Se define ANTES de que
+// Odoo declare su propio valor con !default, así que este gana.
+$o-community-color: #123a5c;

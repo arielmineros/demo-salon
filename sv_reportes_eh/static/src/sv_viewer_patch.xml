@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="sv_visor_eh.DynamicReportViewer" t-inherit-mode="extension">
+        <!-- Controles SV junto a "Posted entries only" -->
+        <xpath expr="//input[@t-on-change='onPostedOnlyToggle']/.." position="after">
+            <t t-if="isSvReport()">
+                <label class="eh_dr_filter" t-if="svSupports('nivel')">
+                    <span>Nivel de detalle</span>
+                    <select t-on-change="onSvNivelChange">
+                        <t t-foreach="svNivelChoices()" t-as="nivel" t-key="nivel[0]">
+                            <option t-att-value="nivel[0]"
+                                    t-att-selected="state.options.sv_nivel_detalle == nivel[0]">
+                                <t t-esc="nivel[1]"/>
+                            </option>
+                        </t>
+                    </select>
+                </label>
+                <label class="eh_dr_filter eh_dr_check" t-if="svSupports('acumulativo')">
+                    <input type="checkbox"
+                           t-att-checked="state.options.sv_acumulativo"
+                           t-on-change="onSvAcumulativoToggle"/>
+                    <span>Incluir saldos previos</span>
+                </label>
+                <t t-if="svSupports('rango_cuentas')">
+                    <label class="eh_dr_filter">
+                        <span>Cuenta desde</span>
+                        <input type="text" size="8" t-att-value="state.options.sv_cuenta_desde"
+                               t-on-change="(ev) => this.onSvCuentaChange('sv_cuenta_desde', ev)"/>
+                    </label>
+                    <label class="eh_dr_filter">
+                        <span>Cuenta hasta</span>
+                        <input type="text" size="8" t-att-value="state.options.sv_cuenta_hasta"
+                               t-on-change="(ev) => this.onSvCuentaChange('sv_cuenta_hasta', ev)"/>
+                    </label>
+                </t>
+                <label class="eh_dr_filter eh_dr_check" t-if="svSupports('detalle')">
+                    <input type="checkbox"
+                           t-att-checked="state.options.sv_mostrar_detalle"
+                           t-on-change="onSvDetalleToggle"/>
+                    <span t-esc="svDetalleLabel()"/>
+                </label>
+            </t>
+        </xpath>
+        <!-- Firmas (para el Excel) en los filtros avanzados -->
+        <xpath expr="//div[contains(@class, 'eh_dr_filters_advanced')]" position="inside">
+            <div class="eh_dr_filter_group" t-if="isSvReport() and svSupports('analiticas')">
+                <label class="eh_dr_filter eh_dr_filter_wide">
+                    <span>Columnas analíticas</span>
+                    <small t-if="!state.svAnaliticas.length" class="text-muted">
+                        No hay cuentas analíticas creadas para esta compañía.
+                    </small>
+                    <select t-else="" multiple="multiple" size="5" t-on-change="onSvAnaliticasChange">
+                        <t t-foreach="state.svAnaliticas" t-as="an" t-key="an.id">
+                            <option t-att-value="an.id"
+                                    t-att-selected="(state.options.sv_analitica_ids || []).includes(an.id)">
+                                <t t-esc="an.display_name"/>
+                            </option>
+                        </t>
+                    </select>
+                </label>
+            </div>
+            <div class="eh_dr_filter_group" t-if="isSvReport() and svSupports('firmas')">
+                <label class="eh_dr_filter">
+                    <span>Representante legal</span>
+                    <input type="text" t-att-value="state.options.sv_representante"
+                           t-on-change="(ev) => this.onSvFirmaChange('sv_representante', ev)"/>
+                </label>
+                <label class="eh_dr_filter">
+                    <span>Contador</span>
+                    <input type="text" t-att-value="state.options.sv_contador"
+                           t-on-change="(ev) => this.onSvFirmaChange('sv_contador', ev)"/>
+                </label>
+                <label class="eh_dr_filter">
+                    <span>Auditor</span>
+                    <input type="text" t-att-value="state.options.sv_auditor"
+                           t-on-change="(ev) => this.onSvFirmaChange('sv_auditor', ev)"/>
+                </label>
+            </div>
+        </xpath>
+    </t>
+</templates>

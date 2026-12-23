@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_x">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-if="not company">
+                    <t t-if="company_id">
+                        <t t-set="company" t-value="company_id" />
+                    </t>
+                    <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                        <t t-set="company" t-value="o.company_id.sudo()" />
+                    </t>
+                    <t t-else="">
+                        <t t-set="company" t-value="res_company" />
+                    </t>
+                </t>
+                <div style="width: 80mm; font-size: 12px; margin: 0; padding: 0;">
+
+                    <!-- Encabezado -->
+                    <div style="text-align: center; margin-bottom: 5px;">
+                        <t t-if="doc.company_id.logo">
+                            <img style="max-width: 250px; max-height: 150px;" t-att-src="image_data_uri(company.logo)" />
+                        </t>
+                        <div style="font-weight: bold; font-size: 14px;">
+                            <t t-esc="doc.company_id.name"/>
+                        </div>
+                        <div>
+                            <t t-esc="doc.company_id.street"/>
+                            <t t-esc="doc.company_id.street2"/>
+                            <br/>
+                            <t t-esc="doc.company_id.city"/>
+                            <t t-esc="doc.company_id.state_id.name"/>
+                        </div>
+                        <div>Tel: <t t-esc="doc.company_id.phone"/>
+                        </div>
+                        <div>NRC: 0614-140743-009-0 | NIT: 22683-1
+                    </div>
+                </div>
+
+                <hr style="border: 1px dashed #000; margin: 5px 0;"/>
+
+                <!-- Información Corte -->
+                <div style="margin-bottom: 5px;">
+                    <div>
+                        <strong>Corte:</strong>
+                        <t t-esc="doc.name"/>
+                    </div>
+                    <div>
+                        <strong>Fecha:</strong>
+                        <t t-esc="doc.fecha"/>
+                    </div>
+                    <div>
+                        <strong>Sesion POS:</strong>
+                        <t t-esc="doc.pos_sesion_id.name"/>
+                    </div>
+                    <div>
+                        <strong>Caja:</strong>
+                        <t t-esc="doc.pos_sesion_id.config_id.name"/>
+                    </div>
+                </div>
+
+                <hr style="border: 1px dashed #000; margin: 5px 0;"/>
+
+                <!-- Facturas -->
+                <div style="margin-bottom: 5px;">
+                    <div>
+                        <strong>Facturas (Consumidor Final):</strong>
+                        <t t-esc="doc.fact_total_num_desde"/>
+ -                        <t t-esc="doc.fact_total_num_hasta"/>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Gravadas:</span>
+                        <span>$                            <t t-esc="doc.fact_vent_grav" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Exentas:</span>
+                        <span>$                            <t t-esc="doc.fact_vent_exen" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>No Sujetos:</span>
+                        <span>$                            <t t-esc="doc.fact_vent_nosj" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>No Gravadas:</span>
+                        <span>$                            <t t-esc="doc.fac_nogravado" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                        <span>Total Facturas:</span>
+                        <span>$                            <t t-esc="doc.fact_total" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Créditos Fiscales -->
+                <div style="margin-bottom: 5px;">
+                    <div>
+                        <strong>Creditos Fiscales (CCF):</strong>
+                        <t t-esc="doc.ccf_total_num_desde"/>
+ -                        <t t-esc="doc.ccf_total_num_hasta"/>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Gravadas:</span>
+                        <span>$                            <t t-esc="doc.ccf_vent_grav" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Exentas:</span>
+                        <span>$                            <t t-esc="doc.ccf_vent_exen" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>No Sujetos:</span>
+                        <span>$                            <t t-esc="doc.ccf_vent_nosj" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                        <span>Total CCF:</span>
+                        <span>$                            <t t-esc="doc.ccf_total" t-options='{"widget": "float", "precision": 2}'/>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Totales Generales -->
+                <hr style="border: 1px dashed #000; margin: 5px 0;"/>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Total Efectivo:</span>
+                    <span>$                        <t t-esc="doc.total_efectivo" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Total Tarjeta:</span>
+                    <span>$                        <t t-esc="doc.total_tarjeta" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Total Contado:</span>
+                    <span>$                        <t t-esc="doc.total_contado" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Alimentación Empleados:</span>
+                    <span>$                        <t t-esc="doc.total_empleado" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <!-- <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Consumo de Junta:</span>
+                    <span>$                        <t t-esc="doc.total_consumo_junta" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Archivo de Escrutinio:</span>
+                    <span>$                        <t t-esc="doc.total_consumo_escrutinio" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
+                    <span>Consumo de Comités:</span>
+                    <span>$                        <t t-esc="doc.total_consumo_comites" t-options='{"widget": "float", "precision": 2}'/>
+                    </span>
+                </div> -->
+
+                <hr style="border: 1px dashed #000; margin: 5px 0;"/>
+               
+            </div>
+        </t>
+    </t>
+</template>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="sv_point_of_sale.Navbar"
+       t-inherit="point_of_sale.Navbar"
+       t-inherit-mode="extension">
+
+        <xpath expr="//DropdownItem[contains(text(), 'Backend')]" position="replace">
+            <DropdownItem onSelected="() => pos.closePos()">
+                Backend
+            </DropdownItem>
+        </xpath>
+
+        <xpath expr="//DropdownItem[contains(text(), 'Close Register')]" position="replace">
+            <DropdownItem onSelected="() => this.pos.closeSession()">
+                Close Register
+            </DropdownItem>
+        </xpath>
+
+    </t>
+
+</templates>

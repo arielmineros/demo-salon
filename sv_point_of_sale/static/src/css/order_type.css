@@ -1,0 +1,33 @@
+/* Selector de tipo de pedido */
+.sv-order-type {
+    display: flex;
+    gap: 6px;
+    padding: 6px 0 2px;
+}
+
+.sv-order-type-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sv-order-type-btn:disabled {
+    opacity: 0.6;
+}
+
+.sv-order-type-btn--active {
+    border-color: #1c2b38;
+    background: #1c2b38;
+    color: #fff;
+}

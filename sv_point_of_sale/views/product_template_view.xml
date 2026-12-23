@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Restricción de producto": sección propia en la Información general (después de Notas
+         internas), no en la pestaña de Punto de venta: aplica a cualquier producto, esté o no en el POS.
+         Solo la ve el grupo "Ve productos restringidos". -->
+    <record id="product_template_form_view_sv_restringido" model="ir.ui.view">
+        <field name="name">product.template.form.sv.restringido</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='internal_notes']" position="after">
+                <group name="sv_restriccion" string="Restricción de producto"
+                       groups="sv_point_of_sale.group_ver_productos_restringidos">
+                    <field name="sv_restringido"/>
+                    <div colspan="2" class="text-muted">
+                        Un producto restringido solo lo ven los usuarios del grupo
+                        "Ve productos restringidos" (por ejemplo, arrendamientos).
+                        Para los demás usuarios no aparece en ningún lado: ventas, compras,
+                        inventario, facturas ni punto de venta.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_pos_step_picker" model="ir.ui.view">
+        <field name="name">product.template.form.pos.step.picker</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="point_of_sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="to_weight" position="after">
+                <field name="pos_step_picker"/>
+                <field name="sv_extra_catalog_ids" colspan="2" widget="many2many_tags"
+                       string="Extras disponibles"
+                       options="{'no_create': True, 'no_quick_create': True}"/>
+                <field name="sv_extras_any_ingredient"/>
+                <field name="sv_recipe_ingredient_ids" invisible="1"/>
+                <field name="sv_extra_ids" colspan="2" string="Extras con precio propio"
+                       domain="[('catalog_id', '=', False)]"
+                       context="{'default_product_tmpl_id': id}">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle"/>
+                        <field name="ingredient_id"
+                               domain="[('id', 'in', parent.sv_recipe_ingredient_ids)]"
+                               options="{'no_create': True}"/>
+                        <field name="name"/>
+                        <field name="price"/>
+                        <field name="qty" optional="show"/>
+                    </list>
+                </field>
+            </field>
+        </field>
+    </record>
+</odoo>

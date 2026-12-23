@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="svfe_icoterms_01" model="sv_fe.incoterms">
+            <field name="name">EXW-En fabrica</field>
+            <field name="codigo">01</field>
+        </record>
+        <record id="svfe_icoterms_02" model="sv_fe.incoterms">
+            <field name="name">FCA-Libre transportista</field>
+            <field name="codigo">02</field>
+        </record>
+        <record id="svfe_icoterms_03" model="sv_fe.incoterms">
+            <field name="name">CPT-Transporte pagado hasta</field>
+            <field name="codigo">03</field>
+        </record>
+        <record id="svfe_icoterms_04" model="sv_fe.incoterms">
+            <field name="name">CIP-Transporte y seguro pagado hasta</field>
+            <field name="codigo">04</field>
+        </record>
+        <record id="svfe_icoterms_05" model="sv_fe.incoterms">
+            <field name="name">DAP-Entrega en el lugar</field>
+            <field name="codigo">05</field>
+        </record>
+        <record id="svfe_icoterms_06" model="sv_fe.incoterms">
+            <field name="name">DPU-Entregado en el lugar descargado</field>
+            <field name="codigo">06</field>
+        </record>
+        <record id="svfe_icoterms_07" model="sv_fe.incoterms">
+            <field name="name">DDP-Entrega con impuestos pagados</field>
+            <field name="codigo">07</field>
+        </record>
+        <record id="svfe_icoterms_08" model="sv_fe.incoterms">
+            <field name="name">FAS-Libre al costado del buque</field>
+            <field name="codigo">08</field>
+        </record>
+        <record id="svfe_icoterms_09" model="sv_fe.incoterms">
+            <field name="name">FOB-Libre a bordo</field>
+            <field name="codigo">09</field>
+        </record>
+        <record id="svfe_icoterms_10" model="sv_fe.incoterms">
+            <field name="name">CFR-Costo y flete</field>
+            <field name="codigo">10</field>
+        </record>
+        <record id="svfe_icoterms_11" model="sv_fe.incoterms">
+            <field name="name">CIF- Costo seguro y flete</field>
+            <field name="codigo">11</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Retención IVA 1 %: aplicar el impuesto solo desde un monto mínimo sin IVA -->
+    <record id="sv_accounting_tax_form_monto_minimo" model="ir.ui.view">
+        <field name="name">sv_accounting.account.tax.form.monto_minimo</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tax_scope']" position="after">
+                <field name="sv_monto_minimo_activo"/>
+                <field name="sv_monto_minimo" invisible="not sv_monto_minimo_activo"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

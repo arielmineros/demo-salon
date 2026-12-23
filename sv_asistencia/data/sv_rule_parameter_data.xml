@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_parameter_late_grace_minutes" model="sv.rule.parameter">
+        <field name="name">Biggest: minutos de gracia por llegadas tarde (quincena)</field>
+        <field name="code">sv_late_grace_minutes</field>
+        <field name="description" type="html"><p>Llegadas tarde sin justificar que se perdonan en la quincena: si el total
+no pasa de este número no se descuenta nada; si lo pasa se descuentan <strong>todos</strong> los minutos
+(incluidos los de gracia). En planilla mensual se usa el doble. Formato: <strong>minutos</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_late_grace_minutes_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_late_grace_minutes"/>
+        <field name="parameter_value">20</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_overtime_min_minutes" model="sv.rule.parameter">
+        <field name="name">Biggest: mínimo de minutos fuera del turno para proponer horas extra</field>
+        <field name="code">sv_overtime_min_minutes</field>
+        <field name="description" type="html"><p>Si en un día el tiempo marcado fuera del turno (sin el almuerzo) no llega a
+este número, no se proponen horas extra (p. ej. llegar 10 minutos antes). Formato: <strong>minutos</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_overtime_min_minutes_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_overtime_min_minutes"/>
+        <field name="parameter_value">30</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_night_hours" model="sv.rule.parameter">
+        <field name="name">Biggest: franja de horas nocturnas</field>
+        <field name="code">sv_night_hours</field>
+        <field name="description" type="html"><p>Franja nocturna (Código de Trabajo, art. 161) para las horas nocturnas de los
+empleados con "Aplicar horas nocturnas". Formato: <strong>{'start': hora de inicio, 'end': hora de fin}</strong> en horas
+decimales locales (19.0 = 19:00, 6.0 = 06:00); si el fin es menor que el inicio la franja pasa de medianoche.</p></field>
+    </record>
+    <record id="rule_parameter_night_hours_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_night_hours"/>
+        <field name="parameter_value">{'start': 19.0, 'end': 6.0}</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_attendance_cutoff_days" model="sv.rule.parameter">
+        <field name="name">Biggest: días de corte de asistencia antes del fin de la quincena</field>
+        <field name="code">sv_attendance_cutoff_days</field>
+        <field name="description" type="html"><p>Fecha de corte propuesta para cada cierre: este número de días antes del fin
+de la quincena, para que RR. HH. revise y apruebe antes del pago. En cada cierre se puede mover según el día de pago de
+esa quincena; lo que pase después del corte entra en el cierre siguiente. Formato: <strong>días</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_attendance_cutoff_days_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_attendance_cutoff_days"/>
+        <field name="parameter_value">3</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_parameter_attendance_pay_offset" model="sv.rule.parameter">
+        <field name="name">Biggest: planilla en que se aplica el cierre de asistencia</field>
+        <field name="code">sv_attendance_pay_offset</field>
+        <field name="description" type="html"><p>En qué planilla se descuentan las llegadas tarde y faltas y se pagan las horas
+extra de un cierre: <strong>0</strong> (por defecto) = en la misma quincena de su fecha de corte; <strong>1</strong> = en
+la quincena siguiente. Formato: <strong>número de quincenas</strong>.</p></field>
+    </record>
+    <record id="rule_parameter_attendance_pay_offset_2000" model="sv.rule.parameter.value">
+        <field name="rule_parameter_id" ref="rule_parameter_attendance_pay_offset"/>
+        <field name="parameter_value">0</field>
+        <field name="date_from" eval="datetime(2000, 1, 1).date()"/>
+    </record>
+</odoo>

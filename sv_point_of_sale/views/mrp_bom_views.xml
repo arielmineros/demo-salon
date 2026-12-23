@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Columna "Usar en" en los componentes de la lista de materiales: qué se descuenta
+         solo para llevar (domo, cubiertos...) o solo para comer aquí al vender en el POS. -->
+    <record id="sv_mrp_bom_form_uso_pedido" model="ir.ui.view">
+        <field name="name">mrp.bom.form.sv.uso.pedido</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_uom_id']" position="after">
+                <field name="sv_uso_pedido" column_invisible="parent.type != 'phantom'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

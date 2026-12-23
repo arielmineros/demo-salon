@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Planilla del período con el formato de Biggest. El formato (quincenal, mensual, Planilla 25,
+         aguinaldo) llega en la variable 'layout'. -->
+    <template id="report_planilla">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="data" t-value="o._sv_planilla_data(layout)"/>
+                    <t t-set="columns" t-value="data['columns']"/>
+                    <div class="page sv-planilla">
+                        <style>
+                            .sv-planilla { font-family: Helvetica, Arial, sans-serif; color: #000; }
+                            .sv-planilla .sv-head { text-align: center; font-weight: bold; margin-bottom: 6px; }
+                            .sv-planilla .sv-h1 { font-size: 15px; line-height: 1.25; }
+                            .sv-planilla .sv-h2 { font-size: 11px; }
+                            .sv-planilla table.sv-grid { width: 100%; border-collapse: collapse; font-size: 6.5px; }
+                            .sv-planilla .sv-grid th, .sv-planilla .sv-grid td { border: 0.6px solid #000;
+                                padding: 3px 2px; vertical-align: middle; }
+                            .sv-planilla .sv-grid th { font-size: 4.6px; font-weight: normal; text-align: center;
+                                text-transform: uppercase; line-height: 1.2; }
+                            .sv-planilla .sv-num { text-align: right; white-space: nowrap; }
+                            .sv-planilla .sv-center { text-align: center; }
+                            .sv-planilla .sv-dept td { font-size: 10px; text-align: center; padding: 5px 2px; }
+                            .sv-planilla .sv-sub-label { font-size: 9.5px; text-align: center; }
+                            .sv-planilla .sv-totals td { background-color: #eeeeee; }
+                            .sv-planilla .sv-totals-label { font-size: 4.6px; text-align: center; }
+                            .sv-planilla .sv-notes { font-size: 8px; margin-top: 4px; }
+                            .sv-planilla .sv-sign-area { position: relative; margin-top: 55px; page-break-inside: avoid; }
+                            .sv-planilla .sv-watermark { position: absolute; left: 0; right: 0; top: 0;
+                                text-align: center; font-size: 62px; font-weight: bold; letter-spacing: 6px;
+                                color: #000; opacity: 0.18; }
+                            .sv-planilla table.sv-sign { width: 100%; position: relative; font-size: 10px;
+                                border-collapse: separate; border-spacing: 0; } /* 'collapse' dibuja bordes en wkhtmltopdf */
+                            .sv-planilla .sv-sign td { width: 33%; text-align: center; vertical-align: top;
+                                padding: 0 30px; border: 0; }
+                            .sv-planilla .sv-sign-line { border-top: 1px solid #000; font-size: 12px; padding-top: 2px; }
+                            .sv-planilla .sv-sign-job { font-size: 8px; margin-top: 8px; }
+                        </style>
+
+                        <div class="sv-head">
+                            <div class="sv-h1" t-esc="o.company_id.name.upper()"/>
+                            <div class="sv-h1" t-esc="data['heading']"/>
+                            <div class="sv-h2" t-esc="data['period']"/>
+                        </div>
+
+                        <table class="sv-grid">
+                            <thead>
+                                <tr>
+                                    <th style="width: 1.8%;">#</th>
+                                    <th style="width: 4%;">Cod.</th>
+                                    <th style="width: 14%;">NOMBRES</th>
+                                    <th t-foreach="columns" t-as="column" t-esc="column[1]"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="data['departments']" t-as="department">
+                                    <tr class="sv-dept">
+                                        <td/><td/>
+                                        <td t-att-colspan="len(columns) + 1" t-esc="department['name'].upper()"/>
+                                    </tr>
+                                    <tr t-foreach="department['rows']" t-as="row">
+                                        <td class="sv-center" t-esc="row['index']"/>
+                                        <td class="sv-center" t-esc="row['values']['code']"/>
+                                        <td class="sv-center" t-esc="row['employee'].name"/>
+                                        <td t-foreach="columns" t-as="column"
+                                            t-att-class="'' if column[2] == 'text' else 'sv-num'"
+                                            t-esc="o._sv_planilla_cell(row['values'][column[0]], column[2])"/>
+                                    </tr>
+                                    <tr>
+                                        <td/><td/>
+                                        <td class="sv-sub-label">Sub Total</td>
+                                        <td t-foreach="columns" t-as="column" class="sv-num"
+                                            t-esc="o._sv_planilla_cell(department['totals'].get(column[0], 0.0), column[2], total=True)"/>
+                                    </tr>
+                                </t>
+                                <tr class="sv-totals">
+                                    <td/><td/>
+                                    <td class="sv-totals-label">TOTALES GENERALES</td>
+                                    <td t-foreach="columns" t-as="column" class="sv-num"
+                                        t-esc="o._sv_planilla_cell(data['totals'].get(column[0], 0.0), column[2], total=True)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="sv-notes">Notas:</div>
+                        <div class="sv-sign-area">
+                            <div t-if="data['applied']" class="sv-watermark">PLANILLA APLICADA</div>
+                            <table class="sv-sign">
+                                <tr>
+                                    <td t-foreach="data['signatures']" t-as="signature">
+                                        <div class="sv-sign-line" t-esc="signature[0]"/>
+                                        <div style="margin-top: 6px; min-height: 13px;" t-esc="signature[1] or ''"/>
+                                        <div class="sv-sign-job" t-esc="(signature[2] or '').upper()"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_planilla_semi_monthly">
+        <t t-set="layout" t-value="'semi-monthly'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+    <template id="report_planilla_monthly">
+        <t t-set="layout" t-value="'monthly'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+    <template id="report_planilla_quincena25">
+        <t t-set="layout" t-value="'quincena25'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+
+    <record id="action_report_planilla_semi_monthly" model="ir.actions.report">
+        <field name="name">Planilla quincenal</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_semi_monthly</field>
+        <field name="report_file">sv_rrhh.report_planilla_semi_monthly</field>
+        <field name="print_report_name">'Planilla quincenal - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_planilla_monthly" model="ir.actions.report">
+        <field name="name">Planilla mensual</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_monthly</field>
+        <field name="report_file">sv_rrhh.report_planilla_monthly</field>
+        <field name="print_report_name">'Planilla mensual - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_planilla_quincena25" model="ir.actions.report">
+        <field name="name">Planilla 25</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_quincena25</field>
+        <field name="report_file">sv_rrhh.report_planilla_quincena25</field>
+        <field name="print_report_name">'Planilla 25 - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_aguinaldo">
+        <t t-set="layout" t-value="'aguinaldo'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+    <record id="action_report_planilla_aguinaldo" model="ir.actions.report">
+        <field name="name">Planilla de aguinaldo</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_aguinaldo</field>
+        <field name="report_file">sv_rrhh.report_planilla_aguinaldo</field>
+        <field name="print_report_name">'Planilla de aguinaldo - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_vacation">
+        <t t-set="layout" t-value="'vacation'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+    <record id="action_report_planilla_vacation" model="ir.actions.report">
+        <field name="name">Planilla de vacaciones</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_vacation</field>
+        <field name="report_file">sv_rrhh.report_planilla_vacation</field>
+        <field name="print_report_name">'Planilla de vacaciones - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_sick_leave">
+        <t t-set="layout" t-value="'sick_leave'"/>
+        <t t-call="sv_rrhh.report_planilla"/>
+    </template>
+    <record id="action_report_planilla_sick_leave" model="ir.actions.report">
+        <field name="name">Planilla de incapacidades</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_sick_leave</field>
+        <field name="report_file">sv_rrhh.report_planilla_sick_leave</field>
+        <field name="print_report_name">'Planilla de incapacidades - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_export_planilla_xlsx" model="ir.actions.server">
+        <field name="name">Planilla (Excel)</field>
+        <field name="model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_model_id" ref="om_hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('om_hr_payroll.group_hr_payroll_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sv_export_planilla_xlsx()</field>
+    </record>
+</odoo>

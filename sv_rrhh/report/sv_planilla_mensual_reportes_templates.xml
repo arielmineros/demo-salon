@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reportes de la Planilla Mensual (Renta, Mensual, Patronal y Planilla Única): una plantilla genérica
+         que recibe la estructura 'data' de sv.planilla.mensual._sv_reporte_<x>() -->
+    <template id="report_planilla_mensual_generic">
+        <t t-set="columns" t-value="data['columns']"/>
+        <div t-attf-class="page sv-pm #{data['css_class']}">
+            <style>
+                .sv-pm { font-family: Helvetica, Arial, sans-serif; color: #000; }
+                .sv-pm .sv-head { text-align: center; font-weight: bold; margin-bottom: 6px; font-size: 10px; }
+                .sv-pm table.sv-grid { width: 100%; border-collapse: collapse; font-size: 7px; }
+                .sv-pm .sv-grid th, .sv-pm .sv-grid td { border: 0.6px solid #000; padding: 2px 2px;
+                    vertical-align: middle; }
+                .sv-pm .sv-grid th { font-size: 6.5px; text-align: center; line-height: 1.2; }
+                .sv-pm .sv-num { text-align: right; white-space: nowrap; }
+                .sv-pm .sv-center { text-align: center; }
+                .sv-pm .sv-group td { font-size: 9px; font-weight: bold; text-align: center; padding: 4px 2px; }
+                .sv-pm .sv-sub-label { text-align: center; font-weight: bold; }
+                .sv-pm .sv-totals td { background-color: #eeeeee; font-weight: bold; }
+                .sv-pm .sv-note { font-size: 7px; margin-top: 6px; }
+                .sv-pm .sv-sign-area { margin-top: 55px; page-break-inside: avoid; }
+                .sv-pm table.sv-sign { width: 100%; font-size: 9px; border-collapse: separate; border-spacing: 0; }
+                .sv-pm .sv-sign td { text-align: center; vertical-align: top; padding: 0 20px; border: 0; }
+                .sv-pm .sv-sign-line { border-top: 1px solid #000; padding-top: 2px; }
+                .sv-pm .sv-sign-job { font-size: 8px; margin-top: 6px; }
+                .sv-pm-patronal table.sv-grid { font-size: 6px; }
+                .sv-pm-patronal .sv-grid th { font-size: 5.5px; }
+                .sv-pm-unica table.sv-grid { font-size: 7px; }
+                .sv-pm-unica .sv-grid th, .sv-pm-unica .sv-grid td { border: 0; padding: 1px 3px; text-align: left; }
+                .sv-pm-unica .sv-grid th { font-size: 7px; font-weight: normal; }
+            </style>
+            <div t-if="data['titles']" class="sv-head">
+                <div t-foreach="data['titles']" t-as="title" t-esc="title"/>
+            </div>
+            <table class="sv-grid">
+                <thead>
+                    <tr t-if="data['super_headers']">
+                        <th t-foreach="data['super_headers']" t-as="super_header"
+                            t-att-colspan="super_header[1]" t-esc="super_header[0]"/>
+                    </tr>
+                    <tr>
+                        <th t-foreach="columns" t-as="column" t-esc="column[1]"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="data['groups']" t-as="group">
+                        <tr t-if="group['name']" class="sv-group">
+                            <td t-foreach="range(data['label_idx'])" t-as="i"/>
+                            <td t-att-colspan="len(columns) - data['label_idx']" t-esc="group['name'].upper()"/>
+                        </tr>
+                        <tr t-foreach="group['rows']" t-as="row">
+                            <td t-foreach="columns" t-as="column"
+                                t-att-class="{'text': '', 'plain2': '', 'center': 'sv-center'}.get(column[2], 'sv-num')"
+                                t-esc="o._sv_pm_cell(row.get(column[0]), column[2])"/>
+                        </tr>
+                        <tr t-if="group.get('totals') is not None">
+                            <t t-foreach="columns" t-as="column">
+                                <td t-if="column_index == data['label_idx']" class="sv-sub-label">Sub Total</td>
+                                <td t-else="" class="sv-num"
+                                    t-esc="o._sv_pm_cell(group['totals'].get(column[0]), column[2], total=True)"/>
+                            </t>
+                        </tr>
+                    </t>
+                    <tr t-if="data['totals'] is not None" class="sv-totals">
+                        <t t-foreach="columns" t-as="column">
+                            <td t-if="column_index == data['label_idx']" class="sv-sub-label"
+                                t-esc="data['totals_label']"/>
+                            <td t-else="" class="sv-num"
+                                t-esc="o._sv_pm_cell(data['totals'].get(column[0]), column[2], total=True)"/>
+                        </t>
+                    </tr>
+                </tbody>
+            </table>
+            <div t-if="data['note']" class="sv-note" t-esc="data['note']"/>
+            <div t-if="data['signatures']" class="sv-sign-area">
+                <table class="sv-sign">
+                    <tr>
+                        <td t-foreach="data['signatures']" t-as="signature"
+                            t-attf-style="width: #{100 // len(data['signatures'])}%;">
+                            <div class="sv-sign-line" t-esc="signature[0]"/>
+                            <div style="margin-top: 6px; min-height: 13px;" t-esc="signature[1] or ''"/>
+                            <div class="sv-sign-job" t-esc="(signature[2] or '').upper()"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_planilla_mensual_renta">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="data" t-value="o._sv_reporte_renta()"/>
+                    <t t-call="sv_rrhh.report_planilla_mensual_generic"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_planilla_mensual_renta" model="ir.actions.report">
+        <field name="name">Reporte de Renta</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_mensual_renta</field>
+        <field name="report_file">sv_rrhh.report_planilla_mensual_renta</field>
+        <field name="print_report_name">'Reporte de Renta - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_planilla_mensual_vertical"/>
+        <field name="binding_model_id" ref="model_sv_planilla_mensual"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_mensual_mensual">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="data" t-value="o._sv_reporte_mensual()"/>
+                    <t t-call="sv_rrhh.report_planilla_mensual_generic"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_planilla_mensual_mensual" model="ir.actions.report">
+        <field name="name">Planilla Mensual</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_mensual_mensual</field>
+        <field name="report_file">sv_rrhh.report_planilla_mensual_mensual</field>
+        <field name="print_report_name">'Planilla Mensual - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_planilla_mensual_vertical"/>
+        <field name="binding_model_id" ref="model_sv_planilla_mensual"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_mensual_patronal">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="data" t-value="o._sv_reporte_patronal()"/>
+                    <t t-call="sv_rrhh.report_planilla_mensual_generic"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_planilla_mensual_patronal" model="ir.actions.report">
+        <field name="name">Planilla Patronal</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_mensual_patronal</field>
+        <field name="report_file">sv_rrhh.report_planilla_mensual_patronal</field>
+        <field name="print_report_name">'Planilla Patronal - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_planilla"/>
+        <field name="binding_model_id" ref="model_sv_planilla_mensual"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_planilla_mensual_unica">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <t t-set="data" t-value="o._sv_reporte_unica()"/>
+                    <t t-call="sv_rrhh.report_planilla_mensual_generic"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_planilla_mensual_unica" model="ir.actions.report">
+        <field name="name">Planilla Única</field>
+        <field name="model">sv.planilla.mensual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_rrhh.report_planilla_mensual_unica</field>
+        <field name="report_file">sv_rrhh.report_planilla_mensual_unica</field>
+        <field name="print_report_name">'Planilla Única - %s' % object.name</field>
+        <field name="paperformat_id" ref="paperformat_planilla_unica"/>
+        <field name="binding_model_id" ref="model_sv_planilla_mensual"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

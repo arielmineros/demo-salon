@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="svfe_medida_1" model="sv_fe.unidad">
+            <field name="name">metro</field>
+            <field name="codigo">1</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_2" model="sv_fe.unidad">
+            <field name="name">yarda</field>
+            <field name="codigo">2</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_3" model="sv_fe.unidad">
+            <field name="name">Vara</field>
+            <field name="codigo">3</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_4" model="sv_fe.unidad">
+            <field name="name">Pie</field>
+            <field name="codigo">4</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_5" model="sv_fe.unidad">
+            <field name="name">Pulgada</field>
+            <field name="codigo">5</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_6" model="sv_fe.unidad">
+            <field name="name">milímetro</field>
+            <field name="codigo">6</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_8" model="sv_fe.unidad">
+            <field name="name">Milla cuadrada</field>
+            <field name="codigo">8</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_9" model="sv_fe.unidad">
+            <field name="name">kilómetro cuadrado</field>
+            <field name="codigo">9</field>
+        </record>
+        <record id="svfe_medida_10" model="sv_fe.unidad">
+            <field name="name">Hectárea</field>
+            <field name="codigo">10</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_11" model="sv_fe.unidad">
+            <field name="name">Manzana</field>
+            <field name="codigo">11</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_12" model="sv_fe.unidad">
+            <field name="name">Acre</field>
+            <field name="codigo">12</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_13" model="sv_fe.unidad">
+            <field name="name">metro cuadrado</field>
+            <field name="codigo">13</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_14" model="sv_fe.unidad">
+            <field name="name">Yarda cuadrada</field>
+            <field name="codigo">14</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_15" model="sv_fe.unidad">
+            <field name="name">Vara cuadrada</field>
+            <field name="codigo">15</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_16" model="sv_fe.unidad">
+            <field name="name">Pie cuadrado</field>
+            <field name="codigo">16</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_17" model="sv_fe.unidad">
+            <field name="name">Pulgada cuadrada</field>
+            <field name="codigo">17</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_18" model="sv_fe.unidad">
+            <field name="name">metro cúbico</field>
+            <field name="codigo">18</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_19" model="sv_fe.unidad">
+            <field name="name">Yarda cúbica</field>
+            <field name="codigo">19</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_20" model="sv_fe.unidad">
+            <field name="name">Barril</field>
+            <field name="codigo">20</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_21" model="sv_fe.unidad">
+            <field name="name">Pie cúbico</field>
+            <field name="codigo">21</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_22" model="sv_fe.unidad">
+            <field name="name">Galón</field>
+            <field name="codigo">22</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_23" model="sv_fe.unidad">
+            <field name="name">Litro</field>
+            <field name="codigo">23</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_24" model="sv_fe.unidad">
+            <field name="name">Botella</field>
+            <field name="codigo">24</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_25" model="sv_fe.unidad">
+            <field name="name">Pulgada cúbica</field>
+            <field name="codigo">25</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_26" model="sv_fe.unidad">
+            <field name="name">Mililitro</field>
+            <field name="codigo">26</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_27" model="sv_fe.unidad">
+            <field name="name">Onza fluida</field>
+            <field name="codigo">27</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_29" model="sv_fe.unidad">
+            <field name="name">Tonelada métrica</field>
+            <field name="codigo">29</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_30" model="sv_fe.unidad">
+            <field name="name">Tonelada</field>
+            <field name="codigo">30</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_31" model="sv_fe.unidad">
+            <field name="name">Quintal métrico</field>
+            <field name="codigo">31</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_32" model="sv_fe.unidad">
+            <field name="name">Quintal</field>
+            <field name="codigo">32</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_33" model="sv_fe.unidad">
+            <field name="name">Arroba</field>
+            <field name="codigo">33</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_34" model="sv_fe.unidad">
+            <field name="name">Kilogramo</field>
+            <field name="codigo">34</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_35" model="sv_fe.unidad">
+            <field name="name">Libra troy</field>
+            <field name="codigo">35</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_36" model="sv_fe.unidad">
+            <field name="name">Libra</field>
+            <field name="codigo">36</field>
+            <field name="active">False</field>
+        </record>
+        <record id="svfe_medida_37" model="sv_fe.unidad">
+            <field name="name">Onza troy</field>
+            <field name="codigo">37</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_38" model="sv_fe.unidad">
+            <field name="name">Onza</field>
+            <field name="codigo">38</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_39" model="sv_fe.unidad">
+            <field name="name">Gramo</field>
+            <field name="codigo">39</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_40" model="sv_fe.unidad">
+            <field name="name">Miligramo</field>
+            <field name="codigo">40</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_42" model="sv_fe.unidad">
+            <field name="name">Megawatt</field>
+            <field name="codigo">42</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_43" model="sv_fe.unidad">
+            <field name="name">Kilowatt</field>
+            <field name="codigo">43</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_44" model="sv_fe.unidad">
+            <field name="name">Watt</field>
+            <field name="codigo">44</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_45" model="sv_fe.unidad">
+            <field name="name">Megavoltio-amperio</field>
+            <field name="codigo">45</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_46" model="sv_fe.unidad">
+            <field name="name">Kilovoltio-amperio</field>
+            <field name="codigo">46</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_47" model="sv_fe.unidad">
+            <field name="name">Voltio-amperio</field>
+            <field name="codigo">47</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_49" model="sv_fe.unidad">
+            <field name="name">Gigawatt-hora</field>
+            <field name="codigo">49</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_50" model="sv_fe.unidad">
+            <field name="name">Megawatt-hora</field>
+            <field name="codigo">50</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_51" model="sv_fe.unidad">
+            <field name="name">Kilowatt-hora</field>
+            <field name="codigo">51</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_52" model="sv_fe.unidad">
+            <field name="name">Watt-hora</field>
+            <field name="codigo">52</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_53" model="sv_fe.unidad">
+            <field name="name">Kilovoltio</field>
+            <field name="codigo">53</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_54" model="sv_fe.unidad">
+            <field name="name">Voltio</field>
+            <field name="codigo">54</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_55" model="sv_fe.unidad">
+            <field name="name">Millar</field>
+            <field name="codigo">55</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_56" model="sv_fe.unidad">
+            <field name="name">Medio millar</field>
+            <field name="codigo">56</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_57" model="sv_fe.unidad">
+            <field name="name">Ciento</field>
+            <field name="codigo">57</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_58" model="sv_fe.unidad">
+            <field name="name">Docena</field>
+            <field name="codigo">58</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_59" model="sv_fe.unidad">
+            <field name="name">Unidad</field>
+            <field name="codigo">59</field>
+            <field name="active">True</field>
+        </record>
+        <record id="svfe_medida_99" model="sv_fe.unidad">
+            <field name="name">Otra</field>
+            <field name="codigo">99</field>
+            <field name="active">True</field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =====================================================================
+         Llegadas tarde
+         ===================================================================== -->
+    <record id="sv_late_arrival_view_list" model="ir.ui.view">
+        <field name="name">sv.late.arrival.list</field>
+        <field name="model">sv.late.arrival</field>
+        <field name="arch" type="xml">
+            <list create="False" delete="False" decoration-muted="state == 'justified'">
+                <header>
+                    <button name="action_justify" type="object" string="Justificar" class="btn-primary"
+                            groups="hr_holidays.group_hr_holidays_user"/>
+                    <button name="action_unjustify" type="object" string="Quitar justificación"
+                            groups="hr_holidays.group_hr_holidays_user"
+                            confirm="Se rechazarán los permisos en Ausencias de lo elegido y las llegadas tarde volverán a contar. ¿Continuar?"/>
+                    <button name="action_print_personnel_action" type="object" string="Imprimir acción de personal"
+                            icon="fa-print"/>
+                </header>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="date"/>
+                <field name="resource_calendar_id" optional="hide"/>
+                <field name="scheduled_start" string="Entrada" widget="datetime" options="{'show_date': False}"/>
+                <field name="check_in" widget="datetime" options="{'show_date': False}"/>
+                <field name="late_hours" widget="float_time" sum="Total"/>
+                                    <field name="minutes" optional="hide" sum="Total"/>
+                <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                       decoration-success="state == 'justified'"/>
+                <field name="leave_type_id" optional="show"/>
+                <field name="justification" optional="show"/>
+                <field name="close_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_late_arrival_view_form" model="ir.ui.view">
+        <field name="name">sv.late.arrival.form</field>
+        <field name="model">sv.late.arrival</field>
+        <field name="arch" type="xml">
+            <form create="False" delete="False">
+                <field name="locked" invisible="1"/>
+                <header>
+                    <button name="action_justify" type="object" string="Justificar" class="btn-primary"
+                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                    <button name="action_unjustify" type="object" string="Quitar justificación"
+                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                            confirm="Se rechazará el permiso en Ausencias y la llegada tarde volverá a contar. ¿Continuar?"/>
+                    <button name="action_print_personnel_action" type="object" string="Imprimir acción de personal"
+                            icon="fa-print"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_leave" type="object" class="oe_stat_button" icon="fa-plane"
+                                invisible="not leave_id" string="Permiso"/>
+                    </div>
+                    <widget name="web_ribbon" title="Justificada" bg_color="text-bg-success" invisible="state != 'justified'"/>
+                    <widget name="web_ribbon" title="Cerrado" bg_color="text-bg-secondary" invisible="not locked or state == 'justified'"/>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" widget="many2one_avatar_employee" readonly="1"/></h1>
+                        <h3 class="text-danger" invisible="state != 'pending'"><field name="late_hours" widget="float_time" class="oe_inline"/> h tarde</h3>
+                        <h3 class="text-muted" invisible="state == 'pending'"><field name="late_hours" widget="float_time" class="oe_inline"/> h tarde</h3>
+                    </div>
+                    <group>
+                        <group string="Día">
+                            <field name="date"/>
+                            <field name="quincena"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="scheduled_start"/>
+                            <field name="check_in"/>
+                        </group>
+                        <group string="Empleado">
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="close_id"/>
+                        </group>
+                    </group>
+                    <group string="Justificación" invisible="state != 'justified'">
+                        <group>
+                            <field name="leave_id"/>
+                            <field name="leave_type_id"/>
+                        </group>
+                        <group>
+                            <field name="justification"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_late_arrival_view_pivot" model="ir.ui.view">
+        <field name="name">sv.late.arrival.pivot</field>
+        <field name="model">sv.late.arrival</field>
+        <field name="arch" type="xml">
+            <pivot string="Llegadas tarde">
+                <field name="employee_id" type="row"/>
+                <field name="quincena" type="col"/>
+                <field name="minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sv_late_arrival_view_search" model="ir.ui.view">
+        <field name="name">sv.late.arrival.search</field>
+        <field name="model">sv.late.arrival</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="quincena"/>
+                <field name="close_id"/>
+                <filter name="pending" string="Sin justificar" domain="[('state', '=', 'pending')]"/>
+                <filter name="justified" string="Justificadas" domain="[('state', '=', 'justified')]"/>
+                <separator/>
+                <filter name="date" string="Fecha" date="date"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_quincena" string="Quincena" context="{'group_by': 'quincena'}"/>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_late_arrival_action" model="ir.actions.act_window">
+        <field name="name">Llegadas tarde</field>
+        <field name="res_model">sv.late.arrival</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('minutes', '>', 0)]</field>
+        <field name="context">{'search_default_group_quincena': 1, 'search_default_group_employee': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Todavía no hay llegadas tarde</p>
+            <p>Se calculan solas con las marcaciones y el turno de cada día. Selecciona las que quieras
+                justificar y pulsa <strong>Justificar</strong>: se registra el permiso en Ausencias.</p>
+        </field>
+    </record>
+
+    <!-- =====================================================================
+         Faltas
+         ===================================================================== -->
+    <record id="sv_absence_view_list" model="ir.ui.view">
+        <field name="name">sv.absence.list</field>
+        <field name="model">sv.absence</field>
+        <field name="arch" type="xml">
+            <list create="False" delete="False" decoration-muted="state == 'justified'">
+                <header>
+                    <button name="action_justify" type="object" string="Justificar" class="btn-primary"
+                            groups="hr_holidays.group_hr_holidays_user"/>
+                    <button name="action_unjustify" type="object" string="Quitar justificación"
+                            groups="hr_holidays.group_hr_holidays_user"
+                            confirm="Se rechazarán los permisos en Ausencias de lo elegido y las faltas volverán a contar. ¿Continuar?"/>
+                    <button name="action_print_personnel_action" type="object" string="Imprimir acción de personal"
+                            icon="fa-print"/>
+                </header>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="date"/>
+                <field name="resource_calendar_id" optional="show"/>
+                <field name="scheduled_hours" widget="float_time" optional="show"/>
+                <field name="state" widget="badge" decoration-danger="state == 'pending'"
+                       decoration-success="state == 'justified'"/>
+                <field name="leave_type_id" optional="show"/>
+                <field name="justification" optional="show"/>
+                <field name="close_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_absence_view_form" model="ir.ui.view">
+        <field name="name">sv.absence.form</field>
+        <field name="model">sv.absence</field>
+        <field name="arch" type="xml">
+            <form create="False" delete="False">
+                <field name="locked" invisible="1"/>
+                <header>
+                    <button name="action_justify" type="object" string="Justificar" class="btn-primary"
+                            invisible="state != 'pending' or locked" groups="hr_holidays.group_hr_holidays_user"/>
+                    <button name="action_unjustify" type="object" string="Quitar justificación"
+                            invisible="state != 'justified' or locked" groups="hr_holidays.group_hr_holidays_user"
+                            confirm="Se rechazará el permiso en Ausencias y la falta volverá a contar. ¿Continuar?"/>
+                    <button name="action_print_personnel_action" type="object" string="Imprimir acción de personal"
+                            icon="fa-print"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_leave" type="object" class="oe_stat_button" icon="fa-plane"
+                                invisible="not leave_id" string="Permiso"/>
+                    </div>
+                    <widget name="web_ribbon" title="Justificada" bg_color="text-bg-success" invisible="state != 'justified'"/>
+                    <widget name="web_ribbon" title="Cerrado" bg_color="text-bg-secondary" invisible="not locked or state == 'justified'"/>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" widget="many2one_avatar_employee" readonly="1"/></h1>
+                        <h3 class="text-muted">Falta del <field name="date" class="oe_inline" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="Día">
+                            <field name="quincena"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="scheduled_hours" widget="float_time"/>
+                        </group>
+                        <group string="Empleado">
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="close_id"/>
+                        </group>
+                    </group>
+                    <group string="Justificación" invisible="state != 'justified'">
+                        <group>
+                            <field name="leave_id"/>
+                            <field name="leave_type_id"/>
+                        </group>
+                        <group>
+                            <field name="justification"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_absence_view_search" model="ir.ui.view">
+        <field name="name">sv.absence.search</field>
+        <field name="model">sv.absence</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="quincena"/>
+                <field name="close_id"/>
+                <filter name="pending" string="Sin justificar" domain="[('state', '=', 'pending')]"/>
+                <filter name="justified" string="Justificadas" domain="[('state', '=', 'justified')]"/>
+                <separator/>
+                <filter name="date" string="Fecha" date="date"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_quincena" string="Quincena" context="{'group_by': 'quincena'}"/>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_absence_action" model="ir.actions.act_window">
+        <field name="name">Faltas</field>
+        <field name="res_model">sv.absence</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_quincena': 1, 'search_default_group_employee': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Todavía no hay faltas</p>
+            <p>Un día del turno, ya terminado, sin marcación, sin asueto y sin permiso. Cada falta descuenta un
+                día de salario. Para no descontarla, selecciónala y pulsa <strong>Justificar</strong>, o registra el
+                permiso directamente en Ausencias.</p>
+        </field>
+    </record>
+
+    <!-- =====================================================================
+         Horas extra
+         ===================================================================== -->
+    <record id="sv_overtime_view_list" model="ir.ui.view">
+        <field name="name">sv.overtime.list</field>
+        <field name="model">sv.overtime</field>
+        <field name="arch" type="xml">
+            <list create="False" delete="False" decoration-muted="state == 'refused'">
+                <header>
+                    <button name="action_review_approve" type="object" string="Aprobar" class="btn-primary"/>
+                    <button name="action_review_refuse" type="object" string="Rechazar"/>
+                </header>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="date"/>
+                <field name="kind"/>
+                <field name="resource_calendar_id" optional="hide"/>
+                <field name="check_in" widget="datetime" options="{'show_date': False}" optional="show"/>
+                <field name="check_out" widget="datetime" options="{'show_date': False}" optional="show"/>
+                <field name="proposed_day_hours" widget="float_time" sum="Total"/>
+                <field name="proposed_night_hours" widget="float_time" sum="Total"/>
+                <field name="proposed_hours" widget="float_time" sum="Total" optional="hide" string="Total propuestas"/>
+                <field name="approved_day_hours" widget="float_time" sum="Total"/>
+                <field name="approved_night_hours" widget="float_time" sum="Total"/>
+                <field name="approved_hours" widget="float_time" sum="Total" optional="hide" string="Total aprobadas"/>
+                <field name="state" widget="badge" decoration-warning="state == 'proposed'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+                <field name="note" optional="show"/>
+                <field name="approved_by_id" optional="hide"/>
+                <field name="close_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sv_overtime_view_form" model="ir.ui.view">
+        <field name="name">sv.overtime.form</field>
+        <field name="model">sv.overtime</field>
+        <field name="arch" type="xml">
+            <form create="False" delete="False">
+                <field name="locked" invisible="1"/>
+                <header>
+                    <button name="action_review_approve" type="object" string="Aprobar" class="btn-primary"
+                            invisible="state != 'proposed' or locked"/>
+                    <button name="action_review_refuse" type="object" string="Rechazar"
+                            invisible="state != 'proposed' or locked"/>
+                    <button name="action_reset" type="object" string="Revisar de nuevo"
+                            invisible="state == 'proposed' or locked"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Aprobadas" bg_color="text-bg-success" invisible="state != 'approved'"/>
+                    <widget name="web_ribbon" title="Rechazadas" bg_color="text-bg-danger" invisible="state != 'refused'"/>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" widget="many2one_avatar_employee" readonly="1"/></h1>
+                        <h3 class="text-muted"><field name="kind" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="Día">
+                            <field name="date"/>
+                            <field name="quincena"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                        </group>
+                        <group string="Horas">
+                            <field name="proposed_hours" widget="float_time" string="Total propuestas"/>
+                            <field name="proposed_day_hours" widget="float_time"/>
+                            <field name="proposed_night_hours" widget="float_time"/>
+                            <field name="approved_hours" widget="float_time" string="Total aprobadas"/>
+                            <field name="approved_day_hours" widget="float_time"/>
+                            <field name="approved_night_hours" widget="float_time"/>
+                            <field name="approved_by_id"/>
+                            <field name="note"/>
+                            <field name="close_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sv_overtime_view_search" model="ir.ui.view">
+        <field name="name">sv.overtime.search</field>
+        <field name="model">sv.overtime</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="quincena"/>
+                <field name="close_id"/>
+                <filter name="proposed" string="Por revisar" domain="[('state', '=', 'proposed')]"/>
+                <filter name="approved" string="Aprobadas" domain="[('state', '=', 'approved')]"/>
+                <filter name="refused" string="Rechazadas" domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <filter name="date" string="Fecha" date="date"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_quincena" string="Quincena" context="{'group_by': 'quincena'}"/>
+                    <filter name="group_employee" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sv_overtime_action" model="ir.actions.act_window">
+        <field name="name">Horas extra</field>
+        <field name="res_model">sv.overtime</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('proposed_hours', '>', 0), ('state', '!=', 'proposed')]</field>
+        <field name="context">{'search_default_group_quincena': 1, 'search_default_group_employee': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay horas extra</p>
+            <p>El tiempo marcado fuera del turno (sin el almuerzo) se propone como horas extra, o como horas
+                asueto si el día es asueto. Selecciona y pulsa <strong>Aprobar</strong> o <strong>Rechazar</strong>;
+                solo las aprobadas se pagan.</p>
+        </field>
+    </record>
+
+    <!-- =====================================================================
+         Nómina: minutos de llegada tarde del período y aviso si falta el cierre
+         ===================================================================== -->
+    <record id="hr_payslip_view_form_inherit_sv_asistencia" model="ir.ui.view">
+        <field name="name">hr.payslip.form.sv_asistencia</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="om_hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_sv_view_late_arrivals" type="object" class="oe_stat_button" icon="fa-clock-o">
+                    <field name="sv_late_minutes" widget="statinfo" string="Min. tarde"/>
+                </button>
+            </div>
+            <div name="button_box" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not sv_attendance_warning">
+                    <field name="sv_attendance_warning"/>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

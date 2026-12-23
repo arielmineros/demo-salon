@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sv_point_of_sale.IngredientPickerPopup">
+        <Dialog title="props.product.display_name" contentClass="'sv-ingredient-popup'">
+            <p t-if="props.ingredients.length" class="sv-ingredient-hint">¿Sin algún ingrediente? Desmarcalo antes de agregar.</p>
+            <div t-if="props.ingredients.length or empaques.length" class="sv-ingredient-list">
+                <label t-foreach="props.ingredients" t-as="ing" t-key="ing.id"
+                    t-attf-class="sv-ingredient-item{{ state.excluded[ing.id] ? ' sv-ingredient-item--off' : '' }}">
+                    <input type="checkbox"
+                        class="sv-ingredient-checkbox"
+                        t-att-checked="!state.excluded[ing.id]"
+                        t-on-change="() => this.toggle(ing.id)"/>
+                    <span t-esc="ing.name"/>
+                </label>
+                <!-- Empaques del tipo de pedido (bolsa, domo...): siempre van, no se pueden quitar. -->
+                <label t-foreach="empaques" t-as="emp" t-key="'emp-' + emp.id"
+                    class="sv-ingredient-item sv-ingredient-item--fijo">
+                    <input type="checkbox" class="sv-ingredient-checkbox" checked="checked" disabled="disabled"/>
+                    <span t-esc="emp.name"/>
+                    <i class="fa fa-lock sv-ingredient-lock" title="Va siempre en este tipo de pedido"/>
+                </label>
+            </div>
+            <t t-if="extras.length">
+                <p class="sv-ingredient-hint sv-extras-hint">¿Algún extra? Se cobra aparte (máximo <t t-esc="maxExtraQty"/> de cada uno).</p>
+                <div class="sv-ingredient-list sv-extras-list">
+                    <div t-foreach="extras" t-as="extra" t-key="extra.id"
+                        t-attf-class="sv-ingredient-item sv-extra-item{{ extraQty(extra.id) ? ' sv-extra-item--on' : '' }}">
+                        <span class="sv-extra-name" t-esc="extra.name"/>
+                        <span class="sv-extra-price" t-esc="'+ ' + formatPrice(extra.price)"/>
+                        <div class="sv-extra-counter">
+                            <button type="button" class="btn btn-secondary sv-extra-btn"
+                                t-att-disabled="!extraQty(extra.id)"
+                                t-on-click="() => this.removeExtra(extra.id)">−</button>
+                            <span class="sv-extra-qty" t-esc="extraQty(extra.id)"/>
+                            <button type="button" class="btn btn-primary sv-extra-btn"
+                                t-att-disabled="extraQty(extra.id) >= maxExtraQty"
+                                t-on-click="() => this.addExtra(extra.id)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <t t-if="props.askPortions">
+                <p class="sv-ingredient-hint sv-portions-hint">¿Desea partirla en porciones?</p>
+                <div class="sv-portions">
+                    <button t-foreach="portionOptions" t-as="opt" t-key="opt.value" type="button"
+                        t-attf-class="sv-portion-btn{{ state.portions === opt.value ? ' sv-portion-btn--on' : '' }}"
+                        t-on-click="() => this.setPortions(opt.value)">
+                        <t t-esc="opt.label"/>
+                    </button>
+                </div>
+            </t>
+            <t t-if="props.askIce">
+                <p class="sv-ingredient-hint sv-portions-hint">¿Con hielo o sin hielo?</p>
+                <div class="sv-portions">
+                    <button t-foreach="iceOptions" t-as="opt" t-key="opt.value" type="button"
+                        t-attf-class="sv-portion-btn{{ state.ice === opt.value ? ' sv-portion-btn--on' : '' }}"
+                        t-on-click="() => this.setIce(opt.value)">
+                        <t t-esc="opt.label"/>
+                    </button>
+                </div>
+            </t>
+            <t t-set-slot="footer">
+                <div class="d-flex w-100 gap-2">
+                    <button class="btn btn-lg btn-primary flex-grow-1" t-on-click="confirm">
+                        Agregar a la orden
+                        <t t-if="extrasTotal"> (+ <t t-esc="formatPrice(extrasTotal)"/>)</t>
+                    </button>
+                    <button class="btn btn-lg btn-secondary" t-on-click="() => props.close()">
+                        Cancelar
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

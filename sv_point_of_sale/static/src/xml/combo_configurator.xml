@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Solo se muestran los grupos donde el cliente realmente elige algo
+         (p. ej. la bebida). Los grupos con un unico producto fijo, como la
+         hamburguesa o las papas, ya vienen incluidos y se auto-seleccionan. -->
+    <t t-name="sv_point_of_sale.ComboConfiguratorPopupExt"
+       t-inherit="point_of_sale.ComboConfiguratorPopup"
+       t-inherit-mode="extension">
+        <xpath expr="//div[@t-foreach='props.product.combo_ids']" position="attributes">
+            <attribute name="t-foreach">visibleCombos</attribute>
+        </xpath>
+        <!-- Según la versión de Odoo, la lista de tarjetas se recorre como
+             combo.combo_item_ids o como getAvailableComboLines(combo). -->
+        <xpath expr="//div[@t-foreach='combo.combo_item_ids' or @t-foreach='getAvailableComboLines(combo)']" position="attributes">
+            <attribute name="t-foreach">visibleComboLines(combo)</attribute>
+        </xpath>
+        <xpath expr="//ProductCard" position="attributes">
+            <attribute name="name">comboCardName(combo, combo_item)</attribute>
+        </xpath>
+    </t>
+</templates>

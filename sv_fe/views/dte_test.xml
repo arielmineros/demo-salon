@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sv_fe_dte_test_form" model="ir.ui.view">
+        <field name="name">sv_fe.dte_test.form</field>
+        <field name="model">sv_fe.dte_test</field>
+        <field name="arch" type="xml">
+            <form string="DTE TEST">
+                <p>
+                    Genera el JSON y el PDF del DTE y los adjunta en el chatter, simulando la respuesta de Hacienda.
+                    No se transmite a Hacienda ni se envía correo al cliente.
+                </p>
+                <group>
+                    <field name="move_id" invisible="1"/>
+                    <field name="estado" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_simular" type="object" string="Simular" class="btn btn-success"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

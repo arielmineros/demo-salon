@@ -1,0 +1,60 @@
+/* Selector de ingredientes y extras del kiosko */
+.sv-kiosk-popup .modal-dialog {
+    max-width: 560px;
+}
+
+.sv-kiosk-hint {
+    margin: 0 0 12px;
+    color: #6b7280;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sv-kiosk-hint--extras {
+    margin-top: 20px;
+}
+
+.sv-kiosk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sv-kiosk-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 19px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sv-kiosk-item--off {
+    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+.sv-kiosk-check {
+    width: 28px;
+    height: 28px;
+    flex: none;
+}
+
+.sv-kiosk-name {
+    flex: 1;
+}
+
+.sv-kiosk-price {
+    font-weight: 700;
+    color: #15803d;
+}
+
+.sv-kiosk-extra--on {
+    border-color: #15803d;
+    background: #f0fdf4;
+}

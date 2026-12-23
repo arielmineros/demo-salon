@@ -1,0 +1,219 @@
+.sv-board {
+    display: flex;
+    flex-direction: column;
+    /* Alto fijo a la ventana, igual que en la Pantalla de Despacho: en modo
+       fullscreen Odoo bloquea el scroll de pagina, asi que el scroll tiene
+       que vivir dentro de cada columna (.sv-board-column). */
+    height: 100vh;
+    overflow: hidden;
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+    color: var(--sv-kd-text, #23303c);
+    font-family: var(--sv-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sv-board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    background: var(--sv-kd-header-bg, #1c2b38);
+    color: var(--sv-kd-header-text, #f3f6f9);
+    box-shadow: 0 2px 0 var(--sv-kd-brand, #e0872f), 0 8px 20px rgba(10, 14, 18, 0.18);
+}
+
+.sv-board-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sv-board-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    background: rgba(224, 135, 47, 0.16);
+    border: 1.5px solid var(--sv-kd-brand, #e0872f);
+    color: var(--sv-kd-brand, #e0872f);
+}
+
+.sv-board-brand h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    color: var(--sv-kd-header-text, #f3f6f9);
+}
+
+.sv-board-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sv-board-select {
+    padding: 8px 12px;
+    border-radius: var(--sv-kd-radius-sm, 6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--sv-kd-header-text, #f3f6f9);
+}
+
+.sv-board-clock {
+    font-size: 23px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--sv-kd-header-text, #f3f6f9);
+}
+
+.sv-board-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+}
+
+.sv-board-column {
+    padding: 0 0 32px;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 24, 28, 0.25) transparent;
+}
+
+.sv-board-column::-webkit-scrollbar {
+    width: 10px;
+}
+
+.sv-board-column::-webkit-scrollbar-thumb {
+    background-color: rgba(20, 24, 28, 0.25);
+    border-radius: 6px;
+}
+
+.sv-board-column--preparing {
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+}
+
+.sv-board-column--ready {
+    background: var(--sv-kd-ready-zone-bg, #d9f3e2);
+}
+
+.sv-board-column h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 0 0 28px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 20px 28px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    border-bottom: 1px solid rgba(20, 24, 28, 0.08);
+    box-shadow: 0 4px 12px rgba(10, 14, 18, 0.04);
+}
+
+/* Filete fino a cada lado del titulo, igual que en la Pantalla de
+   Despacho, para que las dos pantallas se vean de la misma familia. */
+.sv-board-column h2::before,
+.sv-board-column h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.25;
+}
+
+.sv-board-column--ready h2 {
+    color: var(--sv-kd-ready-heading, #157a44);
+    background: var(--sv-kd-ready-zone-bg, #d9f3e2);
+}
+
+.sv-board-column--preparing h2 {
+    color: var(--sv-kd-pending-heading, #1c2b38);
+    background: var(--sv-kd-pending-zone-bg, #e1e4e9);
+}
+
+.sv-board-empty {
+    color: var(--sv-kd-text-dim, #6b7684);
+    font-size: 18px;
+    text-align: center;
+    padding: 32px 28px;
+}
+
+.sv-board-tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 190px));
+    gap: 18px;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    padding: 0 28px;
+}
+
+.sv-board-ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 26px 12px;
+    border-radius: var(--sv-kd-radius, 10px);
+    background: var(--sv-kd-card-bg, #ffffff);
+    border: 1px solid var(--sv-kd-card-border, #e3e6ea);
+    box-shadow: var(--sv-kd-shadow, 0 1px 2px rgba(20, 24, 28, 0.04), 0 12px 24px -8px rgba(20, 24, 28, 0.16));
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sv-board-ticket:hover {
+    box-shadow: var(--sv-kd-shadow-hover, 0 1px 2px rgba(20, 24, 28, 0.05), 0 18px 32px -10px rgba(20, 24, 28, 0.22));
+    transform: translateY(-2px);
+}
+
+.sv-board-ticket-num {
+    font-size: 38px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--sv-kd-text, #23303c);
+}
+
+.sv-board-ticket-ref {
+    font-size: 13px;
+    color: var(--sv-kd-text-faint, #97a1ac);
+}
+
+.sv-board-ticket--preparing .sv-board-ticket-num {
+    color: var(--sv-kd-brand, #e0872f);
+}
+
+.sv-board-ticket--ready {
+    border-color: var(--sv-kd-green, #1f9d56);
+}
+
+.sv-board-ticket--ready .sv-board-ticket-num {
+    color: var(--sv-kd-green, #1f9d56);
+}
+
+@media (max-width: 700px) {
+    .sv-board-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+}

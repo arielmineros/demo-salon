@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="base.af" model="res.country">
+            <field name="fe_codigo">AF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ax" model="res.country">
+            <field name="fe_codigo">AX</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.al" model="res.country">
+            <field name="fe_codigo">AL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.de" model="res.country">
+            <field name="fe_codigo">DE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ad" model="res.country">
+            <field name="fe_codigo">AD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ao" model="res.country">
+            <field name="fe_codigo">AO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ai" model="res.country">
+            <field name="fe_codigo">AI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.aq" model="res.country">
+            <field name="fe_codigo">AQ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ag" model="res.country">
+            <field name="fe_codigo">AG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.aw" model="res.country">
+            <field name="fe_codigo">AW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sa" model="res.country">
+            <field name="fe_codigo">SA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.dz" model="res.country">
+            <field name="fe_codigo">DZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ar" model="res.country">
+            <field name="fe_codigo">AR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.am" model="res.country">
+            <field name="fe_codigo">AM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.au" model="res.country">
+            <field name="fe_codigo">AU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.at" model="res.country">
+            <field name="fe_codigo">AT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.by" model="res.country">
+            <field name="fe_codigo">BY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.az" model="res.country">
+            <field name="fe_codigo">AZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bs" model="res.country">
+            <field name="fe_codigo">BS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bh" model="res.country">
+            <field name="fe_codigo">BH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bd" model="res.country">
+            <field name="fe_codigo">BD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bb" model="res.country">
+            <field name="fe_codigo">BB</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.be" model="res.country">
+            <field name="fe_codigo">BE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bz" model="res.country">
+            <field name="fe_codigo">BZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bj" model="res.country">
+            <field name="fe_codigo">BJ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bm" model="res.country">
+            <field name="fe_codigo">BM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.by" model="res.country">
+            <field name="fe_codigo">BY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bo" model="res.country">
+            <field name="fe_codigo">BO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bq" model="res.country">
+            <field name="fe_codigo">BQ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ba" model="res.country">
+            <field name="fe_codigo">BA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bw" model="res.country">
+            <field name="fe_codigo">BW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.br" model="res.country">
+            <field name="fe_codigo">BR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bn" model="res.country">
+            <field name="fe_codigo">BN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bg" model="res.country">
+            <field name="fe_codigo">BG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bf" model="res.country">
+            <field name="fe_codigo">BF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bi" model="res.country">
+            <field name="fe_codigo">BI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bt" model="res.country">
+            <field name="fe_codigo">BT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cv" model="res.country">
+            <field name="fe_codigo">CV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ky" model="res.country">
+            <field name="fe_codigo">KY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kh" model="res.country">
+            <field name="fe_codigo">KH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cm" model="res.country">
+            <field name="fe_codigo">CM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ca" model="res.country">
+            <field name="fe_codigo">CA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cf" model="res.country">
+            <field name="fe_codigo">CF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.td" model="res.country">
+            <field name="fe_codigo">TD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cl" model="res.country">
+            <field name="fe_codigo">CL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cn" model="res.country">
+            <field name="fe_codigo">CN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cy" model="res.country">
+            <field name="fe_codigo">CY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.va" model="res.country">
+            <field name="fe_codigo">VA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.co" model="res.country">
+            <field name="fe_codigo">CO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.km" model="res.country">
+            <field name="fe_codigo">KM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cg" model="res.country">
+            <field name="fe_codigo">CG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ci" model="res.country">
+            <field name="fe_codigo">CI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cr" model="res.country">
+            <field name="fe_codigo">CR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.hr" model="res.country">
+            <field name="fe_codigo">HR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cu" model="res.country">
+            <field name="fe_codigo">CU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cw" model="res.country">
+            <field name="fe_codigo">CW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.dk" model="res.country">
+            <field name="fe_codigo">DK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.dm" model="res.country">
+            <field name="fe_codigo">DM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.dj" model="res.country">
+            <field name="fe_codigo">DJ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ec" model="res.country">
+            <field name="fe_codigo">EC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.eg" model="res.country">
+            <field name="fe_codigo">EG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sv" model="res.country">
+            <field name="fe_codigo">SV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ae" model="res.country">
+            <field name="fe_codigo">AE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.er" model="res.country">
+            <field name="fe_codigo">ER</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sk" model="res.country">
+            <field name="fe_codigo">SK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.si" model="res.country">
+            <field name="fe_codigo">SI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.es" model="res.country">
+            <field name="fe_codigo">ES</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.us" model="res.country">
+            <field name="fe_codigo">US</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ee" model="res.country">
+            <field name="fe_codigo">EE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.et" model="res.country">
+            <field name="fe_codigo">ET</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fj" model="res.country">
+            <field name="fe_codigo">FJ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ph" model="res.country">
+            <field name="fe_codigo">PH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fi" model="res.country">
+            <field name="fe_codigo">FI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fr" model="res.country">
+            <field name="fe_codigo">FR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ga" model="res.country">
+            <field name="fe_codigo">GA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gm" model="res.country">
+            <field name="fe_codigo">GM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ge" model="res.country">
+            <field name="fe_codigo">GE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gh" model="res.country">
+            <field name="fe_codigo">GH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gi" model="res.country">
+            <field name="fe_codigo">GI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gd" model="res.country">
+            <field name="fe_codigo">GD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gr" model="res.country">
+            <field name="fe_codigo">GR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gl" model="res.country">
+            <field name="fe_codigo">GL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gp" model="res.country">
+            <field name="fe_codigo">GP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gu" model="res.country">
+            <field name="fe_codigo">GU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gt" model="res.country">
+            <field name="fe_codigo">GT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gf" model="res.country">
+            <field name="fe_codigo">GF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gg" model="res.country">
+            <field name="fe_codigo">GG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gn" model="res.country">
+            <field name="fe_codigo">GN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gq" model="res.country">
+            <field name="fe_codigo">GQ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gw" model="res.country">
+            <field name="fe_codigo">GW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gy" model="res.country">
+            <field name="fe_codigo">GY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ht" model="res.country">
+            <field name="fe_codigo">HT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.hn" model="res.country">
+            <field name="fe_codigo">HN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.hk" model="res.country">
+            <field name="fe_codigo">HK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.hu" model="res.country">
+            <field name="fe_codigo">HU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.in" model="res.country">
+            <field name="fe_codigo">IN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.id" model="res.country">
+            <field name="fe_codigo">ID</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.iq" model="res.country">
+            <field name="fe_codigo">IQ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ie" model="res.country">
+            <field name="fe_codigo">IE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bv" model="res.country">
+            <field name="fe_codigo">BV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.im" model="res.country">
+            <field name="fe_codigo">IM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nf" model="res.country">
+            <field name="fe_codigo">NF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.is" model="res.country">
+            <field name="fe_codigo">IS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cx" model="res.country">
+            <field name="fe_codigo">CX</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cc" model="res.country">
+            <field name="fe_codigo">CC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ck" model="res.country">
+            <field name="fe_codigo">CK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fo" model="res.country">
+            <field name="fe_codigo">FO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.gs" model="res.country">
+            <field name="fe_codigo">GS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.hm" model="res.country">
+            <field name="fe_codigo">HM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fk" model="res.country">
+            <field name="fe_codigo">FK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mp" model="res.country">
+            <field name="fe_codigo">MP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mh" model="res.country">
+            <field name="fe_codigo">MH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pn" model="res.country">
+            <field name="fe_codigo">PN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tc" model="res.country">
+            <field name="fe_codigo">TC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.um" model="res.country">
+            <field name="fe_codigo">UM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.vi" model="res.country">
+            <field name="fe_codigo">VI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.il" model="res.country">
+            <field name="fe_codigo">IL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.it" model="res.country">
+            <field name="fe_codigo">IT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.jm" model="res.country">
+            <field name="fe_codigo">JM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.jp" model="res.country">
+            <field name="fe_codigo">JP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.je" model="res.country">
+            <field name="fe_codigo">JE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.jo" model="res.country">
+            <field name="fe_codigo">JO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kz" model="res.country">
+            <field name="fe_codigo">KZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ke" model="res.country">
+            <field name="fe_codigo">KE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kg" model="res.country">
+            <field name="fe_codigo">KG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ki" model="res.country">
+            <field name="fe_codigo">KI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kw" model="res.country">
+            <field name="fe_codigo">KW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.la" model="res.country">
+            <field name="fe_codigo">LA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ls" model="res.country">
+            <field name="fe_codigo">LS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lv" model="res.country">
+            <field name="fe_codigo">LV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lb" model="res.country">
+            <field name="fe_codigo">LB</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lr" model="res.country">
+            <field name="fe_codigo">LR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ly" model="res.country">
+            <field name="fe_codigo">LY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.li" model="res.country">
+            <field name="fe_codigo">LI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lt" model="res.country">
+            <field name="fe_codigo">LT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lu" model="res.country">
+            <field name="fe_codigo">LU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mo" model="res.country">
+            <field name="fe_codigo">MO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mk" model="res.country">
+            <field name="fe_codigo">MK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mg" model="res.country">
+            <field name="fe_codigo">MG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.my" model="res.country">
+            <field name="fe_codigo">MY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mw" model="res.country">
+            <field name="fe_codigo">MW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mv" model="res.country">
+            <field name="fe_codigo">MV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ml" model="res.country">
+            <field name="fe_codigo">ML</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mt" model="res.country">
+            <field name="fe_codigo">MT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ma" model="res.country">
+            <field name="fe_codigo">MA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mq" model="res.country">
+            <field name="fe_codigo">MQ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mu" model="res.country">
+            <field name="fe_codigo">MU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mr" model="res.country">
+            <field name="fe_codigo">MR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.yt" model="res.country">
+            <field name="fe_codigo">YT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mx" model="res.country">
+            <field name="fe_codigo">MX</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.fm" model="res.country">
+            <field name="fe_codigo">FM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.md" model="res.country">
+            <field name="fe_codigo">MD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mc" model="res.country">
+            <field name="fe_codigo">MC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mn" model="res.country">
+            <field name="fe_codigo">MN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.me" model="res.country">
+            <field name="fe_codigo">ME</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ms" model="res.country">
+            <field name="fe_codigo">MS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mz" model="res.country">
+            <field name="fe_codigo">MZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mm" model="res.country">
+            <field name="fe_codigo">MM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.na" model="res.country">
+            <field name="fe_codigo">NA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nr" model="res.country">
+            <field name="fe_codigo">NR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.np" model="res.country">
+            <field name="fe_codigo">NP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ni" model="res.country">
+            <field name="fe_codigo">NI</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ne" model="res.country">
+            <field name="fe_codigo">NE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ng" model="res.country">
+            <field name="fe_codigo">NG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nu" model="res.country">
+            <field name="fe_codigo">NU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.no" model="res.country">
+            <field name="fe_codigo">NO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nc" model="res.country">
+            <field name="fe_codigo">NC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nz" model="res.country">
+            <field name="fe_codigo">NZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.om" model="res.country">
+            <field name="fe_codigo">OM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.nl" model="res.country">
+            <field name="fe_codigo">NL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pk" model="res.country">
+            <field name="fe_codigo">PK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pw" model="res.country">
+            <field name="fe_codigo">PW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ps" model="res.country">
+            <field name="fe_codigo">PS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pa" model="res.country">
+            <field name="fe_codigo">PA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pg" model="res.country">
+            <field name="fe_codigo">PG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.py" model="res.country">
+            <field name="fe_codigo">PY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pe" model="res.country">
+            <field name="fe_codigo">PE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pf" model="res.country">
+            <field name="fe_codigo">PF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pl" model="res.country">
+            <field name="fe_codigo">PL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pt" model="res.country">
+            <field name="fe_codigo">PT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pr" model="res.country">
+            <field name="fe_codigo">PR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.qa" model="res.country">
+            <field name="fe_codigo">QA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ga" model="res.country">
+            <field name="fe_codigo">GB</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kp" model="res.country">
+            <field name="fe_codigo">KP</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cz" model="res.country">
+            <field name="fe_codigo">CZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kr" model="res.country">
+            <field name="fe_codigo">KR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.cd" model="res.country">
+            <field name="fe_codigo">CD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.do" model="res.country">
+            <field name="fe_codigo">DO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ir" model="res.country">
+            <field name="fe_codigo">IR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.re" model="res.country">
+            <field name="fe_codigo">RE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.rw" model="res.country">
+            <field name="fe_codigo">RW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ro" model="res.country">
+            <field name="fe_codigo">RO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ru" model="res.country">
+            <field name="fe_codigo">RU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.eh" model="res.country">
+            <field name="fe_codigo">EH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.bl" model="res.country">
+            <field name="fe_codigo">BL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.mf" model="res.country">
+            <field name="fe_codigo">MF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sb" model="res.country">
+            <field name="fe_codigo">SB</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ws" model="res.country">
+            <field name="fe_codigo">WS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.as" model="res.country">
+            <field name="fe_codigo">AS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.kn" model="res.country">
+            <field name="fe_codigo">KN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sm" model="res.country">
+            <field name="fe_codigo">SM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.pm" model="res.country">
+            <field name="fe_codigo">PM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.vc" model="res.country">
+            <field name="fe_codigo">VC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sh" model="res.country">
+            <field name="fe_codigo">SH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lc" model="res.country">
+            <field name="fe_codigo">LC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.st" model="res.country">
+            <field name="fe_codigo">ST</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sn" model="res.country">
+            <field name="fe_codigo">SN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.rs" model="res.country">
+            <field name="fe_codigo">RS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sc" model="res.country">
+            <field name="fe_codigo">SC</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sl" model="res.country">
+            <field name="fe_codigo">SL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sg" model="res.country">
+            <field name="fe_codigo">SG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sx" model="res.country">
+            <field name="fe_codigo">SX</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sy" model="res.country">
+            <field name="fe_codigo">SY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.so" model="res.country">
+            <field name="fe_codigo">SO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ss" model="res.country">
+            <field name="fe_codigo">SS</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.lk" model="res.country">
+            <field name="fe_codigo">LK</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.za" model="res.country">
+            <field name="fe_codigo">ZA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sd" model="res.country">
+            <field name="fe_codigo">SD</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.se" model="res.country">
+            <field name="fe_codigo">SE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ch" model="res.country">
+            <field name="fe_codigo">CH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sr" model="res.country">
+            <field name="fe_codigo">SR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sj" model="res.country">
+            <field name="fe_codigo">SJ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.sz" model="res.country">
+            <field name="fe_codigo">SZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.th" model="res.country">
+            <field name="fe_codigo">TH</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tw" model="res.country">
+            <field name="fe_codigo">TW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tz" model="res.country">
+            <field name="fe_codigo">TZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tj" model="res.country">
+            <field name="fe_codigo">TJ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.io" model="res.country">
+            <field name="fe_codigo">IO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tf" model="res.country">
+            <field name="fe_codigo">TF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tl" model="res.country">
+            <field name="fe_codigo">TL</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tg" model="res.country">
+            <field name="fe_codigo">TG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.to" model="res.country">
+            <field name="fe_codigo">TO</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tt" model="res.country">
+            <field name="fe_codigo">TT</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tn" model="res.country">
+            <field name="fe_codigo">TN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tm" model="res.country">
+            <field name="fe_codigo">TM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tr" model="res.country">
+            <field name="fe_codigo">TR</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.tv" model="res.country">
+            <field name="fe_codigo">TV</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ua" model="res.country">
+            <field name="fe_codigo">UA</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ug" model="res.country">
+            <field name="fe_codigo">UG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.uy" model="res.country">
+            <field name="fe_codigo">UY</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.uz" model="res.country">
+            <field name="fe_codigo">UZ</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.vu" model="res.country">
+            <field name="fe_codigo">VU</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ve" model="res.country">
+            <field name="fe_codigo">VE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.vn" model="res.country">
+            <field name="fe_codigo">VN</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.vg" model="res.country">
+            <field name="fe_codigo">VG</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.wf" model="res.country">
+            <field name="fe_codigo">WF</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.ye" model="res.country">
+            <field name="fe_codigo">YE</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.zm" model="res.country">
+            <field name="fe_codigo">ZM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.zw" model="res.country">
+            <field name="fe_codigo">ZW</field>
+            <field name="active">True</field>
+        </record>
+        <record id="base.im" model="res.country">
+            <field name="fe_codigo">9521</field>
+            <field name="active">False</field>
+        </record>
+        <record id="base.uk" model="res.country">
+            <field name="fe_codigo">9663</field>
+            <field name="active">False</field>
+        </record>
+        <record id="base.sc" model="res.country">
+            <field name="fe_codigo">9691</field>
+            <field name="active">False</field>
+        </record>
+        <record id="base.sl" model="res.country">
+            <field name="fe_codigo">9684</field>
+            <field name="active">False</field>
+        </record>
+        <record id="base.sg" model="res.country">
+            <field name="fe_codigo">9687</field>
+            <field name="active">False</field>
+        </record>
+
+
+
+    </data>
+</odoo>

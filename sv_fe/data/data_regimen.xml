@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="svfe_regimen_1" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva, Régimen Común</field>
+            <field name="codigo">EX-1.1000.000</field>
+        </record>
+        <record id="svfe_regimen_2" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Sustitución deMercancías, Régimen Común</field>
+            <field name="codigo">EX-1.1040.000</field>
+        </record>
+        <record id="svfe_regimen_3" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Provisional, Franq. Presidenciales exento de DAI</field>
+            <field name="codigo">EX-1.1041.020</field>
+        </record>
+        <record id="svfe_regimen_4" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Provisional, Franq. Presidenciales exento de DAI e IVA</field>
+            <field name="codigo">EX-1.1041.021</field>
+        </record>
+        <record id="svfe_regimen_5" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Maquinaria y Equipo LZF. DPA</field>
+            <field name="codigo">EX-1.1048.025</field>
+        </record>
+        <record id="svfe_regimen_6" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Distribución Internacional</field>
+            <field name="codigo">EX-1.1048.031</field>
+        </record>
+        <record id="svfe_regimen_7" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente. deFranquicia Definitiva, Operaciones Internacionales de Logística</field>
+            <field name="codigo">EX-1.1048.032</field>
+        </record>
+        <record id="svfe_regimen_8" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Centro Internacional de llamadas (Call Center)</field>
+            <field name="codigo">EX-1.1048.033</field>
+        </record>
+        <record id="svfe_regimen_9" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Tecnologías de Información LSI</field>
+            <field name="codigo">EX-1.1048.034</field>
+        </record>
+        <record id="svfe_regimen_10" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Investigación y Desarrollo LSI</field>
+            <field name="codigo">EX-1.1048.035</field>
+        </record>
+        <record id="svfe_regimen_11" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Reparación y Mantenimiento deEmbarcaciones Marítimas LSI</field>
+            <field name="codigo">EX-1.1048.036</field>
+        </record>
+        <record id="svfe_regimen_12" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Reparación y Mantenimiento de Aeronaves LSI</field>
+            <field name="codigo">EX-1.1048.037</field>
+        </record>
+        <record id="svfe_regimen_13" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Procesos Empresariales LSI</field>
+            <field name="codigo">EX-1.1048.038</field>
+        </record>
+        <record id="svfe_regimen_14" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Servicios Medico-Hospitalarios LSI</field>
+            <field name="codigo">EX-1.1048.039</field>
+        </record>
+        <record id="svfe_regimen_15" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Servicios Financieros Internacionales LSI</field>
+            <field name="codigo">EX-1.1048.040</field>
+        </record>
+        <record id="svfe_regimen_16" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Reparación y Mantenimiento de ContenedoresLSI</field>
+            <field name="codigo">EX-1.1048.043</field>
+        </record>
+        <record id="svfe_regimen_17" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente deFranquicia Definitiva, Reparación de Equipos Tecnológicos LSI</field>
+            <field name="codigo">EX-1.1048.044</field>
+        </record>
+        <record id="svfe_regimen_18" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente de Franquicia Definitiva, Atención Ancianos y Convalecientes LSI</field>
+            <field name="codigo">EX-1.1048.054</field>
+        </record>
+        <record id="svfe_regimen_19" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente de Franquicia Definitiva, Telemedicina LSI</field>
+            <field name="codigo">EX-1.1048.055</field>
+        </record>
+        <record id="svfe_regimen_20" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Proveniente de Franquicia Definitiva, Cinematografía LSI</field>
+            <field name="codigo">EX-1.1048.056</field>
+        </record>
+        <record id="svfe_regimen_21" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva de DPA con origen en Compras Locales, Régimen Común</field>
+            <field name="codigo">EX-1.1052.000</field>
+        </record>
+        <record id="svfe_regimen_22" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva de Zona Franca con origen en Compras Locales, Régimen Común</field>
+            <field name="codigo">EX-1.1054.000</field>
+        </record>
+        <record id="svfe_regimen_23" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva de Envíos de Socorro, Régimen Común</field>
+            <field name="codigo">EX-1.1100.000</field>
+        </record>
+        <record id="svfe_regimen_24" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva de Envíos Postales, Régimen Común</field>
+            <field name="codigo">EX-1.1200.000</field>
+        </record>
+        <record id="svfe_regimen_25" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Envíos que requieren despacho urgente, Régimen Común</field>
+            <field name="codigo">EX-1.1300.000</field>
+        </record>
+        <record id="svfe_regimen_26" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Courier, Régimen Común</field>
+            <field name="codigo">EX-1.1400.000</field>
+        </record>
+        <record id="svfe_regimen_27" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Courier, Muestras Sin Valor Comercial</field>
+            <field name="codigo">EX-1.1400.011</field>
+        </record>
+        <record id="svfe_regimen_28" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Courier, Material Publicitario</field>
+            <field name="codigo">EX-1.1400.012</field>
+        </record>
+        <record id="svfe_regimen_29" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Courier, Declaración de Documentos</field>
+            <field name="codigo">EX-1.1400.017</field>
+        </record>
+        <record id="svfe_regimen_30" model="sv_fe.regimen">
+            <field name="name">Exportación Definitiva, Exportación Definitiva Menaje de casa, Régimen Común</field>
+            <field name="codigo">EX-1.1500.000</field>
+        </record>
+        <record id="svfe_regimen_31" model="sv_fe.regimen">
+            <field name="name">Exportación Temporal, Exportación Temporal para Perfeccionamiento Pasivo, Régimen Común</field>
+            <field name="codigo">EX-2.2100.000</field>
+        </record>
+        <record id="svfe_regimen_32" model="sv_fe.regimen">
+            <field name="name">Exportación Temporal, Exportación Temporal con Reimportación en el mismo estado, Régimen Común</field>
+            <field name="codigo">EX-2.2200.000</field>
+        </record>
+        <record id="svfe_regimen_33" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Importación Temporal, Régimen Común</field>
+            <field name="codigo">EX-3.3050.000</field>
+        </record>
+        <record id="svfe_regimen_34" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Tiendas Libres, Régimen Común</field>
+            <field name="codigo">EX-3.3051.000</field>
+        </record>
+        <record id="svfe_regimen_35" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal para Perfeccionamiento Activo, Régimen Común</field>
+            <field name="codigo">EX-3.3052.000</field>
+        </record>
+        <record id="svfe_regimen_36" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal, Régimen Común</field>
+            <field name="codigo">EX-3.3053.000</field>
+        </record>
+        <record id="svfe_regimen_37" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Régimen de Zona Franca, Régimen Común</field>
+            <field name="codigo">EX-3.3054.000</field>
+        </record>
+        <record id="svfe_regimen_38" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal para Perfeccionamiento Activo con Garantía, Régimen Común</field>
+            <field name="codigo">EX-3.3055.000</field>
+        </record>
+        <record id="svfe_regimen_39" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Distribución Internacional Parque de Servicios, Régimen Común</field>
+            <field name="codigo">EX-3.3056.000</field>
+        </record>
+        <record id="svfe_regimen_40" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Distribución Internacional Parque de Servicios, Remisión entre Usuarios Directos del Mismo Parque de Servicios</field>
+            <field name="codigo">EX-3.3056.057</field>
+        </record>
+        <record id="svfe_regimen_41" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Distribución Internacional Parque de Servicios, Remisión entre  Usuarios Directos de Diferente Parque de Servicios</field>
+            <field name="codigo">EX-3.3056.058</field>
+        </record>
+        <record id="svfe_regimen_42" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Distribución Internacional Parque de Servicios, Decreto 738 Eléctricos e Híbridos</field>
+            <field name="codigo">EX-3.3056.072</field>
+        </record>
+        <record id="svfe_regimen_43" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Operaciones Internacional de Logística Parque de Servicios, Régimen Común</field>
+            <field name="codigo">EX-3.3057.000</field>
+        </record>
+        <record id="svfe_regimen_44" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal  Operaciones Internacional de Logística Parque de Servicios, Remisión entre Usuarios Directos del Mismo Parque de Servicios</field>
+            <field name="codigo">EX-3.3057.057</field>
+        </record>
+        <record id="svfe_regimen_45" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal  Operaciones Internacional de Logística Parque de Servicios, Remisión entre Usuarios Directos de Diferente Parque de Servicios</field>
+            <field name="codigo">EX-3.3057.058</field>
+        </record>
+        <record id="svfe_regimen_46" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Centro Servicio LSI, Centro Internacional de llamadas (Call Center)</field>
+            <field name="codigo">EX-3.3058.033</field>
+        </record>
+        <record id="svfe_regimen_47" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal  Centro Servicio LSI, Reparación y Mantenimiento de Embarcaciones  Marítimas LSI</field>
+            <field name="codigo">EX-3.3058.036</field>
+        </record>
+        <record id="svfe_regimen_48" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Centro Servicio LSI, Reparación y Mantenimiento de Aeronaves LSI</field>
+            <field name="codigo">EX-3.3058.037</field>
+        </record>
+        <record id="svfe_regimen_49" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal  Centro Servicio LSI, Reparación y Mantenimiento de Contenedores LSI</field>
+            <field name="codigo">EX-3.3058.043</field>
+        </record>
+        <record id="svfe_regimen_50" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Reparación de Equipo Tecnológico Parque de Servicios, Régimen Común</field>
+            <field name="codigo">EX-3.3059.000</field>
+        </record>
+        <record id="svfe_regimen_51" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal  Reparación de Equipo Tecnológico Parque de Servicios, Remisión entre Usuarios Directos del Mismo Parque de Servicios</field>
+            <field name="codigo">EX-3.3059.057</field>
+        </record>
+        <record id="svfe_regimen_52" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Admisión Temporal Reparación de Equipo Tecnológico Parque de Servicios, Remisión  entre Usuarios Directos de Diferente Parque de Servicios</field>
+            <field name="codigo">EX-3.3059.058</field>
+        </record>
+        <record id="svfe_regimen_53" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Depósito., Régimen Común</field>
+            <field name="codigo">EX-3.3070.000</field>
+        </record>
+        <record id="svfe_regimen_54" model="sv_fe.regimen">
+            <field name="name">Re-Exportación, Reexportación Proveniente de Depósito., Decreto 738 Eléctricos e Híbridos</field>
+            <field name="codigo">EX-3.3070.072</field>
+        </record>
+        <record id="svfe_regimen_55" model="sv_fe.regimen">
+            <field name="name">Traslados Definitivos</field>
+            <field name="codigo">EX-2.2400.000</field>
+        </record>
+        <record id="svfe_regimen_56" model="sv_fe.regimen">
+            <field name="name">Reexp.Prov. de Deposito</field>
+            <field name="codigo">EX-3.3071.000</field>
+        </record>
+        <record id="svfe_regimen_57" model="sv_fe.regimen">
+            <field name="name">Reexp.Prov. de Adm Temp. para perfeccionamiento Activo</field>
+            <field name="codigo">EX-3.3052.000</field>
+        </record>
+        <record id="svfe_regimen_58" model="sv_fe.regimen">
+            <field name="name">Reexp.Prov. de Regimen de Zona Franca</field>
+            <field name="codigo">EX-3.3054.000</field>
+        </record>
+        <record id="svfe_regimen_59" model="sv_fe.regimen">
+            <field name="name">Reexp.Prov. de Adm. Temporal para perfeccionamiento Activo con Garantía</field>
+            <field name="codigo">EX-3.3055.000</field>
+        </record>
+        <record id="svfe_regimen_60" model="sv_fe.regimen">
+            <field name="name">Re-Exp. Prov.de Adm. Temporal ley de servi. Internacionales</field>
+            <field name="codigo">EX-3.3056.000</field>
+        </record>
+        <record id="svfe_regimen_61" model="sv_fe.regimen">
+            <field name="name">Reexportacíon Prov. de Centro de Servicio LSI</field>
+            <field name="codigo">EX-3.3057.000</field>
+        </record>
+
+    </data>
+</odoo>
