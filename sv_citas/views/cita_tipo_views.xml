@@ -8,6 +8,9 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="duracion" widget="float_time"/>
+                <field name="product_id" optional="show"/>
+                <field name="kit_id" optional="show"/>
+                <field name="politica_facturacion" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
@@ -19,7 +22,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <widget name="web_ribbon" title="Archivado" bg_color="bg-danger"
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger"
                             invisible="active"/>
                     <group>
                         <group>
@@ -30,6 +33,15 @@
                         <group>
                             <field name="active"/>
                             <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Productos y facturación">
+                            <field name="product_id"/>
+                            <field name="kit_id"/>
+                            <field name="politica_facturacion"
+                                   placeholder="La de la compañía"/>
+                        </group>
+                        <group string="Seguimiento">
+                            <field name="dias_seguimiento"/>
                         </group>
                     </group>
                     <field name="descripcion" placeholder="Descripción..."/>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sv_citas</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Citas" string="Citas" name="sv_citas"
+                     groups="sv_citas.group_sv_citas_admin">
+                    <block title="Facturación" name="sv_citas_facturacion">
+                        <setting id="sv_cita_politica" string="Política de facturación"
+                                 company_dependent="1"
+                                 help="Cuándo se puede facturar una cita. Cada tipo de cita puede definir su propia política.">
+                            <field name="sv_cita_politica_facturacion"/>
+                        </setting>
+                        <setting id="sv_cita_exigir_pago" company_dependent="1"
+                                 help="Si la cita ya tiene factura, no se puede confirmar hasta que esté pagada.">
+                            <field name="sv_cita_exigir_pago"/>
+                        </setting>
+                    </block>
+                    <block title="Avisos al cliente" name="sv_citas_avisos">
+                        <setting id="sv_cita_correo_confirmacion" company_dependent="1"
+                                 help="Envía al cliente el comprobante de la cita cuando se confirma.">
+                            <field name="sv_cita_correo_confirmacion"/>
+                        </setting>
+                        <setting id="sv_cita_recordatorio" string="Recordatorio por correo"
+                                 company_dependent="1"
+                                 help="Horas antes de la cita en que se envía el recordatorio (0 = no enviar).">
+                            <field name="sv_cita_horas_recordatorio" widget="float_time"/>
+                        </setting>
+                    </block>
+                    <block title="Agenda y seguimiento" name="sv_citas_agenda">
+                        <setting id="sv_cita_cerrar_vencidas" company_dependent="1"
+                                 help="Cada día, las citas vencidas en borrador se cancelan y las confirmadas se marcan como &quot;No asistió&quot;.">
+                            <field name="sv_cita_cerrar_vencidas"/>
+                        </setting>
+                        <setting id="sv_cita_seguimiento" string="Próxima visita"
+                                 company_dependent="1"
+                                 help="Días después de la cita en que se sugiere la próxima visita y se programa una actividad al responsable (0 = no sugerir).">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="sv_cita_dias_seguimiento" string="Días" class="col-lg-4 o_light_label"/>
+                                    <field name="sv_cita_dias_seguimiento"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sv_cita_tipo_actividad_id" string="Actividad" class="col-lg-4 o_light_label"/>
+                                    <field name="sv_cita_tipo_actividad_id" placeholder="Llamada"
+                                           options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Inventario" name="sv_citas_inventario">
+                        <setting id="sv_cita_ubicaciones" string="Ubicaciones de inventario"
+                                 company_dependent="1"
+                                 help="Al finalizar la cita se descuentan los productos físicos: los cobrados salen a la ubicación de clientes y el consumo interno a la de consumo.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="sv_cita_ubicacion_origen_id" string="Origen" class="col-lg-4 o_light_label"/>
+                                    <field name="sv_cita_ubicacion_origen_id" placeholder="Existencias del almacén principal"
+                                           options="{'no_create': True}"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sv_cita_ubicacion_venta_id" string="Cobrados" class="col-lg-4 o_light_label"/>
+                                    <field name="sv_cita_ubicacion_venta_id" placeholder="Clientes"
+                                           options="{'no_create': True}"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sv_cita_ubicacion_consumo_id" string="Consumo interno" class="col-lg-4 o_light_label"/>
+                                    <field name="sv_cita_ubicacion_consumo_id" placeholder="Consumo en citas"
+                                           options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sv_citas_config" model="ir.actions.act_window">
+        <field name="name">Ajustes</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'sv_citas', 'bin_size': False}</field>
+    </record>
+</odoo>

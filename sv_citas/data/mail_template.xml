@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_cita_confirmada" model="mail.template">
+        <field name="name">Citas: confirmación</field>
+        <field name="model_id" ref="model_sv_cita"/>
+        <field name="subject">Su cita {{ object.name }} está confirmada</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="report_template_ids" eval="[(4, ref('sv_citas.action_report_cita'))]"/>
+        <field name="description">Se envía al cliente cuando se confirma la cita.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <t t-set="tz" t-value="object.partner_id.tz or object.user_id.tz or 'UTC'"/>
+    <p>Hola <t t-out="object.partner_id.name or ''">cliente</t>,</p>
+    <p>Su cita está confirmada:</p>
+    <ul>
+        <li>Número: <strong t-out="object.name or ''"/></li>
+        <li t-if="object.tipo_id">Servicio: <t t-out="object.tipo_id.name or ''"/></li>
+        <li>Fecha y hora: <t t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format='medium', lang_code=object.partner_id.lang) or ''"/></li>
+        <li>Le atiende: <t t-out="object.user_id.name or ''"/></li>
+        <li t-if="object.lugar">Lugar: <t t-out="object.lugar or ''"/></li>
+    </ul>
+    <p>Si necesita cambiarla, por favor avísenos con anticipación.</p>
+    <p>Saludos,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_cita_recordatorio" model="mail.template">
+        <field name="name">Citas: recordatorio</field>
+        <field name="model_id" ref="model_sv_cita"/>
+        <field name="subject">Recordatorio de su cita {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Se envía automáticamente antes de la cita.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <t t-set="tz" t-value="object.partner_id.tz or object.user_id.tz or 'UTC'"/>
+    <p>Hola <t t-out="object.partner_id.name or ''">cliente</t>,</p>
+    <p>Le recordamos su cita
+        <t t-if="object.tipo_id">de <strong t-out="object.tipo_id.name or ''"/></t>
+        el <strong t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format='medium', lang_code=object.partner_id.lang) or ''"/>
+        con <t t-out="object.user_id.name or ''"/>.</p>
+    <p t-if="object.lugar">Lugar: <t t-out="object.lugar or ''"/></p>
+    <p>¡Le esperamos!<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_cita_cancelada" model="mail.template">
+        <field name="name">Citas: cancelación</field>
+        <field name="model_id" ref="model_sv_cita"/>
+        <field name="subject">Su cita {{ object.name }} fue cancelada</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Se puede enviar al cliente al cancelar la cita.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <t t-set="tz" t-value="object.partner_id.tz or object.user_id.tz or 'UTC'"/>
+    <p>Hola <t t-out="object.partner_id.name or ''">cliente</t>,</p>
+    <p>Su cita del <strong t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format='medium', lang_code=object.partner_id.lang) or ''"/> fue cancelada.</p>
+    <p t-if="object.motivo_cancelacion_id">Motivo: <t t-out="object.motivo_cancelacion_id.name or ''"/></p>
+    <p>Puede comunicarse con nosotros para agendar una nueva fecha.</p>
+    <p>Saludos,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

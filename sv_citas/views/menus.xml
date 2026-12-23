@@ -4,8 +4,20 @@
               groups="group_sv_citas_usuario"/>
     <menuitem id="menu_sv_cita" name="Citas" parent="menu_sv_citas_root"
               action="action_sv_cita" sequence="10"/>
+    <menuitem id="menu_sv_citas_reportes" name="Reportes" parent="menu_sv_citas_root"
+              sequence="50"/>
+    <menuitem id="menu_sv_cita_analisis" name="Análisis de citas" parent="menu_sv_citas_reportes"
+              action="action_sv_cita_analisis" sequence="10"/>
     <menuitem id="menu_sv_citas_config" name="Configuración" parent="menu_sv_citas_root"
               sequence="90" groups="group_sv_citas_admin"/>
+    <menuitem id="menu_sv_citas_ajustes" name="Ajustes" parent="menu_sv_citas_config"
+              action="action_sv_citas_config" sequence="5" groups="base.group_system"/>
     <menuitem id="menu_sv_cita_tipo" name="Tipos de cita" parent="menu_sv_citas_config"
               action="action_sv_cita_tipo" sequence="10"/>
+    <menuitem id="menu_sv_cita_cabina" name="Cabinas / Estaciones" parent="menu_sv_citas_config"
+              action="action_sv_cita_cabina" sequence="20"/>
+    <menuitem id="menu_sv_cita_kit" name="Kits de productos" parent="menu_sv_citas_config"
+              action="action_sv_cita_kit" sequence="30"/>
+    <menuitem id="menu_sv_cita_motivo" name="Motivos de cancelación" parent="menu_sv_citas_config"
+              action="action_sv_cita_motivo" sequence="40"/>
 </odoo>

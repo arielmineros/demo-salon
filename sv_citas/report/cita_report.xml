@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_cita" model="ir.actions.report">
+        <field name="name">Comprobante de cita</field>
+        <field name="model">sv.cita</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sv_citas.report_cita</field>
+        <field name="report_file">sv_citas.report_cita</field>
+        <field name="print_report_name">'Cita - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sv_cita"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_cita_documento">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <t t-set="address">
+                <div t-field="o.partner_id"
+                     t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"], "no_marker": True}'/>
+            </t>
+            <div class="page">
+                <h2>Cita <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-3">
+                        <strong>Fecha:</strong>
+                        <p t-field="o.fecha_inicio"/>
+                    </div>
+                    <div class="col-3" t-if="o.tipo_id">
+                        <strong>Tipo:</strong>
+                        <p t-field="o.tipo_id"/>
+                    </div>
+                    <div class="col-3">
+                        <strong>Responsable:</strong>
+                        <p t-field="o.user_id"/>
+                    </div>
+                    <div class="col-3" t-if="o.cabina_id or o.lugar">
+                        <strong>Lugar:</strong>
+                        <p><span t-field="o.cabina_id"/> <span t-field="o.lugar"/></p>
+                    </div>
+                </div>
+                <p t-if="o.asunto"><strong>Asunto:</strong> <span t-field="o.asunto"/></p>
+
+                <t t-set="lineas" t-value="o.linea_ids.filtered('facturable')"/>
+                <table class="table table-sm o_main_table" t-if="lineas">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Descripción</th>
+                            <th class="text-end">Cantidad</th>
+                            <th class="text-end">Precio</th>
+                            <th class="text-end" t-if="any(lineas.mapped('descuento'))">Desc. (%)</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="lineas" t-as="l">
+                            <td><span t-field="l.name"/></td>
+                            <td class="text-end"><span t-field="l.cantidad"/> <span t-field="l.product_uom_id" groups="uom.group_uom"/></td>
+                            <td class="text-end"><span t-field="l.price_unit"/></td>
+                            <td class="text-end" t-if="any(lineas.mapped('descuento'))"><span t-field="l.descuento"/></td>
+                            <td class="text-end"><span t-field="l.price_subtotal"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row justify-content-end" t-if="lineas">
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr>
+                                <td>Subtotal</td>
+                                <td class="text-end"><span t-field="o.monto_sin_impuesto"/></td>
+                            </tr>
+                            <tr>
+                                <td>Impuestos</td>
+                                <td class="text-end"><span t-field="o.monto_impuesto"/></td>
+                            </tr>
+                            <tr class="border-black fw-bold">
+                                <td>Total</td>
+                                <td class="text-end"><span t-field="o.monto_total"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <p t-if="o.cortesia" class="fw-bold">Cita de cortesía: sin cargo.</p>
+                <p t-if="o.fecha_seguimiento">
+                    <strong>Próxima visita sugerida:</strong> <span t-field="o.fecha_seguimiento"/>
+                </p>
+                <div t-if="o.notas" class="mt-3">
+                    <strong>Notas:</strong>
+                    <div t-field="o.notas"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_cita">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="sv_citas.report_cita_documento" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

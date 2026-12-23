@@ -23,4 +23,34 @@
         <field name="duracion">0.5</field>
         <field name="color">10</field>
     </record>
+
+    <!-- Motivos de cancelación -->
+    <record id="motivo_cliente_cancelo" model="sv.cita.motivo.cancelacion">
+        <field name="name">El cliente canceló</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="motivo_cliente_reprogramo" model="sv.cita.motivo.cancelacion">
+        <field name="name">El cliente pidió otra fecha</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="motivo_responsable_no_disponible" model="sv.cita.motivo.cancelacion">
+        <field name="name">Responsable no disponible</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="motivo_sin_producto" model="sv.cita.motivo.cancelacion">
+        <field name="name">Falta de producto o insumos</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="motivo_otro" model="sv.cita.motivo.cancelacion">
+        <field name="name">Otro</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!-- Destino del consumo interno (insumos usados en los servicios) -->
+    <record id="stock_location_consumo_citas" model="stock.location">
+        <field name="name">Consumo en citas</field>
+        <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+        <field name="usage">inventory</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

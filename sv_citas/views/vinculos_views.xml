@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Historial de citas en el contacto -->
+    <record id="view_partner_form_sv_citas" model="ir.ui.view">
+        <field name="name">res.partner.form.sv_citas</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_ver_sv_citas"
+                        icon="fa-calendar-check-o" groups="sv_citas.group_sv_citas_usuario">
+                    <field string="Citas" name="sv_cita_count" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <!-- Cita de origen en la factura -->
+    <record id="view_move_form_sv_citas" model="ir.ui.view">
+        <field name="name">account.move.form.sv_citas</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_info_group']/field[@name='invoice_user_id']" position="after">
+                <field name="sv_cita_id" invisible="not sv_cita_id"
+                       groups="sv_citas.group_sv_citas_usuario"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

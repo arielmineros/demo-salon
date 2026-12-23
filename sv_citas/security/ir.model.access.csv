@@ -3,3 +3,15 @@ access_sv_cita_usuario,sv.cita usuario,model_sv_cita,group_sv_citas_usuario,1,1,
 access_sv_cita_admin,sv.cita admin,model_sv_cita,group_sv_citas_admin,1,1,1,1
 access_sv_cita_tipo_usuario,sv.cita.tipo usuario,model_sv_cita_tipo,group_sv_citas_usuario,1,0,0,0
 access_sv_cita_tipo_admin,sv.cita.tipo admin,model_sv_cita_tipo,group_sv_citas_admin,1,1,1,1
+access_sv_cita_linea_usuario,sv.cita.linea usuario,model_sv_cita_linea,group_sv_citas_usuario,1,1,1,1
+access_sv_cita_cabina_usuario,sv.cita.cabina usuario,model_sv_cita_cabina,group_sv_citas_usuario,1,0,0,0
+access_sv_cita_cabina_admin,sv.cita.cabina admin,model_sv_cita_cabina,group_sv_citas_admin,1,1,1,1
+access_sv_cita_motivo_usuario,sv.cita.motivo.cancelacion usuario,model_sv_cita_motivo_cancelacion,group_sv_citas_usuario,1,0,0,0
+access_sv_cita_motivo_admin,sv.cita.motivo.cancelacion admin,model_sv_cita_motivo_cancelacion,group_sv_citas_admin,1,1,1,1
+access_sv_cita_kit_usuario,sv.cita.kit usuario,model_sv_cita_kit,group_sv_citas_usuario,1,0,0,0
+access_sv_cita_kit_admin,sv.cita.kit admin,model_sv_cita_kit,group_sv_citas_admin,1,1,1,1
+access_sv_cita_kit_linea_usuario,sv.cita.kit.linea usuario,model_sv_cita_kit_linea,group_sv_citas_usuario,1,0,0,0
+access_sv_cita_kit_linea_admin,sv.cita.kit.linea admin,model_sv_cita_kit_linea,group_sv_citas_admin,1,1,1,1
+access_sv_cita_cancelar_wizard,sv.cita.cancelar.wizard,model_sv_cita_cancelar_wizard,group_sv_citas_usuario,1,1,1,1
+access_sv_cita_reprogramar_wizard,sv.cita.reprogramar.wizard,model_sv_cita_reprogramar_wizard,group_sv_citas_usuario,1,1,1,1
+access_stock_lot_sv_citas,stock.lot lectura citas,stock.model_stock_lot,group_sv_citas_usuario,1,0,0,0

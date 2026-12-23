@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cabinas / estaciones -->
+    <record id="view_sv_cita_cabina_list" model="ir.ui.view">
+        <field name="name">sv.cita.cabina.list</field>
+        <field name="model">sv.cita.cabina</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sv_cita_cabina" model="ir.actions.act_window">
+        <field name="name">Cabinas / Estaciones</field>
+        <field name="res_model">sv.cita.cabina</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registre sus cabinas, sillas o estaciones</p>
+            <p>Asignar una cabina a la cita evita que dos citas la ocupen al mismo tiempo.</p>
+        </field>
+    </record>
+
+    <!-- Motivos de cancelación -->
+    <record id="view_sv_cita_motivo_list" model="ir.ui.view">
+        <field name="name">sv.cita.motivo.cancelacion.list</field>
+        <field name="model">sv.cita.motivo.cancelacion</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sv_cita_motivo" model="ir.actions.act_window">
+        <field name="name">Motivos de cancelación</field>
+        <field name="res_model">sv.cita.motivo.cancelacion</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Kits de productos -->
+    <record id="view_sv_cita_kit_list" model="ir.ui.view">
+        <field name="name">sv.cita.kit.list</field>
+        <field name="model">sv.cita.kit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_kit_form" model="ir.ui.view">
+        <field name="name">sv.cita.kit.form</field>
+        <field name="model">sv.cita.kit</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="p. ej. Kit de tinte"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="linea_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id"/>
+                            <field name="cantidad"/>
+                            <field name="product_uom_category_id" column_invisible="1"/>
+                            <field name="product_uom_id" groups="uom.group_uom"
+                                   options="{'no_create': True}"/>
+                            <field name="facturable" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                    <field name="descripcion" placeholder="Descripción..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_cita_kit" model="ir.actions.act_window">
+        <field name="name">Kits de productos</field>
+        <field name="res_model">sv.cita.kit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cree un kit de productos</p>
+            <p>Un kit agrupa los productos que se usan normalmente en un servicio
+                (por ejemplo, tinte, oxidante y guantes) para cargarlos a la cita
+                con un clic. Puede asociarlo a un tipo de cita.</p>
+        </field>
+    </record>
+
+    <!-- Asistentes -->
+    <record id="view_sv_cita_cancelar_wizard_form" model="ir.ui.view">
+        <field name="name">sv.cita.cancelar.wizard.form</field>
+        <field name="model">sv.cita.cancelar.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancelar cita">
+                <group>
+                    <field name="cita_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="motivo_id" options="{'no_create': True}"/>
+                    <field name="detalle"/>
+                    <field name="enviar_correo"/>
+                    <field name="plantilla_id" invisible="not enviar_correo"
+                           required="enviar_correo" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_cancelar" string="Cancelar cita" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Descartar" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_reprogramar_wizard_form" model="ir.ui.view">
+        <field name="name">sv.cita.reprogramar.wizard.form</field>
+        <field name="model">sv.cita.reprogramar.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reprogramar citas">
+                <p class="text-muted">
+                    Solo se reprograman las citas en borrador o confirmadas.
+                </p>
+                <group>
+                    <field name="cita_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="horas" widget="float_time"/>
+                    <field name="user_id"/>
+                </group>
+                <footer>
+                    <button name="action_reprogramar" string="Reprogramar" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Descartar" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

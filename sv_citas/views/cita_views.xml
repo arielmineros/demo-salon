@@ -6,17 +6,26 @@
         <field name="arch" type="xml">
             <list decoration-muted="state in ('cancelada','no_asistio')"
                   decoration-success="state == 'realizada'"
-                  decoration-info="state == 'confirmada'">
+                  decoration-info="state == 'confirmada'"
+                  decoration-warning="state == 'por_facturar'">
                 <field name="name"/>
                 <field name="fecha_inicio"/>
                 <field name="fecha_fin" optional="hide"/>
                 <field name="partner_id"/>
                 <field name="tipo_id"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="cabina_id" optional="show"/>
                 <field name="lugar" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="monto_total" sum="Total" optional="show"/>
+                <field name="estado_pago" widget="badge" optional="show"
+                       decoration-success="estado_pago == 'pagada'"
+                       decoration-warning="estado_pago in ('pendiente', 'parcial')"
+                       decoration-muted="estado_pago == 'sin_factura'"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'realizada'"
-                       decoration-info="state in ('confirmada','en_curso')"
+                       decoration-info="state in ('confirmada','en_espera','en_curso','pausada')"
+                       decoration-warning="state == 'por_facturar'"
                        decoration-danger="state in ('cancelada','no_asistio')"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
@@ -31,46 +40,238 @@
                 <header>
                     <button name="action_confirmar" string="Confirmar" type="object"
                             class="btn-primary" invisible="state != 'borrador'"/>
-                    <button name="action_iniciar" string="Iniciar" type="object"
+                    <button name="action_llegada" string="Llegó el cliente" type="object"
                             class="btn-primary" invisible="state != 'confirmada'"/>
-                    <button name="action_realizada" string="Marcar realizada" type="object"
-                            class="btn-primary" invisible="state != 'en_curso'"/>
+                    <button name="action_iniciar" string="Iniciar atención" type="object"
+                            class="btn-primary" invisible="state != 'en_espera'"/>
+                    <button name="action_iniciar" string="Iniciar atención" type="object"
+                            invisible="state != 'confirmada'"/>
+                    <button name="action_pausar" string="Pausar" type="object"
+                            invisible="state != 'en_curso'"/>
+                    <button name="action_reanudar" string="Reanudar" type="object"
+                            class="btn-primary" invisible="state != 'pausada'"/>
+                    <button name="action_finalizar" string="Finalizar" type="object"
+                            class="btn-primary" invisible="state not in ('en_curso', 'pausada')"/>
+                    <button name="action_crear_factura" string="Crear factura" type="object"
+                            class="btn-primary" invisible="not mostrar_boton_factura"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_consumir_inventario" string="Descontar inventario"
+                            type="object"
+                            invisible="not consumo_pendiente or state not in ('en_curso', 'pausada', 'por_facturar', 'realizada')"
+                            confirm="Se descontarán del inventario los productos de la cita que aún no se han descontado. ¿Continuar?"/>
+                    <button name="action_agendar_siguiente" string="Agendar siguiente cita"
+                            type="object" class="btn-primary" invisible="state != 'realizada'"/>
+                    <button name="action_solicitar_cortesia" string="Solicitar cortesía"
+                            type="object" invisible="not mostrar_boton_cortesia"/>
+                    <button name="action_aprobar_cortesia" string="Aprobar cortesía" type="object"
+                            class="btn-success" invisible="not cortesia_solicitada"
+                            groups="sv_citas.group_sv_citas_admin"/>
+                    <button name="action_rechazar_cortesia" string="Rechazar cortesía"
+                            type="object" invisible="not cortesia_solicitada"
+                            groups="sv_citas.group_sv_citas_admin"/>
+                    <button name="action_enviar_correo" string="Enviar por correo" type="object"
+                            invisible="state in ('cancelada', 'no_asistio')"/>
+                    <button name="action_imprimir" string="Imprimir" type="object"/>
                     <button name="action_no_asistio" string="No asistió" type="object"
                             invisible="state != 'confirmada'"/>
                     <button name="action_cancelar" string="Cancelar" type="object"
-                            invisible="state not in ('borrador', 'confirmada', 'en_curso')"/>
+                            invisible="state not in ('borrador', 'confirmada', 'en_espera')"/>
+                    <button name="action_reabrir" string="Reabrir" type="object"
+                            invisible="state not in ('por_facturar', 'realizada')"
+                            groups="sv_citas.group_sv_citas_admin"/>
                     <button name="action_borrador" string="Volver a borrador" type="object"
                             invisible="state not in ('cancelada', 'no_asistio')"/>
                     <field name="state" widget="statusbar"
-                           statusbar_visible="borrador,confirmada,en_curso,realizada"/>
+                           statusbar_visible="borrador,confirmada,en_espera,en_curso,por_facturar,realizada"/>
                 </header>
                 <sheet>
-                    <widget name="web_ribbon" title="Archivada" bg_color="bg-danger"
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ver_facturas" type="object" class="oe_stat_button"
+                                icon="fa-pencil-square-o" invisible="factura_count == 0"
+                                groups="account.group_account_invoice">
+                            <field name="factura_count" widget="statinfo" string="Facturas"/>
+                        </button>
+                        <button name="action_ver_movimientos" type="object" class="oe_stat_button"
+                                icon="fa-cubes" invisible="stock_move_count == 0"
+                                groups="stock.group_stock_user">
+                            <field name="stock_move_count" widget="statinfo" string="Inventario"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivada" bg_color="text-bg-danger"
                             invisible="active"/>
+                    <widget name="web_ribbon" title="Cortesía" bg_color="text-bg-info"
+                            invisible="not active or not cortesia"/>
+                    <widget name="web_ribbon" title="Pagada" bg_color="text-bg-success"
+                            invisible="not active or cortesia or estado_pago != 'pagada'"/>
                     <div class="oe_title">
                         <h1><field name="name"/></h1>
                         <h2><field name="asunto" placeholder="Asunto de la cita..."/></h2>
                     </div>
                     <group>
                         <group string="Cliente">
-                            <field name="partner_id"/>
+                            <field name="partner_id"
+                                   readonly="state not in ('borrador', 'confirmada', 'en_espera')"/>
                             <field name="telefono" widget="phone"/>
                             <field name="email" widget="email"/>
+                            <field name="pricelist_id" groups="product.group_product_pricelist"
+                                   options="{'no_create': True}"
+                                   readonly="state in ('realizada', 'cancelada', 'no_asistio')"/>
+                            <field name="estado_pago" invisible="estado_pago == 'sin_factura'"
+                                   groups="account.group_account_invoice"/>
                         </group>
                         <group string="Agenda">
-                            <field name="tipo_id" options="{'no_create_edit': True}"/>
+                            <field name="tipo_id" options="{'no_create_edit': True}"
+                                   readonly="state in ('realizada', 'cancelada', 'no_asistio')"/>
                             <field name="user_id"/>
+                            <field name="cabina_id" options="{'no_create': True}"/>
                             <field name="fecha_inicio"/>
                             <field name="duracion" widget="float_time"/>
                             <field name="fecha_fin"/>
                             <field name="lugar"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="active" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
                         </group>
                     </group>
                     <notebook>
+                        <page string="Productos y servicios" name="lineas">
+                            <div class="d-flex align-items-baseline gap-2 mb-2"
+                                 invisible="state in ('realizada', 'cancelada', 'no_asistio')">
+                                <span class="text-muted">Agregar kit:</span>
+                                <field name="kit_id" class="w-25" options="{'no_create': True}"
+                                       placeholder="Elija un kit..."/>
+                                <span class="text-muted" invisible="not kit_id">x</span>
+                                <field name="kit_cantidad" class="oe_inline" style="width: 4rem;"
+                                       invisible="not kit_id"/>
+                                <button name="action_cargar_kit" type="object" string="Agregar"
+                                        class="btn-secondary btn-sm" invisible="not kit_id"/>
+                            </div>
+                            <field name="linea_ids"
+                                   readonly="state in ('realizada', 'cancelada', 'no_asistio')">
+                                <list editable="bottom"
+                                      decoration-muted="not facturable">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"
+                                           readonly="consumido or facturado"/>
+                                    <field name="name" optional="show"
+                                           readonly="facturado"/>
+                                    <field name="lot_id" groups="stock.group_production_lot"
+                                           invisible="tracking == 'none'"
+                                           readonly="consumido"
+                                           options="{'no_create': True}"
+                                           context="{'default_product_id': product_id}"/>
+                                    <field name="cantidad" readonly="consumido or facturado"/>
+                                    <field name="product_uom_id" groups="uom.group_uom"
+                                           readonly="consumido or facturado"
+                                           options="{'no_create': True}"/>
+                                    <field name="price_unit" readonly="facturado"/>
+                                    <field name="descuento" optional="hide"
+                                           readonly="facturado"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"
+                                           readonly="facturado"
+                                           options="{'no_create': True}"/>
+                                    <field name="facturable" widget="boolean_toggle"
+                                           readonly="facturado"/>
+                                    <field name="price_subtotal" string="Subtotal"/>
+                                    <field name="consumido" optional="show" string="Inv."/>
+                                    <field name="facturado" optional="show"/>
+                                    <field name="tracking" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="desde_tipo" column_invisible="1"/>
+                                    <field name="product_uom_category_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="monto_sin_impuesto"/>
+                                <field name="monto_impuesto"/>
+                                <field name="monto_total" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <div class="text-muted small" invisible="not linea_ids">
+                                Las líneas con "Cobrar" desactivado son consumo interno: se
+                                descuentan del inventario al finalizar la cita pero no se facturan.
+                            </div>
+                        </page>
+                        <page string="Atención" name="atencion">
+                            <group>
+                                <group string="Tiempos">
+                                    <field name="fecha_llegada"/>
+                                    <field name="fecha_inicio_atencion"/>
+                                    <field name="pausa_inicio" invisible="not pausa_inicio"/>
+                                    <field name="fecha_fin_atencion"/>
+                                </group>
+                                <group string="Duraciones">
+                                    <field name="tiempo_espera" widget="float_time"/>
+                                    <field name="tiempo_pausa" widget="float_time"/>
+                                    <field name="duracion_real" widget="float_time"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Facturación" name="facturacion"
+                              groups="account.group_account_invoice">
+                            <group>
+                                <group>
+                                    <field name="politica_facturacion"/>
+                                    <field name="cortesia" groups="sv_citas.group_sv_citas_admin"/>
+                                    <field name="cortesia_solicitada" readonly="1"
+                                           invisible="not cortesia_solicitada"/>
+                                </group>
+                                <group>
+                                    <field name="estado_pago"/>
+                                </group>
+                            </group>
+                            <field name="factura_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount_total_signed" string="Total"/>
+                                    <field name="payment_state" widget="badge"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Seguimiento" name="seguimiento">
+                            <group>
+                                <group string="Próxima visita">
+                                    <field name="fecha_seguimiento"/>
+                                    <field name="cita_origen_id"/>
+                                </group>
+                                <group string="Recordatorio">
+                                    <field name="fecha_recordatorio"/>
+                                    <field name="recordatorio_enviado"/>
+                                </group>
+                            </group>
+                            <field name="cita_siguiente_ids" readonly="1"
+                                   invisible="not cita_siguiente_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="tipo_id"/>
+                                    <field name="user_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Fotos" name="fotos">
+                            <group>
+                                <group string="Antes">
+                                    <field name="foto_antes" widget="image" nolabel="1" colspan="2"/>
+                                </group>
+                                <group string="Después">
+                                    <field name="foto_despues" widget="image" nolabel="1" colspan="2"/>
+                                </group>
+                            </group>
+                        </page>
                         <page string="Notas" name="notas">
                             <field name="notas" placeholder="Notas de la cita..."/>
+                        </page>
+                        <page string="Cancelación" name="cancelacion"
+                              invisible="state != 'cancelada'">
+                            <group>
+                                <field name="motivo_cancelacion_id"/>
+                                <field name="detalle_cancelacion"/>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
@@ -87,6 +288,8 @@
                       color="user_id" mode="week" quick_create="0">
                 <field name="partner_id"/>
                 <field name="tipo_id"/>
+                <field name="cabina_id" filters="1"/>
+                <field name="user_id" filters="1"/>
                 <field name="state"/>
             </calendar>
         </field>
@@ -99,6 +302,7 @@
             <kanban default_group_by="state" quick_create="false" highlight_color="color">
                 <field name="color"/>
                 <field name="state"/>
+                <field name="currency_id"/>
                 <templates>
                     <t t-name="card">
                         <div>
@@ -106,7 +310,11 @@
                             <div><field name="name"/></div>
                             <div><field name="fecha_inicio"/></div>
                             <div class="text-muted"><field name="tipo_id"/></div>
+                            <div class="text-muted"><field name="cabina_id"/></div>
                             <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="monto_total" widget="monetary"/>
+                                </div>
                                 <div class="oe_kanban_bottom_right">
                                     <field name="user_id" widget="many2one_avatar_user"/>
                                 </div>
@@ -115,6 +323,29 @@
                     </t>
                 </templates>
             </kanban>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_pivot" model="ir.ui.view">
+        <field name="name">sv.cita.pivot</field>
+        <field name="model">sv.cita</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de citas" sample="1">
+                <field name="fecha_inicio" interval="month" type="col"/>
+                <field name="user_id" type="row"/>
+                <field name="monto_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_graph" model="ir.ui.view">
+        <field name="name">sv.cita.graph</field>
+        <field name="model">sv.cita</field>
+        <field name="arch" type="xml">
+            <graph string="Citas" sample="1">
+                <field name="fecha_inicio" interval="week"/>
+                <field name="state"/>
+            </graph>
         </field>
     </record>
 
@@ -128,19 +359,38 @@
                 <field name="asunto"/>
                 <field name="user_id"/>
                 <field name="tipo_id"/>
+                <field name="cabina_id"/>
+                <field name="linea_ids" string="Producto/Servicio"
+                       filter_domain="[('linea_ids.product_id', 'ilike', self)]"/>
                 <filter name="mis_citas" string="Mis citas" domain="[('user_id', '=', uid)]"/>
                 <separator/>
                 <filter name="hoy" string="Hoy"
                         domain="[('fecha_inicio', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), ('fecha_inicio', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                <filter name="fecha" string="Fecha" date="fecha_inicio"/>
+                <separator/>
                 <filter name="pendientes" string="Pendientes"
-                        domain="[('state', 'in', ('borrador','confirmada','en_curso'))]"/>
+                        domain="[('state', 'in', ('borrador','confirmada','en_espera','en_curso','pausada'))]"/>
+                <filter name="por_facturar" string="Por facturar"
+                        domain="[('state', '=', 'por_facturar')]"/>
+                <filter name="realizadas" string="Realizadas"
+                        domain="[('state', '=', 'realizada')]"/>
+                <separator/>
+                <filter name="pago_pendiente" string="Pago pendiente"
+                        domain="[('estado_pago', 'in', ('pendiente', 'parcial'))]"/>
+                <filter name="pagadas" string="Pagadas"
+                        domain="[('estado_pago', '=', 'pagada')]"/>
+                <filter name="cortesias" string="Cortesías" domain="[('cortesia', '=', True)]"/>
+                <filter name="cortesia_solicitada" string="Cortesía por aprobar"
+                        domain="[('cortesia_solicitada', '=', True)]"/>
                 <separator/>
                 <filter name="archivadas" string="Archivadas" domain="[('active', '=', False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="g_estado" string="Estado" context="{'group_by': 'state'}"/>
                     <filter name="g_responsable" string="Responsable" context="{'group_by': 'user_id'}"/>
                     <filter name="g_tipo" string="Tipo" context="{'group_by': 'tipo_id'}"/>
+                    <filter name="g_cabina" string="Cabina / Estación" context="{'group_by': 'cabina_id'}"/>
                     <filter name="g_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                    <filter name="g_pago" string="Estado de pago" context="{'group_by': 'estado_pago'}"/>
                     <filter name="g_fecha" string="Fecha" context="{'group_by': 'fecha_inicio:day'}"/>
                 </group>
             </search>
@@ -150,11 +400,37 @@
     <record id="action_sv_cita" model="ir.actions.act_window">
         <field name="name">Citas</field>
         <field name="res_model">sv.cita</field>
-        <field name="view_mode">calendar,list,kanban,form</field>
+        <field name="view_mode">calendar,list,kanban,form,pivot,graph</field>
         <field name="context">{'search_default_pendientes': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Registre su primera cita</p>
-            <p>Agende citas con sus clientes y dé seguimiento a su estado.</p>
+            <p>Agende citas con sus clientes, registre los productos y servicios,
+                descuente el inventario y facture al terminar.</p>
         </field>
+    </record>
+
+    <record id="action_sv_cita_analisis" model="ir.actions.act_window">
+        <field name="name">Análisis de citas</field>
+        <field name="res_model">sv.cita</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_realizadas': 1}</field>
+    </record>
+
+    <record id="action_sv_cita_cancelar_lote" model="ir.actions.act_window">
+        <field name="name">Cancelar citas</field>
+        <field name="res_model">sv.cita.cancelar.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_sv_cita"/>
+        <field name="binding_view_types">list,kanban</field>
+    </record>
+
+    <record id="action_sv_cita_reprogramar" model="ir.actions.act_window">
+        <field name="name">Reprogramar citas</field>
+        <field name="res_model">sv.cita.reprogramar.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_sv_cita"/>
+        <field name="binding_view_types">list,kanban</field>
     </record>
 </odoo>

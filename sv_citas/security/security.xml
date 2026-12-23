@@ -24,6 +24,24 @@
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
 
+    <record id="rule_sv_cita_linea_company" model="ir.rule">
+        <field name="name">Línea de cita: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_linea"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_sv_cita_cabina_company" model="ir.rule">
+        <field name="name">Cabina: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_cabina"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_sv_cita_kit_company" model="ir.rule">
+        <field name="name">Kit de citas: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_kit"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
     <record id="rule_sv_cita_tipo_company" model="ir.rule">
         <field name="name">Tipo de cita: multicompañía</field>
         <field name="model_id" ref="model_sv_cita_tipo"/>
