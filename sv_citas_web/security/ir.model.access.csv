@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sv_cita_horario_usuario,sv.cita.horario usuario,model_sv_cita_horario,sv_citas.group_sv_citas_usuario,1,0,0,0
+access_sv_cita_horario_admin,sv.cita.horario admin,model_sv_cita_horario,sv_citas.group_sv_citas_admin,1,1,1,1
+access_sv_cita_horario_linea_usuario,sv.cita.horario.linea usuario,model_sv_cita_horario_linea,sv_citas.group_sv_citas_usuario,1,0,0,0
+access_sv_cita_horario_linea_admin,sv.cita.horario.linea admin,model_sv_cita_horario_linea,sv_citas.group_sv_citas_admin,1,1,1,1
+access_sv_cita_bloqueo_usuario,sv.cita.bloqueo usuario,model_sv_cita_bloqueo,sv_citas.group_sv_citas_usuario,1,1,1,1
+access_sv_cita_portal,sv.cita portal,sv_citas.model_sv_cita,base.group_portal,1,0,0,0

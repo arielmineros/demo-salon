@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sv_cita_bloqueo" name="Bloqueos de agenda"
+              parent="sv_citas.menu_sv_citas_root" action="action_sv_cita_bloqueo" sequence="20"/>
+    <menuitem id="menu_sv_cita_horario" name="Horarios de atención"
+              parent="sv_citas.menu_sv_citas_config" action="action_sv_cita_horario" sequence="15"/>
+</odoo>

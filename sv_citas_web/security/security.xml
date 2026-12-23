@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_sv_cita_portal" model="ir.rule">
+        <field name="name">Cita: el cliente del portal solo ve sus citas</field>
+        <field name="model_id" ref="sv_citas.model_sv_cita"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_sv_cita_horario_company" model="ir.rule">
+        <field name="name">Horario de atención: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_horario"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_sv_cita_bloqueo_company" model="ir.rule">
+        <field name="name">Bloqueo de agenda: multicompañía</field>
+        <field name="model_id" ref="model_sv_cita_bloqueo"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Horarios de atención -->
+    <record id="view_sv_cita_horario_list" model="ir.ui.view">
+        <field name="name">sv.cita.horario.list</field>
+        <field name="model">sv.cita.horario</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+                <field name="tz"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_horario_form" model="ir.ui.view">
+        <field name="name">sv.cita.horario.form</field>
+        <field name="model">sv.cita.horario</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="p. ej. Horario general"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_ids" widget="many2many_avatar_user"
+                                   options="{'no_create': True}"/>
+                            <field name="tz"/>
+                        </group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="linea_ids">
+                        <list editable="bottom">
+                            <field name="dia"/>
+                            <field name="hora_desde" widget="float_time"/>
+                            <field name="hora_hasta" widget="float_time"/>
+                        </list>
+                    </field>
+                    <div class="text-muted small">
+                        Los clientes solo pueden agendar dentro de estas horas, con los responsables
+                        de este horario, y nunca encima de otra cita o de un bloqueo de agenda.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_cita_horario" model="ir.actions.act_window">
+        <field name="name">Horarios de atención</field>
+        <field name="res_model">sv.cita.horario</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Defina su horario de atención</p>
+            <p>Indique qué días y a qué horas atiende cada responsable; con eso el sitio web
+                calcula los horarios libres para que sus clientes agenden.</p>
+        </field>
+    </record>
+
+    <!-- Bloqueos de agenda -->
+    <record id="view_sv_cita_bloqueo_list" model="ir.ui.view">
+        <field name="name">sv.cita.bloqueo.list</field>
+        <field name="model">sv.cita.bloqueo</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user" placeholder="Todos"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_bloqueo_calendar" model="ir.ui.view">
+        <field name="name">sv.cita.bloqueo.calendar</field>
+        <field name="model">sv.cita.bloqueo</field>
+        <field name="arch" type="xml">
+            <calendar string="Bloqueos" date_start="fecha_inicio" date_stop="fecha_fin"
+                      color="user_id" mode="month" quick_create="0">
+                <field name="name"/>
+                <field name="user_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_bloqueo_form" model="ir.ui.view">
+        <field name="name">sv.cita.bloqueo.form</field>
+        <field name="model">sv.cita.bloqueo</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="p. ej. Vacaciones, feriado, capacitación"/>
+                        <field name="user_id" placeholder="Todos los responsables"/>
+                        <field name="fecha_inicio"/>
+                        <field name="fecha_fin"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sv_cita_bloqueo" model="ir.actions.act_window">
+        <field name="name">Bloqueos de agenda</field>
+        <field name="res_model">sv.cita.bloqueo</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Bloquee horas en la agenda</p>
+            <p>Vacaciones, feriados o reuniones: en esas horas los clientes no podrán agendar en línea.</p>
+        </field>
+    </record>
+
+    <!-- Tipo de cita: publicación en el sitio web -->
+    <record id="view_sv_cita_tipo_form_web" model="ir.ui.view">
+        <field name="name">sv.cita.tipo.form.web</field>
+        <field name="model">sv.cita.tipo</field>
+        <field name="inherit_id" ref="sv_citas.view_sv_cita_tipo_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='descripcion']" position="after">
+                <group string="Sitio web" name="sitio_web">
+                    <group>
+                        <field name="web_publicado"/>
+                        <field name="web_user_ids" widget="many2many_avatar_user"
+                               invisible="not web_publicado" placeholder="Todos los que tienen horario"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="imagen" widget="image" class="oe_avatar"
+                               invisible="not web_publicado"/>
+                    </group>
+                    <field name="web_descripcion" colspan="2" nolabel="1" invisible="not web_publicado"
+                           placeholder="Descripción que verán los clientes al agendar..."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_tipo_list_web" model="ir.ui.view">
+        <field name="name">sv.cita.tipo.list.web</field>
+        <field name="model">sv.cita.tipo</field>
+        <field name="inherit_id" ref="sv_citas.view_sv_cita_tipo_list"/>
+        <field name="arch" type="xml">
+            <field name="duracion" position="after">
+                <field name="web_publicado" widget="boolean_toggle" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Cita: origen en línea -->
+    <record id="view_sv_cita_form_web" model="ir.ui.view">
+        <field name="name">sv.cita.form.web</field>
+        <field name="model">sv.cita</field>
+        <field name="inherit_id" ref="sv_citas.view_sv_cita_form"/>
+        <field name="arch" type="xml">
+            <field name="lugar" position="before">
+                <field name="agendada_en_linea" invisible="not agendada_en_linea"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_search_web" model="ir.ui.view">
+        <field name="name">sv.cita.search.web</field>
+        <field name="model">sv.cita</field>
+        <field name="inherit_id" ref="sv_citas.view_sv_cita_search"/>
+        <field name="arch" type="xml">
+            <filter name="cortesias" position="before">
+                <filter name="en_linea" string="Agendadas en línea"
+                        domain="[('agendada_en_linea', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_sv_cita_list_web" model="ir.ui.view">
+        <field name="name">sv.cita.list.web</field>
+        <field name="model">sv.cita</field>
+        <field name="inherit_id" ref="sv_citas.view_sv_cita_list"/>
+        <field name="arch" type="xml">
+            <field name="cabina_id" position="after">
+                <field name="agendada_en_linea" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Ajustes -->
+    <record id="res_config_settings_view_form_web" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sv_citas_web</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sv_citas.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="sv_citas_avisos" position="after">
+                <block title="Citas en línea" name="sv_citas_web">
+                    <setting id="sv_cita_web_ventana" string="Cuándo se puede agendar" company_dependent="1"
+                             help="Rango en el que los clientes pueden agendar y separación entre los horarios ofrecidos.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="sv_cita_web_dias" string="Hasta (días)" class="col-lg-5 o_light_label"/>
+                                <field name="sv_cita_web_dias"/>
+                            </div>
+                            <div class="row">
+                                <label for="sv_cita_web_horas_minimas" string="Anticipación mínima" class="col-lg-5 o_light_label"/>
+                                <field name="sv_cita_web_horas_minimas" widget="float_time"/>
+                            </div>
+                            <div class="row">
+                                <label for="sv_cita_web_intervalo" string="Cada (minutos)" class="col-lg-5 o_light_label"/>
+                                <field name="sv_cita_web_intervalo"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sv_cita_web_confirmar" company_dependent="1"
+                             help="Si se desactiva, las citas en línea quedan en borrador y el responsable recibe una actividad para confirmarlas.">
+                        <field name="sv_cita_web_confirmar"/>
+                    </setting>
+                    <setting id="sv_cita_web_cancelar" company_dependent="1"
+                             help="Permite al cliente cancelar desde el portal hasta cierto tiempo antes de la cita.">
+                        <field name="sv_cita_web_permitir_cancelar"/>
+                        <div class="content-group" invisible="not sv_cita_web_permitir_cancelar">
+                            <div class="row mt8">
+                                <label for="sv_cita_web_horas_cancelacion" string="Hasta (horas antes)" class="col-lg-5 o_light_label"/>
+                                <field name="sv_cita_web_horas_cancelacion" widget="float_time"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sv_cita_web_precio" company_dependent="1"
+                             help="Muestra el precio (con impuestos) del servicio al agendar.">
+                        <field name="sv_cita_web_mostrar_precio"/>
+                    </setting>
+                    <setting id="sv_cita_web_enlaces" string="Enlaces"
+                             help="Página pública para agendar y configuración de horarios.">
+                        <div class="content-group">
+                            <div class="mt8"><a href="/citas/agendar" target="_blank"><i class="oi oi-arrow-right me-1"/>Abrir la página para agendar</a></div>
+                            <div><button name="%(sv_citas_web.action_sv_cita_horario)d" type="action" class="btn-link p-0" icon="oi-arrow-right" string="Horarios de atención"/></div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

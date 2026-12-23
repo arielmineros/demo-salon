@@ -1,0 +1,34 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "sv_citas_web",
+    'summary': """Agendamiento de citas en línea desde el sitio web y portal del cliente""",
+    'description': """
+Permite que los clientes agenden sus citas por su cuenta desde el sitio web:
+
+* Servicios publicados (tipos de cita) con imagen, descripción, duración y precio.
+* Disponibilidad calculada al momento a partir de los horarios de atención de
+  cada responsable, las citas ya agendadas y los bloqueos de agenda.
+* El cliente elige servicio, responsable (o el primero disponible), día y hora;
+  inicia sesión o se registra y confirma.
+* Portal "Mis citas": lista, detalle, mensajes con el negocio y cancelación con
+  anticipación configurable.
+* Confirmación automática o manual, y aviso al responsable.
+    """,
+    'author': "",
+    'website': "",
+    'category': 'Services',
+    'version': '18.0.1.0.0',
+    'depends': ['sv_citas', 'website', 'portal'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/website_data.xml',
+        'views/backend_views.xml',
+        'views/templates_web.xml',
+        'views/templates_portal.xml',
+        'views/menus.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
+}

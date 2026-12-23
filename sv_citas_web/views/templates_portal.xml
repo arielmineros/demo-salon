@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tarjetas en /my -->
+    <template id="portal_my_home_sv_citas" name="Portal: mis citas" inherit_id="portal.portal_my_home"
+              customize_show="True" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/sv_citas_web/static/src/img/citas.svg'"/>
+                <t t-set="title">Citas</t>
+                <t t-set="text">Consulte o cancele sus citas</t>
+                <t t-set="url" t-value="'/my/citas'"/>
+                <t t-set="placeholder_count" t-value="'sv_cita_count'"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/sv_citas_web/static/src/img/citas.svg'"/>
+                <t t-set="title">Agendar una cita</t>
+                <t t-set="text">Elija el servicio, el día y la hora</t>
+                <t t-set="url" t-value="'/citas/agendar'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs_sv_citas" name="Portal: migas de citas"
+              inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'sv_citas'" class="breadcrumb-item active">Citas</li>
+            <li t-if="page_name == 'sv_cita'" class="breadcrumb-item"><a href="/my/citas">Citas</a></li>
+            <li t-if="page_name == 'sv_cita'" class="breadcrumb-item active" t-esc="cita.name"/>
+        </xpath>
+    </template>
+
+    <template id="portal_estado_cita" name="Estado de la cita">
+        <t t-set="clase" t-value="{'borrador': 'text-bg-warning', 'confirmada': 'text-bg-info',
+                                   'realizada': 'text-bg-success', 'cancelada': 'text-bg-danger',
+                                   'no_asistio': 'text-bg-danger'}.get(c.state, 'text-bg-secondary')"/>
+        <span t-attf-class="badge rounded-pill #{clase}">
+            <t t-if="c.state == 'borrador'">Por confirmar</t>
+            <t t-else="" t-esc="dict(c._fields['state']._description_selection(c.env)).get(c.state)"/>
+        </span>
+    </template>
+
+    <!-- Lista -->
+    <template id="portal_mis_citas" name="Portal: lista de citas">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Citas</t>
+            </t>
+            <div class="mb-3">
+                <a href="/citas/agendar" class="btn btn-primary"><i class="fa fa-plus me-1"/>Agendar una cita</a>
+            </div>
+            <p t-if="not citas" class="alert alert-info">
+                <t t-if="filterby == 'proximas'">No tiene citas próximas.</t>
+                <t t-else="">Todavía no tiene citas.</t>
+            </p>
+            <t t-if="citas" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Cita</th>
+                        <th>Fecha</th>
+                        <th class="d-none d-md-table-cell">Servicio</th>
+                        <th class="d-none d-md-table-cell">Le atiende</th>
+                        <th class="text-end">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="citas" t-as="c">
+                        <td><a t-att-href="c.get_portal_url()" t-esc="c.name"/></td>
+                        <td><span t-field="c.fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEE d MMM y, HH:mm'}"/></td>
+                        <td class="d-none d-md-table-cell" t-esc="c.tipo_id.name"/>
+                        <td class="d-none d-md-table-cell" t-esc="c.user_id.name"/>
+                        <td class="text-end"><t t-call="sv_citas_web.portal_estado_cita"/></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- Detalle -->
+    <template id="portal_cita" name="Portal: cita">
+        <t t-call="portal.portal_layout">
+            <div t-if="agendada" class="alert alert-success" role="alert">
+                <strong>¡Listo!</strong>
+                <t t-if="cita.state == 'confirmada'">Su cita está confirmada.</t>
+                <t t-else="">Recibimos su solicitud; le avisaremos cuando la confirmemos.</t>
+            </div>
+            <div t-if="cancelada" class="alert alert-info" role="alert">Su cita fue cancelada.</div>
+            <div t-if="error" class="alert alert-warning" role="alert">
+                Esta cita ya no se puede cancelar en línea. Por favor comuníquese con nosotros.
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h4 class="mb-0">Cita <t t-esc="cita.name"/></h4>
+                    <t t-call="sv_citas_web.portal_estado_cita"><t t-set="c" t-value="cita"/></t>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Fecha y hora</dt>
+                        <dd class="col-sm-9 text-capitalize">
+                            <span t-field="cita.fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEEE d MMMM y, HH:mm'}"/>
+                        </dd>
+                        <dt class="col-sm-3">Duración</dt>
+                        <dd class="col-sm-9" t-esc="duracion_txt"/>
+                        <t t-if="cita.tipo_id">
+                            <dt class="col-sm-3">Servicio</dt>
+                            <dd class="col-sm-9" t-esc="cita.tipo_id.name"/>
+                        </t>
+                        <dt class="col-sm-3">Le atiende</dt>
+                        <dd class="col-sm-9" t-esc="cita.user_id.name"/>
+                        <t t-if="cita.lugar">
+                            <dt class="col-sm-3">Lugar</dt>
+                            <dd class="col-sm-9" t-esc="cita.lugar"/>
+                        </t>
+                        <t t-if="cita.state == 'cancelada' and cita.motivo_cancelacion_id">
+                            <dt class="col-sm-3">Motivo de cancelación</dt>
+                            <dd class="col-sm-9" t-esc="cita.motivo_cancelacion_id.name"/>
+                        </t>
+                    </dl>
+
+                    <t t-set="lineas" t-value="cita.linea_ids.filtered('facturable')"/>
+                    <t t-if="lineas">
+                        <h5 class="mt-4">Detalle</h5>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr t-foreach="lineas" t-as="l">
+                                    <td t-esc="l.name"/>
+                                    <td class="text-end"><span t-field="l.price_total"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td>Total estimado</td>
+                                    <td class="text-end"><span t-field="cita.monto_total"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+                </div>
+                <div class="card-footer d-flex flex-wrap gap-2">
+                    <a href="/citas/agendar" class="btn btn-primary"><i class="fa fa-plus me-1"/>Agendar otra cita</a>
+                    <button t-if="cita.puede_cancelar_portal" type="button" class="btn btn-outline-danger"
+                            data-bs-toggle="modal" data-bs-target="#sv_cita_cancelar">Cancelar cita</button>
+                </div>
+            </div>
+
+            <div t-if="cita.puede_cancelar_portal" class="modal fade" id="sv_cita_cancelar" tabindex="-1"
+                 aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <form class="modal-content" method="post"
+                          t-attf-action="/my/citas/#{cita.id}/cancelar">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                        <div class="modal-header">
+                            <h5 class="modal-title">Cancelar cita</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"/>
+                        </div>
+                        <div class="modal-body">¿Seguro que desea cancelar su cita?</div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                            <button type="submit" class="btn btn-danger">Sí, cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4>Mensajes</h4>
+                <t t-call="portal.message_thread"/>
+            </div>
+        </t>
+    </template>
+</odoo>
