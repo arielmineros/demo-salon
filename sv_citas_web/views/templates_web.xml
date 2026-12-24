@@ -1,176 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Encabezado de pasos -->
+    <!-- Encabezado: volver y pasos -->
     <template id="agendar_pasos" name="Pasos para agendar">
-        <ol class="breadcrumb bg-transparent px-0 mb-4">
-            <li t-attf-class="breadcrumb-item #{'active fw-bold' if paso == 1 else ''}">
-                <a t-if="paso &gt; 1" href="/citas/agendar">1. Servicio</a>
-                <span t-else="">1. Servicio</span>
-            </li>
-            <li t-attf-class="breadcrumb-item #{'active fw-bold' if paso == 2 else ''}">
-                <a t-if="paso &gt; 2" t-attf-href="/citas/agendar/#{tipo.id}">2. Día y hora</a>
-                <span t-else="">2. Día y hora</span>
-            </li>
-            <li t-attf-class="breadcrumb-item #{'active fw-bold' if paso == 3 else ''}">3. Confirmar</li>
-        </ol>
-    </template>
-
-    <template id="agendar_resumen_servicio" name="Resumen del servicio">
-        <div class="d-flex align-items-center gap-3">
-            <img t-if="tipo.imagen" t-att-src="image_data_uri(tipo.imagen)" alt=""
-                 class="rounded" style="width: 72px; height: 72px; object-fit: cover;"/>
-            <div>
-                <h4 class="mb-1" t-esc="tipo.name"/>
-                <div class="text-muted">
-                    <i class="fa fa-clock-o me-1"/><t t-esc="duracion_txt"/>
-                    <t t-if="precio">
-                        <span class="mx-2">·</span>
-                        <span t-esc="precio['monto']"
-                              t-options="{'widget': 'monetary', 'display_currency': precio['moneda']}"/>
-                    </t>
-                </div>
-            </div>
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <a t-if="volver" t-att-href="volver" class="o_sv_volver" aria-label="Volver al paso anterior">
+                <i class="fa fa-arrow-left" aria-hidden="true"/>
+            </a>
+            <nav aria-label="Pasos para agendar">
+                <ol class="o_sv_pasos">
+                    <li t-foreach="pasos" t-as="p" t-att-aria-current="'step' if p['actual'] else None">
+                        <a t-if="p['url']" t-att-href="p['url']" t-esc="p['texto']"/>
+                        <span t-else="" t-esc="p['texto']"/>
+                    </li>
+                </ol>
+            </nav>
         </div>
     </template>
 
-    <!-- Paso 1: elegir servicio -->
+    <template id="agendar_precio" name="Precio del servicio">
+        <t t-if="precio['desde']">desde </t><span t-esc="precio['monto']"
+            t-options="{'widget': 'monetary', 'display_currency': precio['moneda']}"/>
+    </template>
+
+    <!-- Panel lateral con lo elegido hasta el momento -->
+    <template id="agendar_resumen" name="Resumen de la cita">
+        <aside class="o_sv_tarjeta o_sv_resumen" aria-label="Resumen de su cita">
+            <div class="d-flex align-items-center gap-3">
+                <img t-if="tipo.imagen" t-att-src="image_data_uri(tipo.imagen)" alt="" class="o_sv_foto"/>
+                <div>
+                    <strong t-esc="empresa.name"/>
+                    <div t-if="empresa.street" class="o_sv_suave small">
+                        <t t-esc="empresa.street"/><t t-if="empresa.city">, <t t-esc="empresa.city"/></t>
+                    </div>
+                </div>
+            </div>
+            <hr/>
+            <t t-if="fecha_texto">
+                <div class="d-flex gap-2 mb-2">
+                    <i class="fa fa-calendar-o fa-fw mt-1" aria-hidden="true"/>
+                    <div class="o_sv_mayus" t-esc="fecha_texto"/>
+                </div>
+                <div class="d-flex gap-2">
+                    <i class="fa fa-clock-o fa-fw mt-1" aria-hidden="true"/>
+                    <div t-esc="hora_texto"/>
+                </div>
+                <hr/>
+            </t>
+            <div class="o_sv_linea">
+                <div>
+                    <div class="fw-bold" t-esc="tipo.name"/>
+                    <div class="o_sv_suave">
+                        <t t-esc="duracion_txt"/>
+                        <t t-if="mostrar_responsable">
+                            <t t-if="responsable">con <t t-esc="responsable.name"/></t>
+                            <t t-else="">con cualquier profesional</t>
+                        </t>
+                    </div>
+                </div>
+                <div t-if="precio" class="text-nowrap"><t t-call="sv_citas_web.agendar_precio"/></div>
+            </div>
+            <t t-if="precio">
+                <hr/>
+                <div class="o_sv_linea fw-bold fs-5">
+                    <span>Total</span>
+                    <span class="text-nowrap"><t t-call="sv_citas_web.agendar_precio"/></span>
+                </div>
+            </t>
+            <button t-if="fecha_texto" type="submit" form="sv_form_cita"
+                    class="btn btn-primary btn-lg w-100 mt-4">Agendar cita</button>
+        </aside>
+    </template>
+
+    <!-- Paso 1: categoría -->
+    <template id="agendar_categorias" name="Agendar cita: categorías">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'sv_citas_agendar'"/>
+            <div id="wrap" class="o_sv_citas_agendar">
+                <div class="container">
+                    <t t-call="sv_citas_web.agendar_pasos"/>
+                    <h1>¿Qué se quiere hacer?</h1>
+                    <p class="o_sv_intro">Elija una categoría para ver sus servicios.</p>
+                    <div class="o_sv_categorias">
+                        <a t-foreach="grupos" t-as="g" t-attf-href="/citas/agendar/categoria/#{g['id']}"
+                           t-attf-class="o_sv_categoria #{'o_sv_con_imagen' if g['imagen'] else ''}">
+                            <img t-if="g['imagen']" t-att-src="image_data_uri(g['imagen'])" alt=""/>
+                            <i t-else="" t-attf-class="fa #{g['icono']} o_sv_icono" aria-hidden="true"/>
+                            <div class="o_sv_nombre" t-esc="g['nombre']"/>
+                            <div class="o_sv_detalle">
+                                <span>
+                                    <t t-esc="len(g['tipos'])"/>
+                                    <t t-if="len(g['tipos']) == 1">servicio</t><t t-else="">servicios</t>
+                                </span>
+                                <i class="fa fa-arrow-right mt-1" aria-hidden="true"/>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Paso 2: servicio -->
     <template id="agendar_servicios" name="Agendar cita: servicios">
         <t t-call="website.layout">
             <t t-set="pageName" t-value="'sv_citas_agendar'"/>
             <div id="wrap" class="o_sv_citas_agendar">
-                <div class="container py-5">
-                    <t t-call="sv_citas_web.agendar_pasos"><t t-set="paso" t-value="1"/></t>
-                    <h1 class="mb-2">Agende su cita</h1>
-                    <p class="lead text-muted mb-4">Elija el servicio que desea.</p>
-                    <div t-if="not servicios" class="alert alert-info">
+                <div class="container">
+                    <t t-call="sv_citas_web.agendar_pasos"/>
+                    <h1 t-esc="grupo['nombre'] if grupo else 'Agende su cita'"/>
+                    <div t-if="not servicios" class="alert alert-info mt-4">
                         Por ahora no hay servicios disponibles para agendar en línea.
                     </div>
-                    <div class="row g-4">
-                        <div t-foreach="servicios" t-as="s" class="col-12 col-md-6 col-lg-4">
-                            <a t-attf-href="/citas/agendar/#{s['tipo'].id}"
-                               class="card h-100 text-decoration-none text-reset shadow-sm">
-                                <img t-if="s['tipo'].imagen" t-att-src="image_data_uri(s['tipo'].imagen)"
-                                     class="card-img-top" alt="" style="height: 180px; object-fit: cover;"/>
-                                <div class="card-body d-flex flex-column">
-                                    <h5 class="card-title" t-esc="s['tipo'].name"/>
-                                    <p t-if="s['tipo'].web_descripcion" class="card-text text-muted"
-                                       t-esc="s['tipo'].web_descripcion"/>
-                                    <div class="mt-auto d-flex justify-content-between align-items-center">
-                                        <span class="text-muted">
-                                            <i class="fa fa-clock-o me-1"/><t t-esc="s['duracion_txt']"/>
-                                        </span>
-                                        <strong t-if="s['precio']" t-esc="s['precio']['monto']"
-                                                t-options="{'widget': 'monetary', 'display_currency': s['precio']['moneda']}"/>
-                                    </div>
+                    <p t-else="" class="o_sv_intro"
+                       t-esc="grupo['descripcion'] or 'Elija el servicio que desea.'"/>
+                    <nav t-if="len(grupos) &gt; 1" class="o_sv_filtros" aria-label="Categorías">
+                        <a t-foreach="grupos" t-as="g" t-attf-href="/citas/agendar/categoria/#{g['id']}"
+                           t-att-aria-current="'true' if g['id'] == grupo['id'] else None"
+                           t-esc="g['nombre']"/>
+                    </nav>
+                    <div class="o_sv_lista">
+                        <a t-foreach="servicios" t-as="s" t-attf-href="/citas/agendar/#{s['tipo'].id}"
+                           class="o_sv_tarjeta o_sv_fila">
+                            <img t-if="s['tipo'].imagen" t-att-src="image_data_uri(s['tipo'].imagen)"
+                                 alt="" class="o_sv_foto"/>
+                            <div class="o_sv_cuerpo">
+                                <div class="o_sv_titulo" t-esc="s['tipo'].name"/>
+                                <div class="o_sv_suave" t-esc="s['duracion_txt']"/>
+                                <div t-if="s['tipo'].web_descripcion" class="o_sv_suave mt-1"
+                                     t-esc="s['tipo'].web_descripcion"/>
+                                <div t-if="s['precio']" class="o_sv_precio">
+                                    <t t-call="sv_citas_web.agendar_precio">
+                                        <t t-set="precio" t-value="s['precio']"/>
+                                    </t>
                                 </div>
-                                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
-                                    <span class="btn btn-primary w-100">Elegir</span>
-                                </div>
-                            </a>
-                        </div>
+                            </div>
+                            <span class="o_sv_elegir">Agendar</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </t>
     </template>
 
-    <!-- Paso 2: responsable, día y hora -->
+    <!-- Paso 3: profesional -->
+    <template id="agendar_profesional" name="Agendar cita: profesional">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'sv_citas_agendar'"/>
+            <div id="wrap" class="o_sv_citas_agendar">
+                <div class="container">
+                    <t t-call="sv_citas_web.agendar_pasos"/>
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-lg-7">
+                            <h1 class="mb-4">¿Con quién?</h1>
+                            <div class="o_sv_lista">
+                                <a t-attf-href="/citas/agendar/#{tipo.id}/horario?responsable=0"
+                                   class="o_sv_tarjeta o_sv_fila">
+                                    <span class="o_sv_avatar"><i class="fa fa-random" aria-hidden="true"/></span>
+                                    <div class="o_sv_cuerpo">
+                                        <div class="o_sv_titulo">Cualquier profesional</div>
+                                        <div class="o_sv_suave">Más horarios disponibles</div>
+                                    </div>
+                                    <span class="o_sv_elegir">Elegir</span>
+                                </a>
+                                <a t-foreach="responsables" t-as="r"
+                                   t-attf-href="/citas/agendar/#{tipo.id}/horario?responsable=#{r.id}"
+                                   class="o_sv_tarjeta o_sv_fila">
+                                    <img t-if="r.image_128" t-att-src="image_data_uri(r.image_128)" alt=""
+                                         class="o_sv_avatar"/>
+                                    <span t-else="" class="o_sv_avatar" aria-hidden="true"
+                                          t-esc="(r.name or '')[:1].upper()"/>
+                                    <div class="o_sv_cuerpo">
+                                        <div class="o_sv_titulo" t-esc="r.name"/>
+                                        <div t-if="r.partner_id.function" class="o_sv_suave"
+                                             t-esc="r.partner_id.function"/>
+                                    </div>
+                                    <span class="o_sv_elegir">Elegir</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-5"><t t-call="sv_citas_web.agendar_resumen"/></div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Paso 4: día y hora -->
     <template id="agendar_horario" name="Agendar cita: día y hora">
         <t t-call="website.layout">
             <t t-set="pageName" t-value="'sv_citas_agendar'"/>
             <div id="wrap" class="o_sv_citas_agendar">
-                <div class="container py-5">
-                    <t t-call="sv_citas_web.agendar_pasos"><t t-set="paso" t-value="2"/></t>
-                    <t t-call="sv_citas_web.agendar_resumen_servicio"/>
-                    <div t-if="error" class="alert alert-warning mt-4" role="alert" t-esc="error"/>
-
-                    <t t-if="len(responsables) &gt; 1">
-                        <h5 class="mt-4 mb-2">¿Con quién?</h5>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a t-attf-href="/citas/agendar/#{tipo.id}"
-                               t-attf-class="btn #{'btn-primary' if not responsable_id else 'btn-outline-primary'}">
-                                Cualquiera
-                            </a>
-                            <a t-foreach="responsables" t-as="r"
-                               t-attf-href="/citas/agendar/#{tipo.id}?responsable=#{r.id}"
-                               t-attf-class="btn #{'btn-primary' if responsable_id == r.id else 'btn-outline-primary'}"
-                               t-esc="r.name"/>
+                <div class="container">
+                    <t t-call="sv_citas_web.agendar_pasos"/>
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-lg-7">
+                            <h1>Elija fecha y hora</h1>
+                            <div t-if="error" class="alert alert-warning mt-4" role="alert" t-esc="error"/>
+                            <t t-if="dias">
+                                <div class="o_sv_dias">
+                                    <div class="d-flex justify-content-between align-items-end">
+                                        <h2>Día</h2>
+                                        <div class="mb-2">
+                                            <button type="button" class="o_sv_dias_mover" data-sentido="-1"
+                                                    aria-label="Días anteriores"><i class="fa fa-chevron-left"/></button>
+                                            <button type="button" class="o_sv_dias_mover" data-sentido="1"
+                                                    aria-label="Días siguientes"><i class="fa fa-chevron-right"/></button>
+                                        </div>
+                                    </div>
+                                    <div class="o_sv_dias_tira">
+                                        <t t-foreach="dias" t-as="d">
+                                            <a t-if="d['libre']" class="o_sv_dia" t-att-aria-label="d['texto']"
+                                               t-att-aria-current="'date' if d['elegido'] else None"
+                                               t-attf-href="/citas/agendar/#{tipo.id}/horario?responsable=#{responsable_id}&amp;fecha=#{d['valor']}">
+                                                <t t-esc="d['semana']"/><strong t-esc="d['numero']"/><t t-esc="d['mes']"/>
+                                            </a>
+                                            <span t-else="" class="o_sv_dia" title="Sin espacio">
+                                                <t t-esc="d['semana']"/><strong t-esc="d['numero']"/><t t-esc="d['mes']"/>
+                                            </span>
+                                        </t>
+                                    </div>
+                                </div>
+                                <h2>Hora para el <t t-esc="dia_texto"/></h2>
+                                <t t-foreach="turnos" t-as="turno">
+                                    <h3 class="o_sv_turno" t-esc="turno['nombre']"/>
+                                    <div class="o_sv_horas">
+                                        <a t-foreach="turno['espacios']" t-as="e" t-att-href="e['url']"
+                                           rel="nofollow" t-esc="e['hora']"/>
+                                    </div>
+                                </t>
+                            </t>
+                            <div t-else="" class="alert alert-info mt-4">
+                                No hay horarios disponibles por ahora<t t-if="responsable"> con <t t-esc="responsable.name"/></t>.
+                                <t t-if="len(responsables) &gt; 1">Pruebe con otra persona o comuníquese con nosotros.</t>
+                                <t t-else="">Comuníquese con nosotros.</t>
+                            </div>
                         </div>
-                    </t>
-
-                    <t t-if="dias">
-                        <h5 class="mt-4 mb-2">Día</h5>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a t-foreach="dias" t-as="d"
-                               t-attf-href="/citas/agendar/#{tipo.id}?responsable=#{responsable_id}&amp;fecha=#{d['valor']}"
-                               t-attf-class="btn btn-sm #{'btn-primary' if d['fecha'] == dia else 'btn-outline-secondary'}"
-                               t-esc="d['texto']"/>
-                        </div>
-                        <h5 class="mt-4 mb-2">Hora <small class="text-muted fw-normal" t-esc="dia_texto"/></h5>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a t-foreach="espacios" t-as="e" t-att-href="e['url']"
-                               class="btn btn-outline-primary px-3" t-esc="e['hora']"/>
-                        </div>
-                    </t>
-                    <div t-else="" class="alert alert-info mt-4">
-                        No hay horarios disponibles por ahora<t t-if="responsable"> con <t t-esc="responsable.name"/></t>.
-                        Pruebe con otra persona o comuníquese con nosotros.
-                    </div>
-                    <div class="mt-5">
-                        <a href="/citas/agendar" class="btn btn-link px-0"><i class="fa fa-arrow-left me-1"/>Elegir otro servicio</a>
+                        <div class="col-lg-5"><t t-call="sv_citas_web.agendar_resumen"/></div>
                     </div>
                 </div>
             </div>
         </t>
     </template>
 
-    <!-- Paso 3: confirmar -->
+    <!-- Paso 5: confirmar -->
     <template id="agendar_confirmar" name="Agendar cita: confirmar">
         <t t-call="website.layout">
             <t t-set="pageName" t-value="'sv_citas_agendar'"/>
             <div id="wrap" class="o_sv_citas_agendar">
-                <div class="container py-5" style="max-width: 720px;">
-                    <t t-call="sv_citas_web.agendar_pasos"><t t-set="paso" t-value="3"/></t>
-                    <h1 class="mb-4">Confirme su cita</h1>
-                    <div class="card shadow-sm mb-4">
-                        <div class="card-body">
-                            <t t-call="sv_citas_web.agendar_resumen_servicio"/>
-                            <hr/>
-                            <dl class="row mb-0">
-                                <dt class="col-sm-4">Fecha</dt>
-                                <dd class="col-sm-8 text-capitalize" t-esc="fecha_texto"/>
-                                <dt class="col-sm-4">Hora</dt>
-                                <dd class="col-sm-8" t-esc="hora_texto"/>
-                                <dt class="col-sm-4">Le atiende</dt>
-                                <dd class="col-sm-8">
-                                    <t t-if="responsable" t-esc="responsable.name"/>
-                                    <t t-else="">La primera persona disponible</t>
-                                </dd>
-                                <dt class="col-sm-4">A nombre de</dt>
-                                <dd class="col-sm-8" t-esc="partner.name"/>
-                            </dl>
+                <div class="container">
+                    <t t-call="sv_citas_web.agendar_pasos"/>
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-lg-7">
+                            <h1>Revise y confirme</h1>
+                            <form id="sv_form_cita" t-attf-action="/citas/agendar/#{tipo.id}/guardar" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="inicio" t-att-value="inicio"/>
+                                <input type="hidden" name="responsable" t-att-value="responsable_id"/>
+                                <h2>Sus datos</h2>
+                                <div class="o_sv_tarjeta p-4">
+                                    <div class="mb-3">A nombre de <strong t-esc="partner.name"/></div>
+                                    <label for="sv_telefono" class="form-label">Teléfono de contacto</label>
+                                    <input id="sv_telefono" type="tel" name="telefono" class="form-control"
+                                           autocomplete="tel" t-att-value="telefono" maxlength="64"/>
+                                </div>
+                                <h2><label for="sv_notas">Comentarios (opcional)</label></h2>
+                                <textarea id="sv_notas" name="notas" rows="3" class="form-control" maxlength="2000"
+                                          placeholder="Algo que debamos saber antes de su cita"/>
+                            </form>
+                            <t t-if="puede_cancelar">
+                                <h2>Cancelación</h2>
+                                <p class="o_sv_suave mb-0">
+                                    Puede cancelar en línea hasta <t t-esc="cancelar_txt"/> antes de la cita.
+                                </p>
+                            </t>
                         </div>
+                        <div class="col-lg-5"><t t-call="sv_citas_web.agendar_resumen"/></div>
                     </div>
-                    <form t-attf-action="/citas/agendar/#{tipo.id}/guardar" method="post">
-                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                        <input type="hidden" name="inicio" t-att-value="inicio"/>
-                        <input type="hidden" name="responsable" t-att-value="responsable_id"/>
-                        <div class="mb-3">
-                            <label for="sv_telefono" class="form-label">Teléfono de contacto</label>
-                            <input id="sv_telefono" type="tel" name="telefono" class="form-control"
-                                   t-att-value="telefono" maxlength="64"/>
-                        </div>
-                        <div class="mb-4">
-                            <label for="sv_notas" class="form-label">Comentarios (opcional)</label>
-                            <textarea id="sv_notas" name="notas" rows="3" class="form-control" maxlength="2000"
-                                      placeholder="Algo que debamos saber antes de su cita"/>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <a t-attf-href="/citas/agendar/#{tipo.id}?responsable=#{responsable_id}"
-                               class="btn btn-link px-0"><i class="fa fa-arrow-left me-1"/>Cambiar horario</a>
-                            <button type="submit" class="btn btn-primary px-4">Agendar cita</button>
-                        </div>
-                    </form>
                 </div>
             </div>
         </t>

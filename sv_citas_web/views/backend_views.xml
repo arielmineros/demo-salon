@@ -129,6 +129,8 @@
                 <group string="Sitio web" name="sitio_web">
                     <group>
                         <field name="web_publicado"/>
+                        <field name="categoria_id" invisible="not web_publicado"/>
+                        <field name="web_precio_desde" invisible="not web_publicado"/>
                         <field name="web_user_ids" widget="many2many_avatar_user"
                                invisible="not web_publicado" placeholder="Todos los que tienen horario"
                                options="{'no_create': True}"/>
@@ -150,6 +152,7 @@
         <field name="inherit_id" ref="sv_citas.view_sv_cita_tipo_list"/>
         <field name="arch" type="xml">
             <field name="duracion" position="after">
+                <field name="categoria_id" optional="show"/>
                 <field name="web_publicado" widget="boolean_toggle" optional="show"/>
             </field>
         </field>

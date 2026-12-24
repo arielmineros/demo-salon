@@ -1,0 +1,301 @@
+// Agendamiento en línea. Los colores salen de la paleta del sitio web
+// (Editor web > Tema), para que la página combine con la marca del negocio.
+.o_sv_citas_agendar {
+    $sv-tinta: o-color('o-color-5');
+    $sv-principal: o-color('o-color-1');
+    $sv-acento: o-color('o-color-2');
+    $sv-crema: o-color('o-color-3');
+    $sv-radio: 18px;
+
+    --sv-linea: #{rgba($sv-tinta, .14)};
+    --sv-suave: #{rgba($sv-tinta, .68)};
+
+    background: mix($sv-crema, #fff, 45%);
+    color: $sv-tinta;
+    min-height: 75vh;
+
+    .container {
+        max-width: 1120px;
+        padding-top: 2rem;
+        padding-bottom: 5rem;
+    }
+
+    h1 {
+        font-size: #{"clamp(2rem, 1.4rem + 2.4vw, 3.1rem)"};
+        font-weight: 700;
+        letter-spacing: -.015em;
+        line-height: 1.08;
+        margin-bottom: .5rem;
+        text-wrap: balance;
+        color: inherit;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 2.25rem 0 .9rem;
+        color: inherit;
+    }
+
+    a:focus-visible, button:focus-visible {
+        outline: 3px solid $sv-acento;
+        outline-offset: 3px;
+    }
+
+    .o_sv_suave { color: var(--sv-suave); }
+    .o_sv_intro { color: var(--sv-suave); font-size: 1.1rem; margin-bottom: 2rem; max-width: 60ch; }
+    .btn { border-radius: 99px; font-weight: 600; }
+
+    // --- Encabezado -------------------------------------------------------
+    .o_sv_volver {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex: none;
+        border: 1px solid var(--sv-linea);
+        border-radius: 50%;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+        &:hover { border-color: $sv-tinta; }
+    }
+
+    .o_sv_pasos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem .6rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: .95rem;
+
+        li { color: var(--sv-suave); }
+        li + li::before { content: "›"; margin-right: .6rem; }
+        a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+        [aria-current] { color: $sv-tinta; font-weight: 700; }
+    }
+
+    // --- Tarjetas ---------------------------------------------------------
+    .o_sv_tarjeta {
+        background: #fff;
+        border: 1px solid var(--sv-linea);
+        border-radius: $sv-radio;
+    }
+
+    a.o_sv_tarjeta, .o_sv_categoria {
+        color: inherit;
+        text-decoration: none;
+        transition: border-color .15s, box-shadow .15s;
+        &:hover {
+            border-color: $sv-tinta;
+            box-shadow: 0 8px 24px rgba($sv-tinta, .09);
+        }
+    }
+
+    // --- Categorías -------------------------------------------------------
+    .o_sv_categorias {
+        display: grid;
+        gap: 1.1rem;
+
+        @include media-breakpoint-up(md) { grid-template-columns: 1fr 1fr; }
+
+        // Filas siempre completas: con 5 categorías quedan 2 + 3; con 4, 2 + 2.
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: repeat(6, 1fr);
+            > * { grid-column: span 2; }
+            &:has(> :nth-child(3n + 2):last-child) > :nth-child(-n + 2),
+            &:has(> :nth-child(3n + 4):last-child) > :nth-child(-n + 4) { grid-column: span 3; }
+        }
+    }
+
+    .o_sv_categoria {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 165px;
+        padding: 1.5rem;
+        overflow: hidden;
+        background: $sv-crema;
+        border: 1px solid var(--sv-linea);
+        border-radius: $sv-radio;
+        @include media-breakpoint-up(md) { min-height: 250px; }
+
+        .o_sv_icono { font-size: 2.1rem; line-height: 1; color: $sv-acento; }
+        .o_sv_nombre {
+            margin-top: auto;
+            padding-bottom: .7rem;
+            border-bottom: 1px solid currentColor;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -.02em;
+            line-height: 1.15;
+        }
+        .o_sv_detalle { display: flex; justify-content: space-between; gap: 1rem; padding-top: .7rem; }
+
+        &.o_sv_con_imagen {
+            color: #fff;
+            background: $sv-tinta;
+            img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(transparent 20%, rgba(0, 0, 0, .78));
+            }
+            .o_sv_nombre, .o_sv_detalle { position: relative; z-index: 1; }
+        }
+    }
+
+    .o_sv_filtros {
+        display: flex;
+        gap: .5rem;
+        margin-bottom: 1.5rem;
+        padding: 4px;
+        margin-inline: -4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        a {
+            flex: none;
+            padding: .5rem 1.1rem;
+            border: 1px solid var(--sv-linea);
+            border-radius: 99px;
+            background: #fff;
+            color: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            &:hover { border-color: $sv-tinta; }
+            &[aria-current] {
+                background: $sv-principal;
+                border-color: $sv-principal;
+                color: color-contrast($sv-principal);
+            }
+        }
+    }
+
+    // --- Listas de servicios y profesionales ------------------------------
+    .o_sv_lista { display: grid; gap: .85rem; }
+
+    .o_sv_fila {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        padding: 1.25rem 1.5rem;
+
+        .o_sv_cuerpo { flex: 1; min-width: 0; }
+        .o_sv_titulo { font-size: 1.1rem; font-weight: 700; }
+        .o_sv_precio { margin-top: .5rem; font-weight: 700; }
+        .o_sv_foto { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; }
+        .o_sv_elegir {
+            flex: none;
+            padding: .5rem 1.15rem;
+            border: 1px solid var(--sv-linea);
+            border-radius: 99px;
+            font-weight: 600;
+        }
+        &:hover .o_sv_elegir {
+            background: $sv-principal;
+            border-color: $sv-principal;
+            color: color-contrast($sv-principal);
+        }
+        @include media-breakpoint-down(sm) { padding: 1rem; gap: .8rem; }
+    }
+
+    .o_sv_avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: $sv-crema;
+        font-size: 1.6rem;
+        font-weight: 600;
+        object-fit: cover;
+    }
+
+    // --- Día y hora -------------------------------------------------------
+    .o_sv_dias_tira {
+        position: relative;
+        display: flex;
+        gap: .7rem;
+        padding: 5px;
+        margin-inline: -5px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+        @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+    }
+
+    .o_sv_dias_mover {
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        &:hover { background: rgba($sv-tinta, .08); }
+    }
+
+    .o_sv_dia {
+        flex: 0 0 76px;
+        padding: .8rem 0;
+        border: 1px solid var(--sv-linea);
+        border-radius: 14px;
+        background: #fff;
+        color: inherit;
+        line-height: 1.35;
+        text-align: center;
+        text-decoration: none;
+
+        strong { display: block; font-size: 1.5rem; }
+        &:is(a):hover { border-color: $sv-tinta; }
+        &:is(span) { background: transparent; color: rgba($sv-tinta, .42); strong { font-weight: 500; } }
+        &[aria-current] {
+            background: $sv-principal;
+            border-color: $sv-principal;
+            color: color-contrast($sv-principal);
+        }
+    }
+
+    .o_sv_turno { margin: 1.1rem 0 .6rem; font-size: 1rem; font-weight: 400; color: var(--sv-suave); }
+
+    .o_sv_horas {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: .7rem;
+
+        a {
+            padding: .8rem 0;
+            border: 1px solid var(--sv-linea);
+            border-radius: 12px;
+            background: #fff;
+            color: inherit;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+            text-decoration: none;
+            &:hover {
+                background: $sv-principal;
+                border-color: $sv-principal;
+                color: color-contrast($sv-principal);
+            }
+        }
+    }
+
+    // --- Resumen ----------------------------------------------------------
+    .o_sv_resumen {
+        padding: 1.6rem;
+        @include media-breakpoint-up(lg) { position: sticky; top: 6rem; }
+
+        hr { margin: 1.1rem 0; border-color: var(--sv-linea); opacity: 1; }
+        .o_sv_foto { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
+        .o_sv_linea { display: flex; justify-content: space-between; gap: 1rem; }
+        .o_sv_mayus::first-letter { text-transform: uppercase; }
+    }
+
+    .form-control { border-color: var(--sv-linea); border-radius: 12px; padding: .75rem 1rem; }
+}

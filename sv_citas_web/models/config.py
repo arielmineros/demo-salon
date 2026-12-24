@@ -7,6 +7,14 @@ class SvCitaTipo(models.Model):
 
     web_publicado = fields.Boolean(string='Agendar en línea',
                                    help='Los clientes pueden agendar este tipo de cita desde el sitio web.')
+    categoria_id = fields.Many2one(
+        'sv.cita.categoria', string='Categoría', check_company=True, index='btree_not_null',
+        ondelete='set null',
+        help='Categoría en la que los clientes encuentran este servicio al agendar en línea.')
+    web_precio_desde = fields.Boolean(
+        string='Precio "desde"',
+        help='Muestra el precio como "desde", para servicios cuyo valor final depende '
+             'del caso (p. ej. el largo del cabello).')
     web_descripcion = fields.Text(string='Descripción para el sitio web')
     imagen = fields.Image(string='Imagen', max_width=512, max_height=512)
     web_user_ids = fields.Many2many(

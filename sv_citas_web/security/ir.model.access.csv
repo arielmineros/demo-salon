@@ -5,3 +5,5 @@ access_sv_cita_horario_linea_usuario,sv.cita.horario.linea usuario,model_sv_cita
 access_sv_cita_horario_linea_admin,sv.cita.horario.linea admin,model_sv_cita_horario_linea,sv_citas.group_sv_citas_admin,1,1,1,1
 access_sv_cita_bloqueo_usuario,sv.cita.bloqueo usuario,model_sv_cita_bloqueo,sv_citas.group_sv_citas_usuario,1,1,1,1
 access_sv_cita_portal,sv.cita portal,sv_citas.model_sv_cita,base.group_portal,1,0,0,0
+access_sv_cita_categoria_usuario,sv.cita.categoria usuario,model_sv_cita_categoria,sv_citas.group_sv_citas_usuario,1,0,0,0
+access_sv_cita_categoria_admin,sv.cita.categoria admin,model_sv_cita_categoria,sv_citas.group_sv_citas_admin,1,1,1,1
