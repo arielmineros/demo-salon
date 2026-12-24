@@ -101,25 +101,18 @@ class HrPayslip(models.Model):
         del lote. Ya no abre el asistente de correo de om_hr_payroll (ver _sv_send_receipt_emails)."""
         return self._sv_send_receipt_emails()
 
-    def _sv_receipt_email_from(self, template):
-        """Remitente de los recibos por correo, por nómina: el "De" de la plantilla "Nómina: recibo de pago"
-        y, si está vacío, el correo de la compañía (el mismo de las facturas de sv_fe). Solo la dirección,
-        como en ellas. Nunca el usuario SMTP del servidor (en Brevo es un login, xxx@smtp-brevo.com: Brevo
+    def _sv_receipt_email_from(self):
+        """Remitente de los recibos por correo: el correo de la compañía, el mismo con que salen las facturas
+        de sv_fe ({{object.company_id.email}}), solo la dirección como en ellas. Nunca el correo del usuario
+        que pulsa el botón ni el usuario SMTP del servidor (en Brevo es un login, xxx@smtp-brevo.com: Brevo
         acepta el correo pero no lo entrega porque ese remitente no está verificado)."""
-        rendered = template._render_field('email_from', self.ids) if template.email_from else {}
-        senders = {}
-        for slip in self:
-            address = email_normalize(rendered.get(slip.id) or '')
-            if not address:
-                company = slip.company_id or self.env.company
-                address = email_normalize(company.email or '')
-                if not address:
-                    raise UserError(self.env._(
-                        "No hay correo de remitente para los recibos: escríbelo en \"De\" de la plantilla "
-                        "\"Nómina: recibo de pago\" o en el correo de la compañía %s (Ajustes > Compañías).",
-                        company.name))
-            senders[slip.id] = address
-        return senders
+        company = self.company_id[:1] or self.env.company
+        address = email_normalize(company.email or '')
+        if not address:
+            raise UserError(self.env._(
+                "La compañía %s no tiene correo (Ajustes > Compañías): los recibos salen con el mismo correo "
+                "que las facturas, nunca con el del usuario.", company.name))
+        return address
 
     def _sv_send_receipt_emails(self):
         """Envía a cada empleado su recibo de pago (PDF, plantilla "Nómina: recibo de pago") a su correo de
@@ -128,8 +121,8 @@ class HrPayslip(models.Model):
 
         Como Ipcom (sv_rrhh 19.0, _sv_send_boletas) y las facturas de sv_fe: template.send_mail con el
         destinatario y el remitente dados aquí, así el correo va exactamente a esa dirección (no busca ni
-        crea contactos; el "Para" de la plantilla no se usa y el "De" sí, ver _sv_receipt_email_from). Un
-        recibo sale en el momento; varios quedan en la cola y la cola se dispara ya, para no dejar la pantalla esperando. Antes se
+        crea contactos; el "Para" y el "De" de la plantilla no se usan). Un recibo sale en el momento;
+        varios quedan en la cola y la cola se dispara ya, para no dejar la pantalla esperando. Antes se
         publicaba un mensaje en la nómina (asistente en modo "comment") y Odoo decidía a quién notificar:
         no mandaba nada, sin avisar, si el correo del empleado era el del usuario que envía (el autor no se
         notifica) o si el empleado tiene usuario con notificaciones "en Odoo"."""
@@ -140,14 +133,14 @@ class HrPayslip(models.Model):
                 "El empleado no tiene correo de trabajo en su ficha, no se envió el recibo:\n%s",
                 "\n".join(missing)))
         template = self.env.ref('sv_rrhh.mail_template_payslip_receipt')
-        email_from = with_email._sv_receipt_email_from(template)
+        email_from = with_email._sv_receipt_email_from()
         force_send = len(with_email) == 1
         mails = self.env['mail.mail'].sudo()
         for slip in with_email:
             mails |= mails.browse(template.send_mail(slip.id, force_send=force_send, email_values={
                 # Solo la dirección, como las facturas de sv_fe
                 'email_to': slip.employee_id.work_email,
-                'email_from': email_from[slip.id],
+                'email_from': email_from,
             }))
         if not force_send:
             # La tarea "Correo: Administrador de tareas del correo electrónico" los manda apenas termine

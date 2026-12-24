@@ -342,7 +342,7 @@
     
         <!-- Campo adicional después de tipo_documento_id -->
         <xpath expr="//field[@name='tipo_documento_id']" position="after">
-          <field name="documento_unico" modifiers="{}"/>
+          <!--<field name="documento_unico" modifiers="{}"/>-->
         </xpath>
     
         <!-- Campos adicionales después de invoice_date -->
