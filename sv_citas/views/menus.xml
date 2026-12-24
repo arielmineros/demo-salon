@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_sv_citas_root" name="Citas" sequence="40"
+              web_icon="sv_citas,static/description/icon.png"
               groups="group_sv_citas_usuario"/>
     <menuitem id="menu_sv_cita" name="Citas" parent="menu_sv_citas_root"
               action="action_sv_cita" sequence="10"/>

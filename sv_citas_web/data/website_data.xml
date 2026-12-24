@@ -4,6 +4,6 @@
         <field name="name">Agendar cita</field>
         <field name="url">/citas/agendar</field>
         <field name="parent_id" ref="website.main_menu"/>
-        <field name="sequence">55</field>
+        <field name="sequence">15</field>
     </record>
 </odoo>
