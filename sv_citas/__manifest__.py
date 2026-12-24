@@ -26,7 +26,7 @@
     'author': "",
     'website': "",
     'category': 'Services',
-    'version': '18.0.2.1.1',
+    'version': '18.0.2.1.2',
     'depends': ['base', 'mail', 'account', 'stock'],
     'data': [
         'security/security.xml',

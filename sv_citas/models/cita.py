@@ -309,8 +309,24 @@ class SvCita(models.Model):
             if rec.duracion <= 0:
                 raise ValidationError(_('La duración de la cita debe ser mayor a cero.'))
 
+    def _serializar_agenda(self):
+        """Evita que dos transacciones simultáneas agenden al mismo responsable.
+
+        Cada transacción solo ve lo que ya estaba guardado cuando empezó, así que
+        la búsqueda de traslapes no encuentra una cita que se está guardando en
+        paralelo. Al tocar la fila del responsable, la segunda transacción espera
+        a la primera y falla por concurrencia; Odoo la reintenta y entonces sí
+        ve la cita ya guardada.
+        """
+        users = self.filtered(lambda r: r.state not in ESTADOS_LIBRES).user_id
+        if users:
+            self.env.cr.execute(
+                'UPDATE res_users SET write_date = write_date WHERE id IN %s',
+                [tuple(users.ids)], log_exceptions=False)
+
     @api.constrains('fecha_inicio', 'duracion', 'user_id', 'cabina_id', 'state')
     def _check_traslape(self):
+        self._serializar_agenda()
         for rec in self:
             if rec.state in ESTADOS_LIBRES or not rec.fecha_inicio:
                 continue

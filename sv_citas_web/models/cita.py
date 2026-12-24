@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import random
 from datetime import timedelta
 
 from odoo import Command, _, api, fields, models
@@ -57,8 +58,8 @@ class SvCita(models.Model):
         """Crea una cita pedida por un cliente desde el sitio web.
 
         Vuelve a calcular la disponibilidad (el horario pudo ocuparse mientras
-        el cliente llenaba el formulario) y asigna el responsable elegido o el
-        primero que esté libre.
+        el cliente llenaba el formulario) y asigna el responsable elegido o, si
+        el cliente no eligió, uno al azar entre los que estén libres.
         """
         company = company or self.env.company
         tipo = tipo.sudo()
@@ -79,7 +80,7 @@ class SvCita(models.Model):
         if not candidatos:
             raise UserError(_('El horario elegido ya no está disponible. Por favor elija otro.'))
 
-        responsable = self.env['res.users'].browse(candidatos[0])
+        responsable = self.env['res.users'].browse(random.choice(candidatos))
         vals = {
             'partner_id': partner.id,
             'tipo_id': tipo.id,
