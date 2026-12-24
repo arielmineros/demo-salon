@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- El Financial Dashboard pasa de Facturación a Contabilidad. Conserva sus
+         grupos y la secuencia 0 que le pone sv_reportes_eh, así que sigue siendo
+         lo primero que se abre, ahora al entrar a Contabilidad; Facturación vuelve
+         a abrir el tablero de diarios.
+         Si se actualiza sv_panel_eh, su menuitem lo regresa a Facturación; este
+         módulo depende de sv_panel_eh, así que Odoo lo actualiza después y lo
+         vuelve a mover aquí. -->
+    <record id="sv_panel_eh.menu_eh_account_dashboard" model="ir.ui.menu">
+        <field name="parent_id" ref="sv_contabilidad.menu_contabilidad_raiz"/>
+    </record>
+
+</odoo>
