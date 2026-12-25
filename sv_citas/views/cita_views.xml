@@ -400,7 +400,7 @@
     <record id="action_sv_cita" model="ir.actions.act_window">
         <field name="name">Citas</field>
         <field name="res_model">sv.cita</field>
-        <field name="view_mode">calendar,list,kanban,form,pivot,graph</field>
+        <field name="view_mode">kanban,calendar,list,form,pivot,graph</field>
         <field name="context">{'search_default_pendientes': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Registre su primera cita</p>
