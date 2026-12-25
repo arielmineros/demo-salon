@@ -9,7 +9,7 @@ Permite que los clientes agenden sus citas por su cuenta desde el sitio web:
 * Disponibilidad calculada al momento a partir de los horarios de atención de
   cada responsable, las citas ya agendadas y los bloqueos de agenda.
 * Servicios agrupados en categorías (Cabello, Uñas, Masajes...).
-* El cliente elige categoría, servicio, profesional (o uno al azar),
+* El cliente elige categoría, uno o varios servicios, profesional (o uno al azar),
   día y hora; inicia sesión o se registra y confirma.
 * Portal "Mis citas": lista, detalle, mensajes con el negocio y cancelación con
   anticipación configurable.
@@ -18,7 +18,7 @@ Permite que los clientes agenden sus citas por su cuenta desde el sitio web:
     'author': "",
     'website': "",
     'category': 'Services',
-    'version': '18.0.1.1.2',
+    'version': '18.0.1.2.0',
     'depends': ['sv_citas', 'website', 'portal'],
     'data': [
         'security/security.xml',

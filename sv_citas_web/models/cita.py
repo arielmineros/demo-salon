@@ -53,63 +53,75 @@ class SvCita(models.Model):
         return horario.tz or self.env['sv.cita.horario']._sv_tz(self.company_id)
 
     @api.model
-    def _sv_web_agendar(self, tipo, inicio, partner, user=None, telefono=False, notas=False,
+    def _sv_web_agendar(self, tipos, inicio, partner, user=None, telefono=False, notas=False,
                         company=None):
-        """Crea una cita pedida por un cliente desde el sitio web.
+        """Crea las citas pedidas por un cliente desde el sitio web, una por servicio.
 
-        Vuelve a calcular la disponibilidad (el horario pudo ocuparse mientras
-        el cliente llenaba el formulario) y asigna el responsable elegido o, si
-        el cliente no eligió, uno al azar entre los que estén libres.
+        Los servicios van uno tras otro a partir de `inicio`. Vuelve a calcular la
+        disponibilidad (el horario pudo ocuparse mientras el cliente llenaba el
+        formulario) y asigna el responsable elegido. Si el cliente no eligió, sortea
+        entre quienes pueden atender toda la visita o, si nadie puede, entre
+        quienes estén libres para cada servicio.
         """
         company = company or self.env.company
-        tipo = tipo.sudo()
-        if not tipo.exists() or not tipo.web_publicado or tipo.company_id not in (company, self.env['res.company']):
+        tipos = tipos.sudo()
+        if not tipos or tipos != tipos.exists() or any(
+                not tipo.web_publicado or tipo.company_id not in (company, self.env['res.company'])
+                for tipo in tipos):
             raise UserError(_('El servicio elegido no está disponible para agendar en línea.'))
 
         self.env.cr.execute('SELECT pg_advisory_xact_lock(%s, %s)',
                             [_CLAVE_BLOQUEO_RESERVA, company.id])
-        Horario = self.env['sv.cita.horario']
         dia = inicio.date()
-        espacios = Horario._sv_espacios(tipo, dia - timedelta(days=1), dia + timedelta(days=1),
-                                        user=user, company=company)
-        candidatos = []
-        for lista in espacios.values():
-            for espacio in lista:
-                if espacio['inicio'] == inicio:
-                    candidatos = espacio['user_ids']
-        if not candidatos:
+        espacios = self.env['sv.cita.horario']._sv_espacios(
+            tipos, dia - timedelta(days=1), dia + timedelta(days=1), user=user, company=company)
+        espacio = next((e for lista in espacios.values() for e in lista if e['inicio'] == inicio), None)
+        if not espacio:
             raise UserError(_('El horario elegido ya no está disponible. Por favor elija otro.'))
+        if espacio['user_ids']:
+            asignados = [random.choice(espacio['user_ids'])] * len(tipos)
+        else:
+            asignados = [random.choice(libres) for libres in espacio['opciones']]
 
-        responsable = self.env['res.users'].browse(random.choice(candidatos))
-        vals = {
-            'partner_id': partner.id,
-            'tipo_id': tipo.id,
-            'user_id': responsable.id,
-            'fecha_inicio': inicio,
-            'duracion': tipo.duracion,
-            'company_id': company.id,
-            'agendada_en_linea': True,
-            'asunto': tipo.name,
-            'linea_ids': [Command.create(v) for v in self._preparar_lineas_tipo(tipo)],
-        }
-        if telefono:
-            vals['telefono'] = telefono
-        if notas:
-            vals['notas'] = plaintext2html(notas)
+        citas = self.sudo().browse()
         try:
-            cita = self.sudo().with_company(company).create(vals)
+            for tipo, user_id in zip(tipos, asignados):
+                vals = {
+                    'partner_id': partner.id,
+                    'tipo_id': tipo.id,
+                    'user_id': user_id,
+                    'fecha_inicio': inicio,
+                    'duracion': tipo.duracion,
+                    'company_id': company.id,
+                    'agendada_en_linea': True,
+                    'asunto': tipo.name,
+                    'linea_ids': [Command.create(v) for v in self._preparar_lineas_tipo(tipo)],
+                }
+                if telefono:
+                    vals['telefono'] = telefono
+                if notas:
+                    vals['notas'] = plaintext2html(notas)
+                citas += self.sudo().with_company(company).create(vals)
+                inicio += timedelta(hours=tipo.duracion)
         except ValidationError:
             raise UserError(_('El horario elegido ya no está disponible. Por favor elija otro.'))
 
-        cita.message_subscribe(partner_ids=(partner | responsable.partner_id).ids)
-        cita._message_log(body=_('Cita agendada en línea por el cliente.'))
-        if company.sv_cita_web_confirmar:
-            cita.action_confirmar()
-        else:
-            cita.with_context(mail_activity_quick_update=True).activity_schedule(
-                'mail.mail_activity_data_todo', user_id=responsable.id,
-                summary=_('Confirmar cita agendada en línea'))
-        return cita
+        for cita in citas:
+            responsable = cita.user_id
+            cita.message_subscribe(partner_ids=(partner | responsable.partner_id).ids)
+            cita._message_log(body=_('Cita agendada en línea por el cliente.'))
+            if len(citas) > 1:
+                cita._message_log(body=_(
+                    'Parte de una misma visita con: %s',
+                    ', '.join('%s %s (%s)' % (c.name, c.tipo_id.name, c.user_id.name)
+                              for c in citas - cita)))
+            if company.sv_cita_web_confirmar:
+                cita.action_confirmar()
+            else:
+                cita.with_context(mail_activity_quick_update=True).activity_schedule(
+                    'mail.mail_activity_data_todo', user_id=responsable.id,
+                    summary=_('Confirmar cita agendada en línea'))
+        return citas
 
     def _sv_web_cancelar(self):
         """Cancelación hecha por el cliente desde el portal."""

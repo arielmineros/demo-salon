@@ -50,6 +50,9 @@
             <t t-call="portal.portal_searchbar">
                 <t t-set="title">Citas</t>
             </t>
+            <div t-if="agendadas" class="alert alert-success" role="alert">
+                <strong>¡Listo!</strong> Agendamos sus servicios uno después del otro. Aquí puede ver cada cita.
+            </div>
             <div class="mb-3">
                 <a href="/citas/agendar" class="btn btn-primary"><i class="fa fa-plus me-1"/>Agendar una cita</a>
             </div>

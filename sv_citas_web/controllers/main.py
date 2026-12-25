@@ -12,6 +12,9 @@ from odoo.addons.portal.controllers.portal import CustomerPortal, pager as porta
 
 from odoo.addons.sv_citas.models.cita import ESTADOS_LIBRES
 
+# Servicios que se pueden agendar en una misma visita.
+MAX_SERVICIOS = 6
+
 
 def _duracion_txt(horas):
     minutos = int(round((horas or 0.0) * 60))
@@ -37,11 +40,25 @@ class SvCitasWeb(http.Controller):
             ('company_id', 'in', [company.id, False]),
         ])
 
-    def _tipo(self, tipo_id):
-        tipo = self._tipos().filtered(lambda t: t.id == tipo_id)
-        if not tipo:
+    def _seleccion(self, seleccion):
+        """Servicios elegidos, en orden, a partir de sus ids separados por guiones ("4-19").
+
+        Los que no existen o ya no están publicados se ignoran.
+        """
+        ids = [int(x) for x in (seleccion or '').split('-') if x.isdecimal() and len(x) < 10]
+        disponibles = set(self._tipos().ids)
+        ids = [i for i in dict.fromkeys(ids) if i in disponibles]
+        return request.env['sv.cita.tipo'].sudo().browse(ids[:MAX_SERVICIOS])
+
+    def _seleccion_o_404(self, seleccion):
+        """Como `_seleccion`, pero sin ignorar nada: o están todos los servicios, o 404."""
+        tipos = self._seleccion(seleccion)
+        if not tipos or self._clave(tipos) != seleccion:
             raise request.not_found()
-        return tipo
+        return tipos
+
+    def _clave(self, tipos):
+        return '-'.join(str(i) for i in tipos.ids)
 
     def _precio(self, tipo):
         """Precio con impuestos del servicio del tipo, según la lista de precios del cliente."""
@@ -61,17 +78,50 @@ class SvCitasWeb(http.Controller):
     def _hoy(self, tz):
         return datetime.now(pytz.timezone(tz)).date()
 
-    def _responsable(self, tipo, responsable_id):
+    def _responsable(self, tipos, responsable_id):
         if not responsable_id:
             return request.env['res.users']
-        responsables = request.env['sv.cita.horario']._sv_responsables(tipo, self._company())
+        responsables = request.env['sv.cita.horario']._sv_responsables(tipos, self._company())
         return responsables.filtered(lambda u: u.id == responsable_id)
+
+    def _responsables_a_elegir(self, tipos):
+        """Profesionales entre los que el cliente puede elegir; vacío si no hay qué elegir.
+
+        Solo se ofrecen quienes pueden atender todos los servicios elegidos.
+        """
+        Horario = request.env['sv.cita.horario']
+        company = self._company()
+        equipo = request.env['res.users'].union(
+            *(Horario._sv_responsables(tipo, company) for tipo in tipos))
+        return Horario._sv_responsables(tipos, company) if len(equipo) > 1 else equipo.browse()
 
     def _valores_tipo(self, tipo):
         return {
             'tipo': tipo,
             'precio': self._precio(tipo),
             'duracion_txt': _duracion_txt(tipo.duracion),
+        }
+
+    def _valores_seleccion(self, tipos):
+        """Servicios elegidos con su total, para el resumen."""
+        Horario = request.env['sv.cita.horario']
+        elegidos = []
+        for tipo in tipos:
+            equipo = Horario._sv_responsables(tipo, self._company())
+            # Si solo una persona hace el servicio, ya se sabe quién atenderá.
+            elegidos.append({**self._valores_tipo(tipo),
+                             'unico': equipo if len(equipo) == 1 else equipo.browse()})
+        precios = [e['precio'] for e in elegidos if e['precio']]
+        return {
+            'tipos': tipos,
+            'seleccion': self._clave(tipos),
+            'elegidos': elegidos,
+            'duracion_total': _duracion_txt(sum(tipos.mapped('duracion'))),
+            'total': {
+                'monto': sum(p['monto'] for p in precios),
+                'moneda': precios[0]['moneda'],
+                'desde': any(p['desde'] for p in precios),
+            } if precios else None,
         }
 
     def _grupos(self):
@@ -101,21 +151,22 @@ class SvCitasWeb(http.Controller):
             })
         return grupos
 
-    def _valores_pasos(self, paso, tipo=None, responsable_id=0, fecha=None):
+    def _valores_pasos(self, paso, tipos=None, responsable_id=0, fecha=None):
         """Ruta de pasos del encabezado y enlace para volver al anterior."""
         grupos = self._grupos()
+        clave = self._clave(tipos) if tipos else ''
+        elegidos = '?servicios=%s' % clave if tipos else ''
         pasos = []
-        url_servicios = '/citas/agendar'
+        url_servicios = '/citas/agendar' + elegidos
         if len(grupos) > 1:
-            pasos.append(('categoria', _('Categoría'), '/citas/agendar'))
-            if tipo:
-                grupo = next((g for g in grupos if tipo in g['tipos']), grupos[0])
-                url_servicios = '/citas/agendar/categoria/%s' % grupo['id']
-        pasos.append(('servicio', _('Servicio'), url_servicios))
-        url_tipo = '/citas/agendar/%s' % tipo.id if tipo else ''
-        # Con un solo profesional no hay nada que elegir: se omite ese paso.
-        if not tipo or len(request.env['sv.cita.horario']._sv_responsables(
-                tipo, self._company())) > 1:
+            pasos.append(('categoria', _('Categoría'), '/citas/agendar' + elegidos))
+            if tipos:
+                grupo = next((g for g in grupos if tipos[-1] in g['tipos']), grupos[0])
+                url_servicios = '/citas/agendar/categoria/%s%s' % (grupo['id'], elegidos)
+        pasos.append(('servicio', _('Servicios'), url_servicios))
+        url_tipo = '/citas/agendar/%s' % clave
+        # Si no hay entre quiénes elegir, se omite ese paso.
+        if not tipos or self._responsables_a_elegir(tipos):
             pasos.append(('profesional', _('Profesional'), url_tipo))
         url_horario = '%s/horario?responsable=%s' % (url_tipo, responsable_id)
         if fecha:
@@ -136,58 +187,68 @@ class SvCitasWeb(http.Controller):
     # ------------------------------------------------------------------
     # Pasos 1 y 2: categoría y servicio
     # ------------------------------------------------------------------
-    def _render_servicios(self, grupos, grupo):
-        valores = self._valores_pasos('servicio')
-        valores.update({
-            'grupos': grupos,
-            'grupo': grupo,
-            'servicios': [self._valores_tipo(t) for t in grupo['tipos']] if grupo else [],
-        })
+    def _render_servicios(self, grupos, grupo, tipos):
+        valores = self._valores_seleccion(tipos)
+        valores.update(self._valores_pasos('servicio', tipos))
+        servicios = []
+        for tipo in (grupo['tipos'] if grupo else []):
+            elegido = tipo in tipos
+            nueva = tipos - tipo if elegido else tipos + tipo
+            servicios.append({
+                **self._valores_tipo(tipo),
+                'elegido': elegido,
+                'lleno': not elegido and len(tipos) >= MAX_SERVICIOS,
+                'url': '/citas/agendar/categoria/%s?servicios=%s#servicio-%s' % (
+                    grupo['id'], self._clave(nueva), tipo.id),
+            })
+        valores.update({'grupos': grupos, 'grupo': grupo, 'servicios': servicios})
         return request.render('sv_citas_web.agendar_servicios', valores)
 
     @http.route(['/citas/agendar'], type='http', auth='public', website=True, sitemap=True)
-    def agendar_categorias(self, **kw):
+    def agendar_categorias(self, servicios=None, **kw):
         grupos = self._grupos()
+        tipos = self._seleccion(servicios)
         if len(grupos) <= 1:
-            return self._render_servicios(grupos, grupos[0] if grupos else None)
-        valores = self._valores_pasos('categoria')
+            return self._render_servicios(grupos, grupos[0] if grupos else None, tipos)
+        valores = self._valores_seleccion(tipos)
+        valores.update(self._valores_pasos('categoria', tipos))
         valores['grupos'] = grupos
         return request.render('sv_citas_web.agendar_categorias', valores)
 
     @http.route(['/citas/agendar/categoria/<int:categoria_id>'], type='http', auth='public',
                 website=True, sitemap=False)
-    def agendar_servicios(self, categoria_id, **kw):
+    def agendar_servicios(self, categoria_id, servicios=None, **kw):
         grupos = self._grupos()
         grupo = next((g for g in grupos if g['id'] == categoria_id), None)
         if not grupo:
             return request.redirect('/citas/agendar')
-        return self._render_servicios(grupos, grupo)
+        return self._render_servicios(grupos, grupo, self._seleccion(servicios))
 
     # ------------------------------------------------------------------
     # Paso 3: profesional
     # ------------------------------------------------------------------
-    @http.route(['/citas/agendar/<int:tipo_id>'], type='http', auth='public', website=True,
+    @http.route(['/citas/agendar/<string:seleccion>'], type='http', auth='public', website=True,
                 sitemap=False)
-    def agendar_profesional(self, tipo_id, **kw):
-        tipo = self._tipo(tipo_id)
-        responsables = request.env['sv.cita.horario']._sv_responsables(tipo, self._company())
-        if len(responsables) <= 1:
-            return request.redirect('/citas/agendar/%s/horario' % tipo.id)
-        valores = self._valores_tipo(tipo)
-        valores.update(self._valores_pasos('profesional', tipo))
+    def agendar_profesional(self, seleccion, **kw):
+        tipos = self._seleccion_o_404(seleccion)
+        responsables = self._responsables_a_elegir(tipos)
+        if not responsables:
+            return request.redirect('/citas/agendar/%s/horario' % self._clave(tipos))
+        valores = self._valores_seleccion(tipos)
+        valores.update(self._valores_pasos('profesional', tipos))
         valores['responsables'] = responsables
         return request.render('sv_citas_web.agendar_profesional', valores)
 
     # ------------------------------------------------------------------
     # Paso 4: día y hora
     # ------------------------------------------------------------------
-    def _valores_espacios(self, tipo, responsable_id=0, fecha=None, error=None):
+    def _valores_espacios(self, tipos, responsable_id=0, fecha=None, error=None):
         company = self._company()
         Horario = request.env['sv.cita.horario']
         hoy = self._hoy(Horario._sv_tz(company))
         hasta = hoy + timedelta(days=max(company.sv_cita_web_dias, 1))
-        responsable = self._responsable(tipo, responsable_id)
-        espacios = Horario._sv_espacios(tipo, hoy, hasta, user=responsable or None,
+        responsable = self._responsable(tipos, responsable_id)
+        espacios = Horario._sv_espacios(tipos, hoy, hasta, user=responsable or None,
                                         company=company)
         disponibles = sorted(espacios)
         try:
@@ -217,16 +278,16 @@ class SvCitasWeb(http.Controller):
             hora = int(e['hora'][:2])
             turnos[0 if hora < 12 else 1 if hora < 18 else 2][1].append({
                 'hora': e['hora'],
-                'url': '/citas/agendar/%s/confirmar?%s' % (tipo.id, urlencode({
+                'url': '/citas/agendar/%s/confirmar?%s' % (self._clave(tipos), urlencode({
                     'inicio': fields.Datetime.to_string(e['inicio']),
                     'responsable': responsable.id or 0,
                 })),
             })
 
-        valores = self._valores_tipo(tipo)
-        valores.update(self._valores_pasos('horario', tipo, responsable.id or 0))
+        valores = self._valores_seleccion(tipos)
+        valores.update(self._valores_pasos('horario', tipos, responsable.id or 0))
         valores.update({
-            'responsables': Horario._sv_responsables(tipo, company),
+            'responsables': self._responsables_a_elegir(tipos),
             'responsable': responsable,
             'responsable_id': responsable.id or 0,
             'mostrar_responsable': True,
@@ -237,16 +298,16 @@ class SvCitasWeb(http.Controller):
         })
         return valores
 
-    @http.route(['/citas/agendar/<int:tipo_id>/horario'], type='http', auth='public',
+    @http.route(['/citas/agendar/<string:seleccion>/horario'], type='http', auth='public',
                 website=True, sitemap=False)
-    def agendar_horario(self, tipo_id, responsable=0, fecha=None, **kw):
-        tipo = self._tipo(tipo_id)
+    def agendar_horario(self, seleccion, responsable=0, fecha=None, **kw):
+        tipos = self._seleccion_o_404(seleccion)
         try:
             responsable_id = int(responsable or 0)
         except ValueError:
             responsable_id = 0
         return request.render('sv_citas_web.agendar_horario',
-                              self._valores_espacios(tipo, responsable_id, fecha))
+                              self._valores_espacios(tipos, responsable_id, fecha))
 
     # ------------------------------------------------------------------
     # Paso 5: confirmar (requiere iniciar sesión) y guardar
@@ -257,13 +318,13 @@ class SvCitasWeb(http.Controller):
         except (ValueError, TypeError):
             return None
 
-    @http.route(['/citas/agendar/<int:tipo_id>/confirmar'], type='http', auth='user',
+    @http.route(['/citas/agendar/<string:seleccion>/confirmar'], type='http', auth='user',
                 website=True, sitemap=False)
-    def agendar_confirmar(self, tipo_id, inicio=None, responsable=0, **kw):
-        tipo = self._tipo(tipo_id)
+    def agendar_confirmar(self, seleccion, inicio=None, responsable=0, **kw):
+        tipos = self._seleccion_o_404(seleccion)
         inicio_dt = self._leer_inicio(inicio)
         if not inicio_dt:
-            return request.redirect('/citas/agendar/%s/horario' % tipo.id)
+            return request.redirect('/citas/agendar/%s/horario' % self._clave(tipos))
         try:
             responsable_id = int(responsable or 0)
         except ValueError:
@@ -272,15 +333,15 @@ class SvCitasWeb(http.Controller):
         local = pytz.utc.localize(inicio_dt).astimezone(pytz.timezone(tz))
         partner = request.env.user.partner_id
         company = self._company()
-        valores = self._valores_tipo(tipo)
-        valores.update(self._valores_pasos('confirmar', tipo, responsable_id, local.date()))
+        valores = self._valores_seleccion(tipos)
+        valores.update(self._valores_pasos('confirmar', tipos, responsable_id, local.date()))
         valores.update({
             'inicio': fields.Datetime.to_string(inicio_dt),
             'fecha_texto': format_date(request.env, local.date(), date_format="EEEE d 'de' MMMM 'de' y"),
             'hora_texto': '%s – %s' % (
                 local.strftime('%H:%M'),
-                (local + timedelta(hours=tipo.duracion)).strftime('%H:%M')),
-            'responsable': self._responsable(tipo, responsable_id),
+                (local + timedelta(hours=sum(tipos.mapped('duracion')))).strftime('%H:%M')),
+            'responsable': self._responsable(tipos, responsable_id),
             'responsable_id': responsable_id,
             'mostrar_responsable': True,
             'puede_cancelar': company.sv_cita_web_permitir_cancelar,
@@ -290,11 +351,11 @@ class SvCitasWeb(http.Controller):
         })
         return request.render('sv_citas_web.agendar_confirmar', valores)
 
-    @http.route(['/citas/agendar/<int:tipo_id>/guardar'], type='http', auth='user',
+    @http.route(['/citas/agendar/<string:seleccion>/guardar'], type='http', auth='user',
                 website=True, methods=['POST'], sitemap=False)
-    def agendar_guardar(self, tipo_id, inicio=None, responsable=0, telefono=None, notas=None,
+    def agendar_guardar(self, seleccion, inicio=None, responsable=0, telefono=None, notas=None,
                         **kw):
-        tipo = self._tipo(tipo_id)
+        tipos = self._seleccion_o_404(seleccion)
         inicio_dt = self._leer_inicio(inicio)
         try:
             responsable_id = int(responsable or 0)
@@ -305,20 +366,24 @@ class SvCitasWeb(http.Controller):
             error = _('Elija un horario.')
         else:
             try:
-                cita = request.env['sv.cita']._sv_web_agendar(
-                    tipo, inicio_dt, request.env.user.partner_id,
-                    user=self._responsable(tipo, responsable_id) or None,
-                    telefono=(telefono or '').strip()[:64],
-                    notas=(notas or '').strip()[:2000],
-                    company=self._company())
+                # Si falla a medias, no debe quedar guardada solo una parte.
+                with request.env.cr.savepoint():
+                    citas = request.env['sv.cita']._sv_web_agendar(
+                        tipos, inicio_dt, request.env.user.partner_id,
+                        user=self._responsable(tipos, responsable_id) or None,
+                        telefono=(telefono or '').strip()[:64],
+                        notas=(notas or '').strip()[:2000],
+                        company=self._company())
             except UserError as e:
                 error = str(e)
                 tz = pytz.timezone(request.env['sv.cita.horario']._sv_tz(self._company()))
                 fecha = pytz.utc.localize(inicio_dt).astimezone(tz).date()
             else:
-                return request.redirect('/my/citas/%s?agendada=1' % cita.id)
+                if len(citas) > 1:
+                    return request.redirect('/my/citas?agendadas=%s' % len(citas))
+                return request.redirect('/my/citas/%s?agendada=1' % citas.id)
         return request.render('sv_citas_web.agendar_horario',
-                              self._valores_espacios(tipo, responsable_id, fecha, error))
+                              self._valores_espacios(tipos, responsable_id, fecha, error))
 
 
 class SvCitasPortal(CustomerPortal):
@@ -363,6 +428,7 @@ class SvCitasPortal(CustomerPortal):
             'default_url': '/my/citas',
             'searchbar_filters': filtros,
             'filterby': filterby,
+            'agendadas': kw.get('agendadas'),
             'tz': request.env['sv.cita.horario']._sv_tz(),
         })
         return request.render('sv_citas_web.portal_mis_citas', values)

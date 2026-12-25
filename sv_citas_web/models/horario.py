@@ -59,34 +59,46 @@ class SvCitaHorario(models.Model):
         return horario.tz or company.partner_id.tz or self.env.user.tz or 'UTC'
 
     @api.model
-    def _sv_responsables(self, tipo, company=None):
-        """Responsables que pueden atender el tipo de cita en línea."""
+    def _sv_responsables(self, tipos, company=None):
+        """Responsables que pueden atender en línea todos los tipos de cita indicados."""
         company = company or self.env.company
         horarios = self.sudo().search([('company_id', '=', company.id)])
         usuarios = horarios.user_ids.filtered(lambda u: u.active and not u.share)
-        if tipo.web_user_ids:
-            usuarios &= tipo.web_user_ids
+        for tipo in tipos:
+            if tipo.web_user_ids:
+                usuarios &= tipo.web_user_ids
         return usuarios.sorted('name')
 
     @api.model
-    def _sv_espacios(self, tipo, fecha_desde, fecha_hasta, user=None, company=None):
-        """Horarios libres para agendar `tipo` entre dos fechas locales (incluidas).
+    def _sv_espacios(self, tipos, fecha_desde, fecha_hasta, user=None, company=None):
+        """Horarios libres para agendar `tipos` entre dos fechas locales (incluidas).
+
+        Con varios tipos, los servicios van uno tras otro en el orden recibido y
+        cada uno puede atenderlo una persona distinta.
 
         Devuelve {fecha_local: [{'inicio': datetime UTC, 'hora': 'HH:MM',
-        'user_ids': [ids]}]} ordenado por hora. Un espacio es válido si cabe
-        completo dentro del horario de atención, no se cruza con otra cita del
-        responsable ni con un bloqueo, y respeta la anticipación mínima.
+        'opciones': [[ids que pueden atender cada servicio]],
+        'user_ids': [ids que pueden atenderlos todos]}]} ordenado por hora. Un
+        espacio es válido si cada servicio cabe completo dentro del horario de
+        atención, no se cruza con otra cita del responsable ni con un bloqueo, y
+        respeta la anticipación mínima.
         """
         company = company or self.env.company
         horarios = self.sudo().search([('company_id', '=', company.id)])
-        candidatos = self._sv_responsables(tipo, company)
+        equipos = [self._sv_responsables(tipo, company) for tipo in tipos]
         if user:
-            candidatos &= user
-        resultado = defaultdict(dict)
-        if not candidatos or not tipo.duracion or tipo.duracion <= 0:
+            equipos = [equipo & user for equipo in equipos]
+        if not equipos or not all(equipos) or any((t.duracion or 0.0) <= 0 for t in tipos):
             return {}
+        candidatos = self.env['res.users'].union(*equipos)
 
-        duracion = timedelta(hours=tipo.duracion)
+        # Inicio y fin de cada servicio respecto al comienzo de la visita.
+        tramos = []
+        acumulado = timedelta()
+        for tipo in tipos:
+            fin = acumulado + timedelta(hours=tipo.duracion)
+            tramos.append((acumulado, fin))
+            acumulado = fin
         paso = timedelta(minutes=max(company.sv_cita_web_intervalo or 30, 5))
         minimo = fields.Datetime.now() + timedelta(hours=company.sv_cita_web_horas_minimas or 0.0)
 
@@ -112,37 +124,58 @@ class SvCitaHorario(models.Model):
         for bloqueo in bloqueos.filtered('user_id'):
             ocupado[bloqueo.user_id.id].append((bloqueo.fecha_inicio, bloqueo.fecha_fin))
 
-        def libre(user_id, ini, fin):
-            for b_ini, b_fin in ocupado[user_id] + generales:
-                if ini < b_fin and fin > b_ini:
-                    return False
-            return True
-
-        for horario in horarios:
-            usuarios = horario.user_ids & candidatos
-            if not usuarios:
-                continue
-            zona = pytz.timezone(horario.tz or 'UTC')
-            dia = fecha_desde
-            while dia <= fecha_hasta:
+        # Jornadas en UTC: por día y, dentro del día, por responsable.
+        jornadas = {}
+        dia = fecha_desde
+        while dia <= fecha_hasta:
+            jornadas[dia] = []
+            base = datetime.combine(dia, time.min)
+            for horario in horarios:
+                usuarios = horario.user_ids & candidatos
+                if not usuarios:
+                    continue
+                zona = pytz.timezone(horario.tz or 'UTC')
                 for linea in horario.linea_ids.filtered(lambda l: l.dia == str(dia.weekday())):
-                    base = datetime.combine(dia, time.min)
-                    ini = zona.localize(base + timedelta(hours=linea.hora_desde)).astimezone(pytz.utc).replace(tzinfo=None)
-                    fin = zona.localize(base + timedelta(hours=linea.hora_hasta)).astimezone(pytz.utc).replace(tzinfo=None)
-                    t = ini
-                    while t + duracion <= fin:
-                        if t >= minimo:
-                            libres = [u.id for u in usuarios if libre(u.id, t, t + duracion)]
-                            if libres:
-                                espacio = resultado[dia].setdefault(t, {
-                                    'inicio': t,
-                                    'hora': pytz.utc.localize(t).astimezone(zona).strftime('%H:%M'),
-                                    'user_ids': [],
-                                })
-                                espacio['user_ids'] += [u for u in libres if u not in espacio['user_ids']]
-                        t += paso
-                dia += timedelta(days=1)
-        return {dia: [esp[k] for k in sorted(esp)] for dia, esp in resultado.items()}
+                    ini, fin = (
+                        zona.localize(base + timedelta(hours=h)).astimezone(pytz.utc).replace(tzinfo=None)
+                        for h in (linea.hora_desde, linea.hora_hasta))
+                    jornadas[dia].append((ini, fin, zona, set(usuarios.ids)))
+            dia += timedelta(days=1)
+
+        def atiende(user_id, dia, ini, fin):
+            if not any(j_ini <= ini and fin <= j_fin and user_id in ids
+                       for j_ini, j_fin, _zona, ids in jornadas[dia]):
+                return False
+            return not any(ini < b_fin and fin > b_ini
+                           for b_ini, b_fin in ocupado[user_id] + generales)
+
+        resultado = {}
+        for dia, tramos_dia in jornadas.items():
+            espacios = {}
+            for j_ini, j_fin, zona, ids in tramos_dia:
+                if not ids & set(equipos[0].ids):
+                    continue
+                t = j_ini
+                while t + tramos[0][1] <= j_fin:
+                    if t >= minimo and t not in espacios:
+                        opciones = []
+                        for equipo, (desde, hasta) in zip(equipos, tramos):
+                            libres = [u for u in equipo.ids if atiende(u, dia, t + desde, t + hasta)]
+                            if not libres:
+                                break
+                            opciones.append(libres)
+                        else:
+                            espacios[t] = {
+                                'inicio': t,
+                                'hora': pytz.utc.localize(t).astimezone(zona).strftime('%H:%M'),
+                                'opciones': opciones,
+                                'user_ids': [u for u in opciones[0]
+                                             if all(u in libres for libres in opciones)],
+                            }
+                    t += paso
+            if espacios:
+                resultado[dia] = [espacios[k] for k in sorted(espacios)]
+        return resultado
 
 
 class SvCitaHorarioLinea(models.Model):

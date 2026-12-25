@@ -200,8 +200,40 @@
             border-color: $sv-principal;
             color: color-contrast($sv-principal);
         }
+        &.o_sv_elegido {
+            border-color: $sv-principal;
+            box-shadow: inset 0 0 0 1px $sv-principal;
+            .o_sv_elegir {
+                background: $sv-principal;
+                border-color: $sv-principal;
+                color: color-contrast($sv-principal);
+            }
+        }
+        // Al agregar un servicio la página vuelve a su fila: que no la tape el menú.
+        scroll-margin-top: 7rem;
         @include media-breakpoint-down(sm) { padding: 1rem; gap: .8rem; }
     }
+
+    // --- Servicios elegidos -----------------------------------------------
+    .o_sv_barra {
+        position: sticky;
+        bottom: 1rem;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem;
+        background: #fff;
+        border: 1px solid var(--sv-linea);
+        border-radius: $sv-radio;
+        box-shadow: 0 8px 28px rgba($sv-tinta, .16);
+
+        .o_sv_barra_texto { flex: 1; min-width: 0; }
+        .btn { flex: none; }
+    }
+
+    .o_sv_agregar { color: inherit; font-weight: 600; text-decoration: underline; }
 
     .o_sv_avatar {
         display: inline-flex;
