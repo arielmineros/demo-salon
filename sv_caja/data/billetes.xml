@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="billete_100" model="odoosv.cierre.bill">
+        <field name="name">Billete de $100</field>
+        <field name="value">100</field>
+    </record>
+    <record id="billete_50" model="odoosv.cierre.bill">
+        <field name="name">Billete de $50</field>
+        <field name="value">50</field>
+    </record>
+    <record id="billete_20" model="odoosv.cierre.bill">
+        <field name="name">Billete de $20</field>
+        <field name="value">20</field>
+    </record>
+    <record id="billete_10" model="odoosv.cierre.bill">
+        <field name="name">Billete de $10</field>
+        <field name="value">10</field>
+    </record>
+    <record id="billete_5" model="odoosv.cierre.bill">
+        <field name="name">Billete de $5</field>
+        <field name="value">5</field>
+    </record>
+    <record id="billete_1" model="odoosv.cierre.bill">
+        <field name="name">Billete o moneda de $1</field>
+        <field name="value">1</field>
+    </record>
+    <record id="billete_0_25" model="odoosv.cierre.bill">
+        <field name="name">Moneda de $0.25</field>
+        <field name="value">0.25</field>
+    </record>
+    <record id="billete_0_10" model="odoosv.cierre.bill">
+        <field name="name">Moneda de $0.10</field>
+        <field name="value">0.10</field>
+    </record>
+    <record id="billete_0_05" model="odoosv.cierre.bill">
+        <field name="name">Moneda de $0.05</field>
+        <field name="value">0.05</field>
+    </record>
+    <record id="billete_0_01" model="odoosv.cierre.bill">
+        <field name="name">Moneda de $0.01</field>
+        <field name="value">0.01</field>
+    </record>
+</odoo>

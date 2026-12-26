@@ -454,7 +454,8 @@ class apertura_caja(models.Model):
     name = fields.Char(string='Apertura de Caja', compute='compute_nombre')
     fecha_apertura = fields.Date(string="Fecha de apertura de caja",required=True,readonly=False,select=True, default=lambda self: fields.datetime.now())
     caja_id = fields.Many2one(comodel_name='odoosv.caja', string='Caja',default=lambda self: self.env.user.caja_id)
-    line_ids = fields.One2many(comodel_name='odoosv.aperturacaja.linea', inverse_name='apertura_id')
+    line_ids = fields.One2many(comodel_name='odoosv.aperturacaja.linea', inverse_name='apertura_id',
+                               string='Efectivo inicial', default=lambda self: self._default_lineas())
     total = fields.Float(string='Total', compute='compute_total')
     able_to_modify_caja = fields.Boolean(compute='set_access_for_caja', string='puede modificar caja')
 
@@ -468,7 +469,12 @@ class apertura_caja(models.Model):
             name += r.caja_id.name if r.caja_id else ''
             r.name = name
 
-    @api.depends('line_ids')
+    def _default_lineas(self):
+        # Una línea por billete o moneda: solo falta escribir las cantidades.
+        return [(0, 0, {'billete_moneda_id': b.id})
+                for b in self.env['odoosv.cierre.bill'].search([], order='value desc')]
+
+    @api.depends('line_ids.valor')
     def compute_total(self):
         for r in self:
             total = 0

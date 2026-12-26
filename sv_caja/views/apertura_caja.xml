@@ -20,14 +20,13 @@
                         <field name="caja_id" readonly="not able_to_modify_caja" />
                         <field name="total" />
                     </group>
-                    <!--<field name="line_ids">
-                        <tree editable="top">
-                            <field name="billete_moneda_id" />
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="billete_moneda_id" options="{'no_create': True}" />
                             <field name="cantidad" />
-                            <field name="valor" />
-                        </tree>
-
-                    </field>-->
+                            <field name="valor" sum="Total" />
+                        </list>
+                    </field>
                 </sheet>
                 <div class="oe_chatter">
                     <field name="message_follower_ids" widget="mail_followers" groups="base.group_user" />
@@ -57,7 +56,7 @@
     <record model="ir.actions.act_window" id="apertura_caja_action">
         <field name="name">Apertura de Caja</field>
         <field name="res_model">odoosv.apertura.caja</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="oe_view_nocontent_create">Aperturar Caja
                     </p>
