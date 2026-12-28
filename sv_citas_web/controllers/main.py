@@ -389,9 +389,7 @@ class SvCitasWeb(http.Controller):
                 tz = pytz.timezone(request.env['sv.cita.horario']._sv_tz(self._company()))
                 fecha = pytz.utc.localize(inicio_dt).astimezone(tz).date()
             else:
-                if len(citas) > 1:
-                    return request.redirect('/my/citas?agendadas=%s' % len(citas))
-                return request.redirect('/my/citas/%s?agendada=1' % citas.id)
+                return request.redirect('/my/citas/%s?agendada=1' % citas[0].id)
         return request.render('sv_citas_web.agendar_horario',
                               self._valores_espacios(tipos, responsable_id, fecha, error))
 
@@ -403,11 +401,20 @@ class SvCitasPortal(CustomerPortal):
         partner = request.env.user.partner_id.commercial_partner_id
         return [('partner_id', 'child_of', partner.id)]
 
+    def _sv_visitas(self, citas):
+        """Agrupa las citas por visita, en el orden recibido. Las citas de cada
+        visita quedan por hora."""
+        visitas = {}
+        for cita in citas:
+            clave = (cita.visita, cita.partner_id.id, cita.company_id.id) if cita.visita else cita.id
+            visitas[clave] = visitas.get(clave, citas.browse()) | cita
+        return [visita.sorted('fecha_inicio') for visita in visitas.values()]
+
     def _prepare_home_portal_values(self, counters):
         values = super()._prepare_home_portal_values(counters)
         if 'sv_cita_count' in counters:
             Cita = request.env['sv.cita']
-            values['sv_cita_count'] = Cita.search_count(self._sv_citas_dominio()) \
+            values['sv_cita_count'] = len(self._sv_visitas(Cita.search(self._sv_citas_dominio()))) \
                 if Cita.has_access('read') else 0
         return values
 
@@ -425,20 +432,19 @@ class SvCitasPortal(CustomerPortal):
             filterby = 'proximas'
         dominio = self._sv_citas_dominio() + filtros[filterby]['domain']
         orden = 'fecha_inicio asc' if filterby == 'proximas' else 'fecha_inicio desc'
-        total = Cita.search_count(dominio) if Cita.has_access('read') else 0
-        pager = portal_pager(url='/my/citas', url_args={'filterby': filterby}, total=total,
+        visitas = self._sv_visitas(Cita.search(dominio, order=orden)) \
+            if Cita.has_access('read') else []
+        pager = portal_pager(url='/my/citas', url_args={'filterby': filterby}, total=len(visitas),
                              page=page, step=self._items_per_page)
-        citas = Cita.search(dominio, order=orden, limit=self._items_per_page,
-                            offset=pager['offset']) if total else Cita
+        visitas = visitas[pager['offset']:pager['offset'] + self._items_per_page]
         values = self._prepare_portal_layout_values()
         values.update({
-            'citas': citas.sudo(),
+            'visitas': [visita.sudo() for visita in visitas],
             'page_name': 'sv_citas',
             'pager': pager,
             'default_url': '/my/citas',
             'searchbar_filters': filtros,
             'filterby': filterby,
-            'agendadas': kw.get('agendadas'),
             'tz': request.env['sv.cita.horario']._sv_tz(),
         })
         return request.render('sv_citas_web.portal_mis_citas', values)
@@ -449,11 +455,16 @@ class SvCitasPortal(CustomerPortal):
             cita = self._document_check_access('sv.cita', cita_id, access_token=access_token)
         except (AccessError, MissingError):
             return request.redirect('/my')
+        citas = cita._citas_visita()
+        vigentes = citas.filtered(lambda c: c.state not in ESTADOS_LIBRES) or citas
         values = {
             'cita': cita,
+            'citas': citas,
+            'vigentes': vigentes,
+            'puede_cancelar': citas._sv_web_puede_cancelar(),
             'page_name': 'sv_cita',
             'tz': cita._sv_web_tz(),
-            'duracion_txt': _duracion_txt(cita.duracion),
+            'duracion_txt': _duracion_txt(sum(vigentes.mapped('duracion'))),
             'agendada': kw.get('agendada'),
             'cancelada': kw.get('cancelada'),
             'error': kw.get('error'),

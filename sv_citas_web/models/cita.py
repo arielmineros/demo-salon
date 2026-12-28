@@ -139,6 +139,8 @@ class SvCita(models.Model):
         except ValidationError:
             raise UserError(_('El horario elegido ya no está disponible. Por favor elija otro.'))
 
+        if len(citas) > 1:
+            citas.visita = citas[0].name
         for cita in citas:
             responsable = cita.user_id
             cita.message_subscribe(partner_ids=(partner | responsable.partner_id).ids)
@@ -178,13 +180,20 @@ class SvCita(models.Model):
             asignados += [random.choice(comunes)] * cuantos
         return asignados
 
+    def _sv_web_puede_cancelar(self):
+        """La visita se cancela completa: ninguna de sus citas vigentes puede haber
+        empezado ni pasado el límite para cancelar."""
+        vigentes = self.filtered(lambda c: c.state not in ('cancelada', 'no_asistio'))
+        return bool(vigentes) and all(vigentes.mapped('puede_cancelar_portal'))
+
     def _sv_web_cancelar(self):
-        """Cancelación hecha por el cliente desde el portal."""
+        """Cancelación hecha por el cliente desde el portal, de toda la visita."""
         motivo = self.env.ref('sv_citas.motivo_cliente_cancelo', raise_if_not_found=False)
-        for rec in self.sudo():
-            if not rec.puede_cancelar_portal:
-                raise UserError(_('Esta cita ya no se puede cancelar en línea. '
-                                  'Por favor comuníquese con nosotros.'))
+        citas = self.sudo()._citas_visita()
+        if not citas._sv_web_puede_cancelar():
+            raise UserError(_('Esta cita ya no se puede cancelar en línea. '
+                              'Por favor comuníquese con nosotros.'))
+        for rec in citas.filtered(lambda c: c.state not in ('cancelada', 'no_asistio')):
             rec._cancelar(motivo, _('Cancelada por el cliente desde el portal.'))
             rec.with_context(mail_activity_quick_update=True).activity_schedule(
                 'mail.mail_activity_data_todo', user_id=rec.user_id.id,

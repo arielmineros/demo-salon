@@ -87,6 +87,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button name="action_ver_visita" type="object" class="oe_stat_button"
+                                icon="fa-link" invisible="visita_count &lt; 2">
+                            <field name="visita_count" widget="statinfo" string="Citas de la visita"/>
+                        </button>
                         <button name="action_ver_facturas" type="object" class="oe_stat_button"
                                 icon="fa-pencil-square-o" invisible="factura_count == 0"
                                 groups="account.group_account_invoice">
@@ -319,6 +323,9 @@
                             <div><field name="name"/></div>
                             <div><field name="fecha_inicio"/></div>
                             <div class="text-muted"><field name="servicios"/></div>
+                            <div t-if="record.visita.raw_value" class="small text-info">
+                                <i class="fa fa-link me-1" title="Misma visita"/>Visita <field name="visita"/>
+                            </div>
                             <div class="text-muted"><field name="cabina_id"/></div>
                             <div class="o_kanban_record_bottom">
                                 <div class="oe_kanban_bottom_left">
@@ -366,6 +373,7 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="asunto"/>
+                <field name="visita"/>
                 <field name="user_id"/>
                 <field name="tipo_id"
                        filter_domain="['|', ('tipo_id', 'ilike', self), ('tipo_extra_ids', 'ilike', self)]"/>
@@ -400,6 +408,7 @@
                     <filter name="g_tipo" string="Tipo" context="{'group_by': 'tipo_id'}"/>
                     <filter name="g_cabina" string="Cabina / Estación" context="{'group_by': 'cabina_id'}"/>
                     <filter name="g_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                    <filter name="g_visita" string="Visita" context="{'group_by': 'visita'}"/>
                     <filter name="g_pago" string="Estado de pago" context="{'group_by': 'estado_pago'}"/>
                     <filter name="g_fecha" string="Fecha" context="{'group_by': 'fecha_inicio:day'}"/>
                 </group>

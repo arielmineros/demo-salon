@@ -52,6 +52,11 @@ class SvCita(models.Model):
         help='Otros servicios que el mismo responsable atiende en esta cita. Suman '
              'su duración y sus productos a los del tipo de cita.')
     servicios = fields.Char(string='Servicios', compute='_compute_servicios')
+    visita = fields.Char(
+        string='Visita', readonly=True, copy=False, index='btree_not_null',
+        help='Identifica las citas que un cliente agendó juntas con varios responsables. '
+             'Se cobran en una sola factura.')
+    visita_count = fields.Integer(string='Citas de la visita', compute='_compute_visita_count')
     user_id = fields.Many2one('res.users', string='Responsable', required=True,
                               default=lambda self: self.env.user, tracking=True,
                               index=True)
@@ -102,8 +107,9 @@ class SvCita(models.Model):
     cortesia_solicitada = fields.Boolean(string='Cortesía solicitada', copy=False,
                                          tracking=True)
     requiere_factura = fields.Boolean(compute='_compute_politica_facturacion')
-    factura_ids = fields.One2many('account.move', 'sv_cita_id', string='Facturas',
-                                  groups='account.group_account_invoice')
+    factura_ids = fields.Many2many('account.move', 'sv_cita_factura_rel', 'cita_id', 'move_id',
+                                   string='Facturas', readonly=True, copy=False,
+                                   groups='account.group_account_invoice')
     factura_count = fields.Integer(string='N.º de facturas', compute='_compute_factura_count')
     estado_pago = fields.Selection([
         ('sin_factura', 'Sin factura'),
@@ -175,6 +181,34 @@ class SvCita(models.Model):
     def _compute_servicios(self):
         for rec in self:
             rec.servicios = ', '.join((rec.tipo_id | rec.tipo_extra_ids).mapped('name'))
+
+    def _citas_visita(self):
+        """Todas las citas de la misma visita, en orden, incluida esta."""
+        self.ensure_one()
+        if not self.visita:
+            return self
+        return self.search([
+            '|', ('id', '=', self._origin.id),
+            '&', '&', '&', ('active', '=', True), ('visita', '=', self.visita),
+            ('company_id', '=', self.company_id.id),
+            ('partner_id', '=', self.partner_id.id)], order='fecha_inicio, id')
+
+    @api.depends('visita', 'partner_id', 'company_id')
+    def _compute_visita_count(self):
+        for rec in self:
+            rec.visita_count = len(rec._citas_visita()) if rec.visita and rec._origin else 0
+
+    def action_ver_visita(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id('sv_citas.action_sv_cita')
+        action.update({
+            'name': _('Visita %s', self.visita),
+            'domain': [('id', 'in', self._citas_visita().ids)],
+            'context': {},
+            'view_mode': 'list,form',
+            'views': [(False, 'list'), (False, 'form')],
+        })
+        return action
 
     @api.depends('fecha_inicio', 'duracion')
     def _compute_fecha_fin(self):
@@ -505,9 +539,20 @@ class SvCita(models.Model):
                 'detalle_cancelacion': detalle,
             })
             # Las facturas en borrador ya no tienen sentido.
-            borradores = rec.sudo().factura_ids.filtered(lambda m: m.state == 'draft')
-            if borradores:
-                borradores.unlink()
+            for factura in rec.sudo().factura_ids.filtered(lambda m: m.state == 'draft'):
+                otras = factura.sv_cita_ids - rec
+                if not otras:
+                    factura.unlink()
+                    continue
+                # La factura también cobra otras citas de la visita: solo se
+                # quita lo de esta.
+                lineas = factura.invoice_line_ids.filtered(
+                    lambda l: l.sv_cita_linea_id.cita_id == rec)
+                factura.write({
+                    'sv_cita_id': otras[0].id,
+                    'invoice_origin': ', '.join(otras.mapped('name')),
+                    'invoice_line_ids': [Command.delete(linea.id) for linea in lineas],
+                })
 
     def action_borrador(self):
         self.write({
@@ -651,11 +696,31 @@ class SvCita(models.Model):
             'partner_id': self.partner_id.id,
             'company_id': self.company_id.id,
             'currency_id': self.currency_id.id,
-            'invoice_origin': self.name,
+            'invoice_origin': ', '.join((lineas.cita_id or self).sorted('fecha_inicio').mapped('name')),
             'invoice_user_id': self.user_id.id,
             'sv_cita_id': self.id,
             'invoice_line_ids': [Command.create(l._preparar_linea_factura()) for l in lineas],
         }
+
+    def _citas_a_facturar(self):
+        """Citas que se cobran junto con esta: las de la misma visita con la misma
+        política de facturación."""
+        self.ensure_one()
+        citas = self._citas_visita().filtered(
+            lambda c: c == self or (c.requiere_factura and c.state not in ESTADOS_LIBRES
+                                    and c.politica_facturacion == self.politica_facturacion))
+        if self.politica_facturacion == 'al_final':
+            sin_terminar = (citas - self).filtered(
+                lambda c: c.state not in ('por_facturar', 'realizada')
+                and c._lineas_por_facturar())
+            if sin_terminar:
+                raise UserError(_(
+                    'La visita se cobra en una sola factura y todavía falta terminar:\n'
+                    '%s\n\nFinalice esas citas o, si el cliente no las tomó, cancélelas '
+                    'o márquelas como "No asistió".',
+                    '\n'.join('- %s: %s (%s)' % (c.name, c.servicios or c.asunto or '',
+                                                 c.user_id.name) for c in sin_terminar)))
+        return citas
 
     def action_crear_factura(self):
         self.ensure_one()
@@ -663,9 +728,9 @@ class SvCita(models.Model):
             raise UserError(_('Esta cita no se factura (cortesía o política "No facturar").'))
         # Lo que se agregó después de terminar la cita también se entrega:
         # se descuenta del inventario antes de facturarlo.
-        if self.state in ('por_facturar', 'realizada'):
-            self._consumir_inventario()
-        lineas = self._lineas_por_facturar()
+        citas = self._citas_a_facturar()
+        citas.filtered(lambda c: c.state in ('por_facturar', 'realizada'))._consumir_inventario()
+        lineas = citas._lineas_por_facturar()
         if not lineas:
             raise UserError(_(
                 'No hay productos o servicios pendientes de facturar. Agréguelos en la '
@@ -673,12 +738,13 @@ class SvCita(models.Model):
                 'para que se agregue automáticamente).'))
         factura = self.env['account.move'].with_company(self.company_id).create(
             self._preparar_factura(lineas))
-        self._message_log(body=_('Factura creada: %s', factura._get_html_link()))
-        if self.state == 'por_facturar' and not self._pendiente_de_facturar():
-            self._marcar_realizada()
-        elif (self.state == 'borrador' and self.politica_facturacion == 'anticipado'
-              and not self.company_id.sv_cita_exigir_pago):
-            self.action_confirmar()
+        for cita in lineas.cita_id:
+            cita._message_log(body=_('Factura creada: %s', factura._get_html_link()))
+            if cita.state == 'por_facturar' and not cita._pendiente_de_facturar():
+                cita._marcar_realizada()
+            elif (cita.state == 'borrador' and cita.politica_facturacion == 'anticipado'
+                  and not cita.company_id.sv_cita_exigir_pago):
+                cita.action_confirmar()
         return self._accion_ver_facturas(factura)
 
     def _accion_ver_facturas(self, facturas):

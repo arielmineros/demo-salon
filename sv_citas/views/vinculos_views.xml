@@ -22,7 +22,7 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@name='sale_info_group']/field[@name='invoice_user_id']" position="after">
-                <field name="sv_cita_id" invisible="not sv_cita_id"
+                <field name="sv_cita_ids" widget="many2many_tags" invisible="not sv_cita_ids"
                        groups="sv_citas.group_sv_citas_usuario"/>
             </xpath>
         </field>

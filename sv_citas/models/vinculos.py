@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Vínculos de facturas, movimientos de inventario y contactos con las citas."""
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class AccountMove(models.Model):
@@ -8,6 +8,15 @@ class AccountMove(models.Model):
 
     sv_cita_id = fields.Many2one('sv.cita', string='Cita', copy=False, index='btree_not_null',
                                  readonly=True)
+    # Una factura puede cobrar todas las citas de una misma visita.
+    sv_cita_ids = fields.Many2many(
+        'sv.cita', 'sv_cita_factura_rel', 'move_id', 'cita_id', string='Citas',
+        compute='_compute_sv_cita_ids', store=True, copy=False)
+
+    @api.depends('sv_cita_id', 'line_ids.sv_cita_linea_id.cita_id')
+    def _compute_sv_cita_ids(self):
+        for move in self:
+            move.sv_cita_ids = move.sv_cita_id | move.line_ids.sv_cita_linea_id.cita_id
 
 
 class AccountMoveLine(models.Model):

@@ -50,33 +50,40 @@
             <t t-call="portal.portal_searchbar">
                 <t t-set="title">Citas</t>
             </t>
-            <div t-if="agendadas" class="alert alert-success" role="alert">
-                <strong>¡Listo!</strong> Agendamos sus servicios uno después del otro. Aquí puede ver cada cita.
-            </div>
             <div class="mb-3">
                 <a href="/citas/agendar" class="btn btn-primary"><i class="fa fa-plus me-1"/>Agendar una cita</a>
             </div>
-            <p t-if="not citas" class="alert alert-info">
+            <p t-if="not visitas" class="alert alert-info">
                 <t t-if="filterby == 'proximas'">No tiene citas próximas.</t>
                 <t t-else="">Todavía no tiene citas.</t>
             </p>
-            <t t-if="citas" t-call="portal.portal_table">
+            <t t-if="visitas" t-call="portal.portal_table">
                 <thead>
                     <tr class="active">
                         <th>Cita</th>
                         <th>Fecha</th>
-                        <th class="d-none d-md-table-cell">Servicio</th>
-                        <th class="d-none d-md-table-cell">Le atiende</th>
+                        <th class="d-none d-md-table-cell">Servicios</th>
                         <th class="text-end">Estado</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr t-foreach="citas" t-as="c">
+                    <tr t-foreach="visitas" t-as="visita">
+                        <t t-set="c" t-value="visita[0]"/>
                         <td><a t-att-href="c.get_portal_url()" t-esc="c.name"/></td>
                         <td><span t-field="c.fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEE d MMM y, HH:mm'}"/></td>
-                        <td class="d-none d-md-table-cell" t-esc="c.servicios"/>
-                        <td class="d-none d-md-table-cell" t-esc="c.user_id.name"/>
-                        <td class="text-end"><t t-call="sv_citas_web.portal_estado_cita"/></td>
+                        <td class="d-none d-md-table-cell">
+                            <div t-foreach="visita" t-as="v">
+                                <span t-if="len(visita) &gt; 1" class="text-muted me-1" t-field="v.fecha_inicio"
+                                      t-options="{'tz_name': tz, 'format': 'HH:mm'}"/>
+                                <t t-esc="v.servicios or v.name"/>, con <t t-esc="v.user_id.name"/>
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <t t-if="len(set(visita.mapped('state'))) == 1" t-call="sv_citas_web.portal_estado_cita"/>
+                            <t t-else="">
+                                <div t-foreach="visita" t-as="c"><t t-call="sv_citas_web.portal_estado_cita"/></div>
+                            </t>
+                        </td>
                     </tr>
                 </tbody>
             </t>
@@ -98,23 +105,35 @@
 
             <div class="card shadow-sm">
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <h4 class="mb-0">Cita <t t-esc="cita.name"/></h4>
-                    <t t-call="sv_citas_web.portal_estado_cita"><t t-set="c" t-value="cita"/></t>
+                    <h4 class="mb-0"><t t-if="len(citas) &gt; 1">Visita <t t-esc="cita.visita"/></t><t t-else="">Cita <t t-esc="cita.name"/></t></h4>
+                    <t t-if="len(set(citas.mapped('state'))) == 1" t-call="sv_citas_web.portal_estado_cita"><t t-set="c" t-value="cita"/></t>
                 </div>
                 <div class="card-body">
                     <dl class="row mb-0">
                         <dt class="col-sm-3">Fecha y hora</dt>
                         <dd class="col-sm-9 text-capitalize">
-                            <span t-field="cita.fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEEE d MMMM y, HH:mm'}"/>
+                            <span t-field="vigentes[0].fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEEE d MMMM y, HH:mm'}"/>
                         </dd>
                         <dt class="col-sm-3">Duración</dt>
                         <dd class="col-sm-9" t-esc="duracion_txt"/>
-                        <t t-if="cita.tipo_id">
+                        <t t-if="len(citas) &gt; 1">
+                            <dt class="col-sm-3">Servicios</dt>
+                            <dd class="col-sm-9">
+                                <div t-foreach="citas" t-as="c" class="o_sv_visita_cita mb-1">
+                                    <strong t-field="c.fecha_inicio" t-options="{'tz_name': tz, 'format': 'HH:mm'}"/>
+                                    <span class="ms-1"><t t-esc="c.servicios or c.name"/>, con <t t-esc="c.user_id.name"/></span>
+                                    <t t-if="len(set(citas.mapped('state'))) &gt; 1" t-call="sv_citas_web.portal_estado_cita"/>
+                                </div>
+                            </dd>
+                        </t>
+                        <t t-elif="cita.tipo_id">
                             <dt class="col-sm-3">Servicios</dt>
                             <dd class="col-sm-9" t-esc="cita.servicios"/>
                         </t>
-                        <dt class="col-sm-3">Le atiende</dt>
-                        <dd class="col-sm-9" t-esc="cita.user_id.name"/>
+                        <t t-if="len(citas) == 1">
+                            <dt class="col-sm-3">Le atiende</dt>
+                            <dd class="col-sm-9" t-esc="cita.user_id.name"/>
+                        </t>
                         <t t-if="cita.lugar">
                             <dt class="col-sm-3">Lugar</dt>
                             <dd class="col-sm-9" t-esc="cita.lugar"/>
@@ -125,7 +144,7 @@
                         </t>
                     </dl>
 
-                    <t t-set="lineas" t-value="cita.linea_ids.filtered('facturable')"/>
+                    <t t-set="lineas" t-value="vigentes.linea_ids.filtered('facturable')"/>
                     <t t-if="lineas">
                         <h5 class="mt-4">Detalle</h5>
                         <table class="table table-sm">
@@ -138,7 +157,7 @@
                             <tfoot>
                                 <tr class="fw-bold">
                                     <td>Total estimado</td>
-                                    <td class="text-end"><span t-field="cita.monto_total"/></td>
+                                    <td class="text-end"><span t-esc="sum(vigentes.mapped('monto_total'))" t-options="{'widget': 'monetary', 'display_currency': cita.currency_id}"/></td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -146,12 +165,12 @@
                 </div>
                 <div class="card-footer d-flex flex-wrap gap-2">
                     <a href="/citas/agendar" class="btn btn-primary"><i class="fa fa-plus me-1"/>Agendar otra cita</a>
-                    <button t-if="cita.puede_cancelar_portal" type="button" class="btn btn-outline-danger"
-                            data-bs-toggle="modal" data-bs-target="#sv_cita_cancelar">Cancelar cita</button>
+                    <button t-if="puede_cancelar" type="button" class="btn btn-outline-danger"
+                            data-bs-toggle="modal" data-bs-target="#sv_cita_cancelar"><t t-if="len(vigentes) &gt; 1">Cancelar visita</t><t t-else="">Cancelar cita</t></button>
                 </div>
             </div>
 
-            <div t-if="cita.puede_cancelar_portal" class="modal fade" id="sv_cita_cancelar" tabindex="-1"
+            <div t-if="puede_cancelar" class="modal fade" id="sv_cita_cancelar" tabindex="-1"
                  aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <form class="modal-content" method="post"
@@ -162,7 +181,7 @@
                             <h5 class="modal-title">Cancelar cita</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"/>
                         </div>
-                        <div class="modal-body">¿Seguro que desea cancelar su cita?</div>
+                        <div class="modal-body"><t t-if="len(vigentes) &gt; 1">¿Seguro que desea cancelar toda la visita? Se cancelarán todos sus servicios.</t><t t-else="">¿Seguro que desea cancelar su cita?</t></div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
                             <button type="submit" class="btn btn-danger">Sí, cancelar</button>
