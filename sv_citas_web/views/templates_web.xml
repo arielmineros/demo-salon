@@ -22,6 +22,13 @@
             t-options="{'widget': 'monetary', 'display_currency': precio['moneda']}"/>
     </template>
 
+    <template id="agendar_quitar" name="Quitar un servicio">
+        <a t-att-href="e['url_quitar']" class="o_sv_quitar" rel="nofollow"
+           t-attf-aria-label="Quitar #{e['tipo'].name}" t-attf-title="Quitar #{e['tipo'].name}">
+            <i class="fa fa-times" aria-hidden="true"/>
+        </a>
+    </template>
+
     <!-- Panel lateral con lo elegido hasta el momento -->
     <template id="agendar_resumen" name="Resumen de la cita">
         <aside class="o_sv_tarjeta o_sv_resumen" aria-label="Resumen de su cita">
@@ -55,8 +62,11 @@
                         <t t-elif="mostrar_responsable">con cualquier profesional</t>
                     </div>
                 </div>
-                <div t-if="e['precio']" class="text-nowrap">
-                    <t t-call="sv_citas_web.agendar_precio"><t t-set="precio" t-value="e['precio']"/></t>
+                <div class="d-flex align-items-start gap-2">
+                    <span t-if="e['precio']" class="text-nowrap">
+                        <t t-call="sv_citas_web.agendar_precio"><t t-set="precio" t-value="e['precio']"/></t>
+                    </span>
+                    <t t-call="sv_citas_web.agendar_quitar"/>
                 </div>
             </div>
             <a t-if="not fecha_texto" t-attf-href="/citas/agendar?servicios=#{seleccion}" class="o_sv_agregar">
@@ -83,14 +93,18 @@
     <template id="agendar_barra" name="Servicios elegidos">
         <div t-if="tipos" class="o_sv_barra" role="region" aria-label="Servicios elegidos">
             <div class="o_sv_barra_texto">
+                <div class="o_sv_fichas">
+                    <span t-foreach="elegidos" t-as="e" class="o_sv_ficha">
+                        <span class="text-truncate" t-esc="e['tipo'].name"/>
+                        <t t-call="sv_citas_web.agendar_quitar"/>
+                    </span>
+                </div>
                 <strong>
                     <t t-esc="len(tipos)"/>
                     <t t-if="len(tipos) == 1">servicio</t><t t-else="">servicios</t>
                     <t t-if="total"> · <t t-call="sv_citas_web.agendar_precio"><t t-set="precio" t-value="total"/></t></t>
                 </strong>
-                <div class="o_sv_suave text-truncate">
-                    <t t-esc="duracion_total"/> · <t t-esc="', '.join(tipos.mapped('name'))"/>
-                </div>
+                <span class="o_sv_suave"> · <t t-esc="duracion_total"/></span>
             </div>
             <a t-attf-href="/citas/agendar/#{seleccion}" class="btn btn-primary btn-lg">Continuar</a>
         </div>

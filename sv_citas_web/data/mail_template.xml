@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_cita_agendada" model="mail.template">
+        <field name="name">Citas: confirmación de cita agendada en línea</field>
+        <field name="model_id" ref="sv_citas.model_sv_cita"/>
+        <field name="subject">Su cita en {{ object.company_id.name }} está confirmada</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="description">Se envía al cliente al confirmarse lo que agendó desde el sitio web. Reúne todos los servicios de la visita.</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <t t-set="citas" t-value="ctx.get('sv_citas') or object"/>
+    <t t-set="tz" t-value="ctx.get('sv_tz') or object.user_id.tz or 'UTC'"/>
+    <t t-set="lang" t-value="object.partner_id.lang"/>
+    <p>Hola <t t-out="object.partner_id.name or ''">cliente</t>:</p>
+    <p>Su cita está confirmada para el
+        <strong t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format=&quot;EEEE d 'de' MMMM, HH:mm&quot;, lang_code=lang) or ''"/>.</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px;">
+        <tr t-foreach="citas" t-as="c" style="border-top: 1px solid #dddddd;">
+            <td style="padding: 10px 12px 10px 0; vertical-align: top; white-space: nowrap;">
+                <strong t-out="format_datetime(c.fecha_inicio, tz=tz, dt_format='HH:mm', lang_code=lang) or ''"/>
+            </td>
+            <td style="padding: 10px 0; width: 100%;">
+                <strong t-out="c.tipo_id.name or c.name or ''"/><br/>
+                <span style="color: #666666;">Le atiende <t t-out="c.user_id.name or ''"/> · <t t-out="c.name or ''"/></span>
+            </td>
+            <td style="padding: 10px 0 10px 12px; vertical-align: top; text-align: right; white-space: nowrap;">
+                <t t-if="c.monto_total" t-out="format_amount(c.monto_total, c.currency_id) or ''"/>
+            </td>
+        </tr>
+        <tr t-if="len(citas) &gt; 1 and sum(citas.mapped('monto_total'))" style="border-top: 1px solid #dddddd;">
+            <td colspan="2" style="padding: 10px 0;"><strong>Total</strong></td>
+            <td style="padding: 10px 0 10px 12px; text-align: right; white-space: nowrap;">
+                <strong t-out="format_amount(sum(citas.mapped('monto_total')), object.currency_id) or ''"/>
+            </td>
+        </tr>
+    </table>
+    <p t-if="object.company_id.sv_cita_web_permitir_cancelar">
+        Si no puede venir, cancele desde "Mis citas" en nuestro sitio web o avísenos con anticipación.</p>
+    <p t-else="">Si no puede venir, por favor avísenos con anticipación.</p>
+    <p>¡Le esperamos!<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

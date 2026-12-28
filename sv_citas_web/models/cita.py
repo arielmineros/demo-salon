@@ -45,6 +45,24 @@ class SvCita(models.Model):
         )._enviar_plantilla('sv_citas.mail_template_cita_confirmada')
         return res
 
+    def _enviar_plantilla(self, plantilla):
+        # Las citas en línea usan su propio correo de confirmación, que puede
+        # reunir todos los servicios de una misma visita.
+        if plantilla == 'sv_citas.mail_template_cita_confirmada':
+            en_linea = self.filtered('agendada_en_linea')
+            if not self.env.context.get('sv_cita_web_agendando'):
+                for rec in en_linea:
+                    rec._sv_web_correo_confirmacion()
+            self -= en_linea
+        return super()._enviar_plantilla(plantilla)
+
+    def _sv_web_correo_confirmacion(self):
+        """Un solo correo al cliente con todas las citas de `self` (una misma visita)."""
+        primera = self[:1]
+        primera.with_context(
+            sv_citas=self, sv_tz=primera._sv_web_tz(),
+        )._enviar_plantilla('sv_citas_web.mail_template_cita_agendada')
+
     def _sv_web_tz(self):
         """Zona horaria para mostrar la cita al cliente."""
         self.ensure_one()
@@ -116,11 +134,13 @@ class SvCita(models.Model):
                     ', '.join('%s %s (%s)' % (c.name, c.tipo_id.name, c.user_id.name)
                               for c in citas - cita)))
             if company.sv_cita_web_confirmar:
-                cita.action_confirmar()
+                cita.with_context(sv_cita_web_agendando=True).action_confirmar()
             else:
                 cita.with_context(mail_activity_quick_update=True).activity_schedule(
                     'mail.mail_activity_data_todo', user_id=responsable.id,
                     summary=_('Confirmar cita agendada en línea'))
+        if company.sv_cita_web_confirmar:
+            citas._sv_web_correo_confirmacion()
         return citas
 
     def _sv_web_cancelar(self):

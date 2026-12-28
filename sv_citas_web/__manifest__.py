@@ -13,17 +13,18 @@ Permite que los clientes agenden sus citas por su cuenta desde el sitio web:
   día y hora; inicia sesión o se registra y confirma.
 * Portal "Mis citas": lista, detalle, mensajes con el negocio y cancelación con
   anticipación configurable.
-* Confirmación automática o manual, y aviso al responsable.
+* Confirmación automática o manual con correo al cliente, y aviso al responsable.
     """,
     'author': "",
     'website': "",
     'category': 'Services',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.3.0',
     'depends': ['sv_citas', 'website', 'portal'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
         'data/website_data.xml',
+        'data/mail_template.xml',
         'views/categoria_views.xml',
         'views/backend_views.xml',
         'views/templates_web.xml',

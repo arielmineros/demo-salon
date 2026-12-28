@@ -718,8 +718,11 @@ class SvCita(models.Model):
         if not plantilla:
             return
         for rec in self.filtered(lambda r: r.partner_id.email):
+            # Odoo no notifica al autor de un mensaje; si quien agenda o cancela es
+            # el propio cliente (desde el sitio web), igual debe recibir el correo.
+            es_cliente = self.env.user.partner_id == rec.partner_id
             try:
-                rec.message_post_with_source(
+                rec.with_context(mail_notify_author=es_cliente).message_post_with_source(
                     plantilla, message_type='comment', subtype_xmlid='mail.mt_comment')
             except UserError as error:
                 # Un correo mal configurado no debe impedir confirmar o cancelar.
