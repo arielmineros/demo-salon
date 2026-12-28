@@ -73,13 +73,14 @@ class SvCita(models.Model):
     @api.model
     def _sv_web_agendar(self, tipos, inicio, partner, user=None, telefono=False, notas=False,
                         company=None):
-        """Crea las citas pedidas por un cliente desde el sitio web, una por servicio.
+        """Crea las citas pedidas por un cliente desde el sitio web, una por responsable.
 
-        Los servicios van uno tras otro a partir de `inicio`. Vuelve a calcular la
+        Los servicios van uno tras otro a partir de `inicio`, y los que atiende de
+        corrido la misma persona quedan en una sola cita. Vuelve a calcular la
         disponibilidad (el horario pudo ocuparse mientras el cliente llenaba el
         formulario) y asigna el responsable elegido. Si el cliente no eligió, sortea
-        entre quienes pueden atender toda la visita o, si nadie puede, entre
-        quienes estén libres para cada servicio.
+        entre quienes pueden atender toda la visita o, si nadie puede, reparte los
+        servicios entre la menor cantidad de personas.
         """
         company = company or self.env.company
         tipos = tipos.sudo()
@@ -99,28 +100,42 @@ class SvCita(models.Model):
         if espacio['user_ids']:
             asignados = [random.choice(espacio['user_ids'])] * len(tipos)
         else:
-            asignados = [random.choice(libres) for libres in espacio['opciones']]
+            asignados = self._sv_web_repartir(espacio['opciones'])
+        tipos = self.env['sv.cita.horario']._sv_ordenar_visita(tipos)
+
+        # Un bloque por cita. No se mezclan servicios que se facturan distinto,
+        # porque la política de facturación es de la cita completa.
+        bloques = []
+        for tipo, user_id in zip(tipos, asignados):
+            clave = (user_id, tipo.politica_facturacion)
+            if bloques and bloques[-1][0] == clave:
+                bloques[-1][1] += tipo
+            else:
+                bloques.append([clave, tipo])
 
         citas = self.sudo().browse()
         try:
-            for tipo, user_id in zip(tipos, asignados):
+            for (user_id, _politica), servicios in bloques:
+                duracion = sum(servicios.mapped('duracion'))
                 vals = {
                     'partner_id': partner.id,
-                    'tipo_id': tipo.id,
+                    'tipo_id': servicios[0].id,
+                    'tipo_extra_ids': [Command.set(servicios[1:].ids)],
                     'user_id': user_id,
                     'fecha_inicio': inicio,
-                    'duracion': tipo.duracion,
+                    'duracion': duracion,
                     'company_id': company.id,
                     'agendada_en_linea': True,
-                    'asunto': tipo.name,
-                    'linea_ids': [Command.create(v) for v in self._preparar_lineas_tipo(tipo)],
+                    'asunto': ', '.join(servicios.mapped('name')),
+                    'linea_ids': [Command.create(v) for tipo in servicios
+                                  for v in self._preparar_lineas_tipo(tipo)],
                 }
                 if telefono:
                     vals['telefono'] = telefono
                 if notas:
                     vals['notas'] = plaintext2html(notas)
                 citas += self.sudo().with_company(company).create(vals)
-                inicio += timedelta(hours=tipo.duracion)
+                inicio += timedelta(hours=duracion)
         except ValidationError:
             raise UserError(_('El horario elegido ya no está disponible. Por favor elija otro.'))
 
@@ -131,7 +146,7 @@ class SvCita(models.Model):
             if len(citas) > 1:
                 cita._message_log(body=_(
                     'Parte de una misma visita con: %s',
-                    ', '.join('%s %s (%s)' % (c.name, c.tipo_id.name, c.user_id.name)
+                    ', '.join('%s %s (%s)' % (c.name, c.servicios, c.user_id.name)
                               for c in citas - cita)))
             if company.sv_cita_web_confirmar:
                 cita.with_context(sv_cita_web_agendando=True).action_confirmar()
@@ -142,6 +157,26 @@ class SvCita(models.Model):
         if company.sv_cita_web_confirmar:
             citas._sv_web_correo_confirmacion()
         return citas
+
+    @api.model
+    def _sv_web_repartir(self, opciones):
+        """Asigna un responsable a cada servicio, cambiando de persona lo menos posible.
+
+        `opciones` trae, por servicio, los ids de quienes están libres. Entre
+        quienes pueden seguir más servicios de corrido, se elige al azar.
+        """
+        asignados = []
+        while len(asignados) < len(opciones):
+            comunes = opciones[len(asignados)]
+            cuantos = 0
+            for libres in opciones[len(asignados):]:
+                siguen = [u for u in comunes if u in libres]
+                if not siguen:
+                    break
+                comunes = siguen
+                cuantos += 1
+            asignados += [random.choice(comunes)] * cuantos
+        return asignados
 
     def _sv_web_cancelar(self):
         """Cancelación hecha por el cliente desde el portal."""

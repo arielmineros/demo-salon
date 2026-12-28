@@ -70,11 +70,20 @@ class SvCitaHorario(models.Model):
         return usuarios.sorted('name')
 
     @api.model
+    def _sv_ordenar_visita(self, tipos):
+        """Pone juntos los servicios que atiende el mismo equipo, para que cada
+        responsable haga los suyos de corrido y quepan en una sola cita."""
+        grupos = {}
+        for tipo in tipos:
+            grupos.setdefault(frozenset(tipo.web_user_ids.ids), []).append(tipo.id)
+        return tipos.browse([i for ids in grupos.values() for i in ids])
+
+    @api.model
     def _sv_espacios(self, tipos, fecha_desde, fecha_hasta, user=None, company=None):
         """Horarios libres para agendar `tipos` entre dos fechas locales (incluidas).
 
-        Con varios tipos, los servicios van uno tras otro en el orden recibido y
-        cada uno puede atenderlo una persona distinta.
+        Con varios tipos, los servicios van uno tras otro en el orden de
+        `_sv_ordenar_visita` y cada uno puede atenderlo una persona distinta.
 
         Devuelve {fecha_local: [{'inicio': datetime UTC, 'hora': 'HH:MM',
         'opciones': [[ids que pueden atender cada servicio]],
@@ -85,6 +94,7 @@ class SvCitaHorario(models.Model):
         """
         company = company or self.env.company
         horarios = self.sudo().search([('company_id', '=', company.id)])
+        tipos = self._sv_ordenar_visita(tipos)
         equipos = [self._sv_responsables(tipo, company) for tipo in tipos]
         if user:
             equipos = [equipo & user for equipo in equipos]

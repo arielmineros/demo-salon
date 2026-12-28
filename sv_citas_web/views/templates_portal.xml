@@ -74,7 +74,7 @@
                     <tr t-foreach="citas" t-as="c">
                         <td><a t-att-href="c.get_portal_url()" t-esc="c.name"/></td>
                         <td><span t-field="c.fecha_inicio" t-options="{'tz_name': tz, 'format': 'EEE d MMM y, HH:mm'}"/></td>
-                        <td class="d-none d-md-table-cell" t-esc="c.tipo_id.name"/>
+                        <td class="d-none d-md-table-cell" t-esc="c.servicios"/>
                         <td class="d-none d-md-table-cell" t-esc="c.user_id.name"/>
                         <td class="text-end"><t t-call="sv_citas_web.portal_estado_cita"/></td>
                     </tr>
@@ -110,8 +110,8 @@
                         <dt class="col-sm-3">Duración</dt>
                         <dd class="col-sm-9" t-esc="duracion_txt"/>
                         <t t-if="cita.tipo_id">
-                            <dt class="col-sm-3">Servicio</dt>
-                            <dd class="col-sm-9" t-esc="cita.tipo_id.name"/>
+                            <dt class="col-sm-3">Servicios</dt>
+                            <dd class="col-sm-9" t-esc="cita.servicios"/>
                         </t>
                         <dt class="col-sm-3">Le atiende</dt>
                         <dd class="col-sm-9" t-esc="cita.user_id.name"/>

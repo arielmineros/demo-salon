@@ -22,7 +22,7 @@
                 <strong t-out="format_datetime(c.fecha_inicio, tz=tz, dt_format='HH:mm', lang_code=lang) or ''"/>
             </td>
             <td style="padding: 10px 0; width: 100%;">
-                <strong t-out="c.tipo_id.name or c.name or ''"/><br/>
+                <strong t-out="c.servicios or c.name or ''"/><br/>
                 <span style="color: #666666;">Le atiende <t t-out="c.user_id.name or ''"/> · <t t-out="c.name or ''"/></span>
             </td>
             <td style="padding: 10px 0 10px 12px; vertical-align: top; text-align: right; white-space: nowrap;">

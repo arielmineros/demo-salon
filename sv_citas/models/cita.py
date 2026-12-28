@@ -46,6 +46,12 @@ class SvCita(models.Model):
                         store=True, readonly=False)
     tipo_id = fields.Many2one('sv.cita.tipo', string='Tipo de cita', tracking=True,
                               check_company=True)
+    tipo_extra_ids = fields.Many2many(
+        'sv.cita.tipo', 'sv_cita_tipo_extra_rel', 'cita_id', 'tipo_id',
+        string='Servicios adicionales', check_company=True,
+        help='Otros servicios que el mismo responsable atiende en esta cita. Suman '
+             'su duración y sus productos a los del tipo de cita.')
+    servicios = fields.Char(string='Servicios', compute='_compute_servicios')
     user_id = fields.Many2one('res.users', string='Responsable', required=True,
                               default=lambda self: self.env.user, tracking=True,
                               index=True)
@@ -165,6 +171,11 @@ class SvCita(models.Model):
             rec.telefono = rec.partner_id.phone
             rec.email = rec.partner_id.email
 
+    @api.depends('tipo_id.name', 'tipo_extra_ids.name')
+    def _compute_servicios(self):
+        for rec in self:
+            rec.servicios = ', '.join((rec.tipo_id | rec.tipo_extra_ids).mapped('name'))
+
     @api.depends('fecha_inicio', 'duracion')
     def _compute_fecha_fin(self):
         for rec in self:
@@ -279,17 +290,19 @@ class SvCita(models.Model):
     # ------------------------------------------------------------------------
     # Onchanges y restricciones
     # ------------------------------------------------------------------------
-    @api.onchange('tipo_id')
+    @api.onchange('tipo_id', 'tipo_extra_ids')
     def _onchange_tipo_id(self):
         if not self.tipo_id:
             return
-        self.duracion = self.tipo_id.duracion
+        tipos = (self.tipo_id | self.tipo_extra_ids)._origin
+        self.duracion = sum(tipos.mapped('duracion'))
         # Se reemplazan las líneas que puso el tipo anterior (si aún no se
         # descontaron ni se facturaron) por las del nuevo tipo.
         comandos = [Command.unlink(l.id) for l in self.linea_ids
                     if l.desde_tipo and not l.consumido and not l.facturado]
-        for vals in self._preparar_lineas_tipo(self.tipo_id):
-            comandos.append(Command.create(vals))
+        for tipo in tipos:
+            for vals in self._preparar_lineas_tipo(tipo):
+                comandos.append(Command.create(vals))
         if comandos:
             self.linea_ids = comandos
 
@@ -525,6 +538,18 @@ class SvCita(models.Model):
     # ------------------------------------------------------------------------
     # Productos y kits
     # ------------------------------------------------------------------------
+    def action_crear_kit(self):
+        self.ensure_one()
+        return {
+            'name': _('Crear kit'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'sv.cita.kit',
+            'view_mode': 'form',
+            'views': [(self.env.ref('sv_citas.view_sv_cita_kit_form_cita').id, 'form')],
+            'target': 'new',
+            'context': {'sv_kit_tipo_id': self.tipo_id.id, 'sv_cita_id': self.id},
+        }
+
     def action_cargar_kit(self):
         for rec in self:
             if not rec.kit_id:
@@ -770,6 +795,7 @@ class SvCita(models.Model):
             'context': {
                 'default_partner_id': self.partner_id.id,
                 'default_tipo_id': self.tipo_id.id,
+                'default_tipo_extra_ids': self.tipo_extra_ids.ids,
                 'default_user_id': self.user_id.id,
                 'default_cabina_id': self.cabina_id.id,
                 'default_duracion': self.duracion,

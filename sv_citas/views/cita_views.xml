@@ -12,7 +12,8 @@
                 <field name="fecha_inicio"/>
                 <field name="fecha_fin" optional="hide"/>
                 <field name="partner_id"/>
-                <field name="tipo_id"/>
+                <field name="servicios"/>
+                <field name="tipo_id" optional="hide"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="cabina_id" optional="show"/>
                 <field name="lugar" optional="hide"/>
@@ -122,6 +123,10 @@
                         <group string="Agenda">
                             <field name="tipo_id" options="{'no_create_edit': True}"
                                    readonly="state in ('realizada', 'cancelada', 'no_asistio')"/>
+                            <field name="tipo_extra_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" invisible="not tipo_id"
+                                   domain="[('id', '!=', tipo_id)]"
+                                   readonly="state in ('realizada', 'cancelada', 'no_asistio')"/>
                             <field name="user_id"/>
                             <field name="cabina_id" options="{'no_create': True}"/>
                             <field name="fecha_inicio"/>
@@ -138,8 +143,12 @@
                             <div class="d-flex align-items-baseline gap-2 mb-2"
                                  invisible="state in ('cancelada', 'no_asistio')">
                                 <span class="text-muted">Agregar kit:</span>
-                                <field name="kit_id" class="w-25" options="{'no_create': True}"
-                                       placeholder="Elija un kit..."/>
+                                <field name="kit_id" class="w-25" options="{'no_quick_create': True}"
+                                       context="{'sv_kit_tipo_id': tipo_id}"
+                                       placeholder="Elija o cree un kit..."/>
+                                <button name="action_crear_kit" type="object" string="Crear kit"
+                                        icon="fa-plus" class="btn-link btn-sm" invisible="kit_id"
+                                        groups="sv_citas.group_sv_citas_admin"/>
                                 <span class="text-muted" invisible="not kit_id">x</span>
                                 <field name="kit_cantidad" class="oe_inline" style="width: 4rem;"
                                        invisible="not kit_id"/>
@@ -247,7 +256,7 @@
                                 <list>
                                     <field name="name"/>
                                     <field name="fecha_inicio"/>
-                                    <field name="tipo_id"/>
+                                    <field name="servicios"/>
                                     <field name="user_id"/>
                                     <field name="state" widget="badge"/>
                                 </list>
@@ -287,7 +296,7 @@
             <calendar string="Citas" date_start="fecha_inicio" date_stop="fecha_fin"
                       color="user_id" mode="week" quick_create="0">
                 <field name="partner_id"/>
-                <field name="tipo_id"/>
+                <field name="servicios"/>
                 <field name="cabina_id" filters="1"/>
                 <field name="user_id" filters="1"/>
                 <field name="state"/>
@@ -309,7 +318,7 @@
                             <strong><field name="partner_id"/></strong>
                             <div><field name="name"/></div>
                             <div><field name="fecha_inicio"/></div>
-                            <div class="text-muted"><field name="tipo_id"/></div>
+                            <div class="text-muted"><field name="servicios"/></div>
                             <div class="text-muted"><field name="cabina_id"/></div>
                             <div class="o_kanban_record_bottom">
                                 <div class="oe_kanban_bottom_left">
@@ -358,7 +367,8 @@
                 <field name="partner_id"/>
                 <field name="asunto"/>
                 <field name="user_id"/>
-                <field name="tipo_id"/>
+                <field name="tipo_id"
+                       filter_domain="['|', ('tipo_id', 'ilike', self), ('tipo_extra_ids', 'ilike', self)]"/>
                 <field name="cabina_id"/>
                 <field name="linea_ids" string="Producto/Servicio"
                        filter_domain="[('linea_ids.product_id', 'ilike', self)]"/>

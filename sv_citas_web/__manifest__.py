@@ -18,7 +18,7 @@ Permite que los clientes agenden sus citas por su cuenta desde el sitio web:
     'author': "",
     'website': "",
     'category': 'Services',
-    'version': '18.0.1.3.0',
+    'version': '18.0.1.4.0',
     'depends': ['sv_citas', 'website', 'portal'],
     'data': [
         'security/security.xml',

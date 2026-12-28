@@ -53,6 +53,7 @@
             <list>
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
+                <field name="tipo_ids" widget="many2many_tags"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
@@ -72,6 +73,9 @@
                     </div>
                     <group>
                         <group>
+                            <field name="tipo_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   placeholder="Elija uno o varios servicios..."/>
                             <field name="active" invisible="1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
@@ -90,6 +94,24 @@
                     <field name="descripcion" placeholder="Descripción..."/>
                 </sheet>
             </form>
+        </field>
+    </record>
+
+    <!-- Ventana que se abre desde la cita -->
+    <record id="view_sv_cita_kit_form_cita" model="ir.ui.view">
+        <field name="name">sv.cita.kit.form.cita</field>
+        <field name="model">sv.cita.kit</field>
+        <field name="inherit_id" ref="view_sv_cita_kit_form"/>
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="after">
+                <footer>
+                    <button name="action_usar_en_cita" string="Guardar y usar en la cita"
+                            type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Descartar" special="cancel" data-hotkey="x"/>
+                </footer>
+            </xpath>
         </field>
     </record>
 

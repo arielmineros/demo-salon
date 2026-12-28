@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class SvCitaCabina(models.Model):
@@ -37,6 +37,48 @@ class SvCitaKit(models.Model):
                                  default=lambda self: self.env.company)
     linea_ids = fields.One2many('sv.cita.kit.linea', 'kit_id', string='Productos',
                                 copy=True)
+    # Es la otra cara de sv.cita.tipo.kit_id. No es One2many porque al quitar una
+    # etiqueta el cliente web borraría el tipo de cita en vez de desvincularlo.
+    tipo_ids = fields.Many2many(
+        'sv.cita.tipo', string='Servicios que lo usan', compute='_compute_tipo_ids',
+        inverse='_inverse_tipo_ids', readonly=False,
+        default=lambda self: self._default_tipo_ids(),
+        help='Al agendar cualquiera de estos servicios, los productos del kit se '
+             'cargan solos a la cita. Cada servicio puede tener un solo kit.')
+
+    def _default_tipo_ids(self):
+        """Servicio desde el que se crea el kit, si todavía no tiene uno."""
+        tipo = self.env['sv.cita.tipo'].browse(self.env.context.get('sv_kit_tipo_id') or [])
+        return tipo.exists().filtered(lambda t: not t.kit_id)
+
+    def _compute_tipo_ids(self):
+        tipos = self.env['sv.cita.tipo'].search([('kit_id', 'in', self.ids)])
+        for kit in self:
+            kit.tipo_ids = tipos.filtered(lambda t: t.kit_id == kit._origin)
+
+    def _inverse_tipo_ids(self):
+        for kit in self:
+            elegidos = kit.tipo_ids
+            actuales = self.env['sv.cita.tipo'].search([('kit_id', '=', kit.id)])
+            (actuales - elegidos).kit_id = False
+            (elegidos - actuales).kit_id = kit
+
+    @api.onchange('tipo_ids')
+    def _onchange_tipo_ids(self):
+        ocupados = self.tipo_ids._origin.filtered(
+            lambda t: t.kit_id and t.kit_id != self._origin)
+        if ocupados:
+            return {'warning': {
+                'title': _('El servicio ya tiene un kit'),
+                'message': _('Al guardar, este kit reemplazará al que usan ahora: %s.',
+                             ', '.join('%s (%s)' % (t.name, t.kit_id.name) for t in ocupados)),
+            }}
+
+    def action_usar_en_cita(self):
+        """Deja el kit recién creado elegido en la cita desde la que se abrió."""
+        self.ensure_one()
+        self.env['sv.cita'].browse(self.env.context.get('sv_cita_id')).exists().kit_id = self
+        return {'type': 'ir.actions.act_window_close'}
 
     def _preparar_lineas_cita(self, multiplicador=1.0, desde_tipo=False):
         """Valores de sv.cita.linea para cargar este kit en una cita."""

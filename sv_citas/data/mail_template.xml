@@ -16,7 +16,7 @@
     <p>Su cita está confirmada:</p>
     <ul>
         <li>Número: <strong t-out="object.name or ''"/></li>
-        <li t-if="object.tipo_id">Servicio: <t t-out="object.tipo_id.name or ''"/></li>
+        <li t-if="object.tipo_id">Servicio: <t t-out="object.servicios or ''"/></li>
         <li>Fecha y hora: <t t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format='medium', lang_code=object.partner_id.lang) or ''"/></li>
         <li>Le atiende: <t t-out="object.user_id.name or ''"/></li>
         <li t-if="object.lugar">Lugar: <t t-out="object.lugar or ''"/></li>
@@ -41,7 +41,7 @@
     <t t-set="tz" t-value="object.partner_id.tz or object.user_id.tz or 'UTC'"/>
     <p>Hola <t t-out="object.partner_id.name or ''">cliente</t>,</p>
     <p>Le recordamos su cita
-        <t t-if="object.tipo_id">de <strong t-out="object.tipo_id.name or ''"/></t>
+        <t t-if="object.tipo_id">de <strong t-out="object.servicios or ''"/></t>
         el <strong t-out="format_datetime(object.fecha_inicio, tz=tz, dt_format='medium', lang_code=object.partner_id.lang) or ''"/>
         con <t t-out="object.user_id.name or ''"/>.</p>
     <p t-if="object.lugar">Lugar: <t t-out="object.lugar or ''"/></p>

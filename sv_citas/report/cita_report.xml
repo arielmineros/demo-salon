@@ -26,8 +26,8 @@
                         <p t-field="o.fecha_inicio"/>
                     </div>
                     <div class="col-3" t-if="o.tipo_id">
-                        <strong>Tipo:</strong>
-                        <p t-field="o.tipo_id"/>
+                        <strong>Servicios:</strong>
+                        <p t-field="o.servicios"/>
                     </div>
                     <div class="col-3">
                         <strong>Responsable:</strong>
